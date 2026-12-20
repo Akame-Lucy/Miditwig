@@ -2,28 +2,28 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Akame Lucy
 """Miditwig editor (PySide6). Edits ~/.config/miditwig/config.json; the engine does the mapping."""
-import copy, ipaddress, os, re, shutil, subprocess, sys, tempfile, time
+import copy, ipaddress, os, re, shutil, subprocess, sys, tempfile, threading, time
 from string import Template
 
 if __package__ in (None, ""):  # run as a file: make the package importable
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from PySide6.QtCore import QByteArray, QEventLoop, QObject, QProcess, QSettings, QStandardPaths, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QActionGroup, QColor, QFont, QIcon, QKeySequence, QPainter, QPalette, QPixmap
+from PySide6.QtCore import QByteArray, QEventLoop, QObject, QProcess, QSettings, QStandardPaths, Qt, QTimer, QUrl, Signal
+from PySide6.QtGui import QAction, QActionGroup, QColor, QDesktopServices, QFont, QIcon, QKeySequence, QPainter, QPalette, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout, QFrame, QGridLayout,
                                QHBoxLayout, QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow, QMessageBox,
                                QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSpinBox, QStackedWidget,
                                QStyledItemDelegate, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
-from miditwig import APP_ID, CODENAME, __version__, backup, engine, surface
+from miditwig import APP_ID, CODENAME, __version__, backup, cli, engine, surface, update
 from miditwig.surface import KIND_NAMES, Surface, describe
 
+UPDATE_INTERVAL, UPDATE_SNOOZE = 24 * 3600, 7 * 24 * 3600  # automatic check at most daily; "Remind me in a week"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICON = os.path.join(HERE, "assets", "miditwig.svg")
 SYMBOL = os.path.join(HERE, "assets", "miditwig-symbolic.svg")
-FLATPAK = bool(os.environ.get("FLATPAK_ID"))
-UNIT = os.path.join(os.path.dirname(os.path.dirname(engine.CONFIG)), "systemd", "user", "miditwig.service")  # headless only
+FLATPAK, UNIT = cli.FLATPAK, cli.UNIT
 AUTOSTART = os.path.join(os.path.dirname(os.path.dirname(engine.CONFIG)), "autostart", f"{APP_ID}.engine.desktop")
 CODE2NAME = {v: k for k, v in engine.KEYS.items()}
 ACTIONS = [("", "No assign"), ("key", "Keystroke"), ("knob", "Knob / fader → keys"), ("cmd", "Command"),
@@ -932,6 +932,8 @@ def card_info():
 
 
 class Main(QMainWindow):
+    update_found = Signal(object)  # (release or None, manual) from the update thread
+
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Miditwig")
@@ -943,6 +945,8 @@ class Main(QMainWindow):
         self.save_failed = False
         self.device, self.layer = "", 0
         self._loading_thru, self._nano2_busy = False, False
+        self._closing = False
+        self.update_found.connect(self._on_update_found)
         self._thru_dev_boxes = {}
         self.save_timer = QTimer(self, singleShot=True, interval=350, timeout=self.save)
 
@@ -982,6 +986,7 @@ class Main(QMainWindow):
         QTimer(self, interval=2000, timeout=self.refresh_engine).start()
         self.refresh_engine()
         self.listener.start()
+        QTimer.singleShot(5000, self, self.check_for_updates)
 
     # ---- config
     def read_config(self, path, startup=True):
@@ -1382,6 +1387,12 @@ class Main(QMainWindow):
             group.addAction(a)
             themes.addAction(a)
         hm = mb.addMenu("&Help")
+        add(hm, "Check for updates…", lambda: self.check_for_updates(manual=True))
+        self.auto_update_act = add(hm, "Check for updates automatically",
+                                   lambda checked: self.settings.setValue("update/auto", bool(checked)))
+        self.auto_update_act.setCheckable(True)
+        self.auto_update_act.setChecked(self.auto_update_enabled())
+        hm.addSeparator()
         add(hm, "About Miditwig", self.about)
 
     def devices_page(self):
@@ -1859,12 +1870,13 @@ class Main(QMainWindow):
     def hold_engine(self):
         """While this window has focus the engine fires nothing, so a mapped key can't edit the editor."""
         os.makedirs(engine.RUNTIME, mode=0o700, exist_ok=True)
-        if self.isActiveWindow():
+        active = QApplication.activeWindow() is not None  # this window or one of its dialogs has focus
+        if active:
             with open(engine.PAUSEFILE, "a"):
                 os.utime(engine.PAUSEFILE)  # a 3 s lease, renewed every 2 s
         elif os.path.exists(engine.PAUSEFILE):
             os.unlink(engine.PAUSEFILE)
-        self.held.setText("Engine paused while Miditwig has focus" if self.isActiveWindow() and engine.running() else "")
+        self.held.setText("Engine paused while Miditwig has focus" if active and engine.running() else "")
 
     def autostart_on(self):
         if FLATPAK:
@@ -1875,7 +1887,7 @@ class Main(QMainWindow):
 
     def refresh_engine(self):
         on = engine.running()
-        if self.isActiveWindow():
+        if QApplication.activeWindow() is not None:
             self.hold_engine()
         self.engine_btn.setText("●  Engine on" if on else "○  Engine off")
         self.engine_btn.setProperty("on", on)
@@ -1893,27 +1905,12 @@ class Main(QMainWindow):
     def toggle_engine(self):
         self.stop_engine() if engine.running() else self.start_engine()
 
-    def engine_cmd(self):
-        if FLATPAK:
-            return ["miditwigd"]
-        return [shutil.which("miditwigd") or sys.executable] + ([] if shutil.which("miditwigd") else
-                                                                [os.path.join(HERE, "engine.py")])
-
     def start_engine(self):
-        if engine.running():
-            return
-        if FLATPAK:  # a new sandbox instance, so the engine outlives this window
-            subprocess.Popen(["flatpak-spawn"] + self.engine_cmd())
-        elif os.path.exists(UNIT):
-            subprocess.run(["systemctl", "--user", "start", "miditwig"])
-        else:
-            subprocess.Popen(self.engine_cmd(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                             start_new_session=True)
+        cli.start_engine()
         QTimer.singleShot(700, self.refresh_engine)
 
     def stop_engine(self):
-        os.makedirs(engine.RUNTIME, mode=0o700, exist_ok=True)
-        open(engine.STOPFILE, "w").close()  # the engine exits cleanly within half a second
+        cli.request(engine.STOPFILE)  # the engine exits cleanly within half a second
         QTimer.singleShot(900, self.refresh_engine)
 
     def set_autostart(self, on):
@@ -1923,7 +1920,7 @@ class Main(QMainWindow):
             msg = QDBusMessage.createMethodCall("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
                                                 "org.freedesktop.portal.Background", "RequestBackground")
             msg.setArguments(["", {"reason": "Run the Miditwig engine at login", "autostart": on,
-                                   "commandline": self.engine_cmd(), "dbus-activatable": False}])
+                                   "commandline": cli.engine_cmd(), "dbus-activatable": False}])
             QDBusConnection.sessionBus().call(msg, QDBus.NoBlock)
             self.settings.setValue("autostart", on)
         elif os.path.exists(UNIT):
@@ -1932,7 +1929,7 @@ class Main(QMainWindow):
             os.makedirs(os.path.dirname(AUTOSTART), exist_ok=True)
             with open(AUTOSTART, "w") as f:
                 f.write("[Desktop Entry]\nType=Application\nName=Miditwig engine\nNoDisplay=true\n"
-                        f"Icon={APP_ID}\nExec=" + " ".join(f'"{a}"' for a in self.engine_cmd()) + "\n")
+                        f"Icon={APP_ID}\nExec=" + " ".join(f'"{a}"' for a in cli.engine_cmd()) + "\n")
         elif os.path.exists(AUTOSTART):
             os.unlink(AUTOSTART)
         QTimer.singleShot(300, self.refresh_engine)
@@ -1987,12 +1984,77 @@ class Main(QMainWindow):
                           "<a href=\"https://github.com/Akame-Lucy/Miditwig\">github.com/Akame-Lucy/Miditwig</a><br><br>"
                           "<small>Not affiliated with any controller maker. Product names belong to their owners.</small>")
 
+    # ---- updates
+    def auto_update_enabled(self):
+        return self.settings.value("update/auto", update.auto_check_default(update.install_kind()), type=bool)
+
+    def _setting_float(self, key):
+        try:
+            return float(self.settings.value(key, 0.0))
+        except (TypeError, ValueError):
+            return 0.0
+
+    def _auto_update_due(self, now):
+        return (self.auto_update_enabled() and now - self._setting_float("update/last_check") >= UPDATE_INTERVAL
+                and now >= self._setting_float("update/snooze_until"))
+
+    def check_for_updates(self, manual=False):
+        if not manual:
+            if self._closing or not self._auto_update_due(time.time()):
+                return
+            self.settings.setValue("update/last_check", time.time())  # at the start: closing mid-check still counts
+
+        def run():
+            release = update.latest()  # never raises
+            try:
+                self.update_found.emit((release, bool(manual)))
+            except RuntimeError:  # the window is already gone
+                pass
+
+        threading.Thread(target=run, daemon=True).start()
+
+    def _on_update_found(self, payload):
+        if not self._closing:
+            self.update_result(*payload)
+
+    def update_result(self, release, manual=False):
+        if release is None:
+            if manual:
+                QMessageBox.information(self, "Miditwig update", "Couldn't reach GitHub. Try again later.")
+            return
+        if not update.newer(release.version):
+            if manual:
+                QMessageBox.information(self, "Miditwig update",
+                                        f"You have the latest version, Miditwig {__version__} “{CODENAME}”.")
+            return
+        self.show_update_popup(release)
+
+    def show_update_popup(self, release):
+        box = QMessageBox(self)
+        box.setWindowTitle("Miditwig update")
+        box.setText(f"Miditwig {release.version} is available. You have {__version__}.")
+        box.setInformativeText(update.how_to_update(update.install_kind()))
+        notes = box.addButton("Release notes", QMessageBox.ActionRole)
+        snooze = box.addButton("Remind me in a week", QMessageBox.ActionRole)
+        close = box.addButton("Close", QMessageBox.RejectRole)
+        box.setDefaultButton(close)
+        box.setEscapeButton(close)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked == notes:
+            url = QUrl(release.url)
+            if url.isValid() and url.scheme() == "https":
+                QDesktopServices.openUrl(url)
+        elif clicked == snooze:
+            self.settings.setValue("update/snooze_until", time.time() + UPDATE_SNOOZE)
+
     def closeEvent(self, e):
         if self.save_timer.isActive() or self.save_failed:
             self.save_timer.stop()
             if not self.save():
                 e.ignore()
                 return
+        self._closing = True
         if os.path.exists(engine.PAUSEFILE):
             os.unlink(engine.PAUSEFILE)
         self.listener.close()

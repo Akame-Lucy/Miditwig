@@ -62,7 +62,7 @@ jobs:
         working-directory: release
         run: |
           sha256sum *.whl *.tar.gz > SHA256SUMS
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0, pinned: it publishes what `miditwig update` installs
         with:
           name: Miditwig ${{ github.ref_name }} “${{ env.CODENAME }}”
           generate_release_notes: true

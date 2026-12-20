@@ -75,6 +75,7 @@
           <li>Profiles for many controllers from Korg, Novation, Akai, Arturia, Native Instruments and others</li>
           <li>Layers, macros, value curves and pickup, mouse actions, OSC output and MIDI thru</li>
           <li>LED feedback to the controller and device init messages</li>
+          <li>The miditwig command (help, update, status, start, stop and more) and a daily update check you can turn off</li>
         </ul>
       </description>
     </release>

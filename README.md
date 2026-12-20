@@ -28,7 +28,7 @@ Wayland as well as on X11.
 ## Features
 
 - **Layers (0–7):** switch from the layer bar in the editor (double-click to rename), with **Layer switch**
-  buttons, or by writing `0`–`7` to `$XDG_RUNTIME_DIR/miditwig.layer`.
+  buttons, with `miditwig layer N`, or by writing `0`–`7` to `$XDG_RUNTIME_DIR/miditwig.layer`.
 - **LED feedback:** mappings tied to a device can light the controller's LEDs over the private
   **Miditwig Feedback** port. On controls whose profile lists an LED, a new mapping starts with LED
   feedback on; RGB pads offer colour names. If the controller needs a mode switch for its LEDs, the
@@ -105,7 +105,32 @@ Each release also carries a Python wheel and source package with `SHA256SUMS`; c
 - **View → Theme:** follow the system, or force light or dark.
 
 Mappings are stored in `~/.config/miditwig/config.json`. After editing it by hand, check it with
-`miditwigd --check`.
+`miditwig check`.
+
+### Commands
+
+`miditwig` on its own opens the editor. It also takes commands, handy in a terminal or over ssh:
+
+| Command | What it does |
+|---|---|
+| `miditwig help` | Lists the commands; `man miditwig` has more |
+| `miditwig version` | Shows the version |
+| `miditwig update` | Installs the newest release, or says how to get it |
+| `miditwig status` | Shows whether the engine runs, and where its files are |
+| `miditwig start`, `stop`, `restart` | Starts or stops the engine |
+| `miditwig check` | Checks `config.json` for mistakes |
+| `miditwig reset` | Releases held keys, turns toggles off and goes back to layer 0 |
+| `miditwig layer N` | Switches to layer N (0–7) |
+| `miditwig log` | Shows the end of the engine log |
+
+### Updates
+
+When a new release is out, the editor says so in a popup. **Close** hides it until the next day,
+**Remind me in a week** for seven days. **Help → Check for updates…** checks right away.
+
+`miditwig update` downloads the new release, checks it against the release's `SHA256SUMS`, asks,
+and installs it with its own `install.sh`. This works for installs made with `install.sh`; Flatpak
+and distro packages update through your software centre or package manager, as usual.
 
 ### Saving, backups and reset
 
@@ -140,7 +165,7 @@ under `~/.var/app/`):
 
 `./install.sh --headless` installs only the engine as a systemd user service that starts at boot.
 Build the mapping on your desktop, then `scp ~/.config/miditwig/config.json box:.config/miditwig/`.
-The engine picks it up by itself.
+The engine picks it up by itself. Over ssh, `miditwig status` and `miditwig update` work there too.
 
 ## Limits
 
@@ -157,8 +182,11 @@ Miditwig reads MIDI through `aseqdump` and sends synthetic keystrokes and mouse 
 `/dev/uinput`. The engine never reads your keyboard; the editor sees keys only while you record a
 shortcut in its window.
 
-No telemetry, accounts or automatic updates. The only network traffic Miditwig sends itself is OSC
-messages you set up.
+No telemetry or accounts, and nothing installs itself. Miditwig's own network traffic is the OSC
+messages you set up, and the update check: at most once a day the editor asks `api.github.com` whether a
+newer release exists. It sends only the app version (in the User-Agent); GitHub sees your IP address,
+as with any website. Turn it off under **Help → Check for updates automatically**. It is off from the
+start in the Flatpak and in distro packages, which update through your software centre.
 
 The udev rule gives the logged-in user access to `/dev/uinput` (headless installs: members of the
 `miditwig` group), much like Steam's controller rule.

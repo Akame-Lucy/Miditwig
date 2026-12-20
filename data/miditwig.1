@@ -1,0 +1,87 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.\" Copyright (C) 2026 Akame Lucy
+.TH MIDITWIG 1 2026-12-20 "Miditwig 1.0.0" "User Commands"
+.SH NAME
+miditwig, miditwigd \- editor and mapping engine for USB-MIDI controllers
+.SH SYNOPSIS
+.B miditwig
+.RI [ command ]
+.br
+.B miditwigd
+.RB [ \-\-check ]
+.SH DESCRIPTION
+Miditwig turns the knobs, faders, pads and keys of a MIDI controller into keystrokes, mouse actions,
+shell commands, remapped MIDI or OSC messages.
+.PP
+.B miditwig
+without a command opens the editor.
+.B miditwigd
+is the engine that does the mapping; it runs in the background and reloads the configuration when it
+changes.
+.SH COMMANDS
+.TP
+.BR help ", " \-h ", " \-\-help
+Show the commands.
+.TP
+.BR version ", " \-V ", " \-\-version
+Show the version and its release name.
+.TP
+.B update
+Check GitHub for a newer release. Installs made with
+.B install.sh
+download it, check its SHA-256 sum and install it after asking; other installs are told how to update.
+.TP
+.B update \-\-check
+Only check whether a newer release exists.
+.TP
+.B update \-\-yes
+Install a newer release without asking.
+.TP
+.B status
+Show whether the engine runs, and where the configuration and log are. Exits with 1 if the engine is
+not running.
+.TP
+.BR start ", " stop ", " restart
+Start or stop the engine. Stopping releases every held key first.
+.TP
+.B check
+Check the configuration for mistakes, like
+.BR "miditwigd \-\-check" .
+.TP
+.B reset
+Release held keys, turn every toggle off and go back to layer 0.
+.TP
+.BI layer " N"
+Switch to layer
+.I N
+(0 to 7).
+.TP
+.B log
+Show the end of the engine log.
+.SH FILES
+.TP
+.I ~/.config/miditwig/config.json
+Mappings and settings. Check it with
+.B miditwig check
+after editing it by hand.
+.TP
+.I ~/.local/state/miditwig/
+.B state.json
+(toggles and layer),
+.B backups/
+(the ten newest automatic backups) and
+.B engine.log.
+.TP
+.I $XDG_RUNTIME_DIR/miditwig.*
+Files the editor and the commands use to talk to the engine.
+.SH PRIVACY
+At most once a day the editor asks api.github.com whether a newer release exists. It sends only the app
+version (in the User-Agent); GitHub sees your IP address, as with any website. Turn it off under
+.BR "Help \(-> Check for updates automatically" .
+It is off by default in the Flatpak and in distro packages, which update through the software centre.
+.SH SEE ALSO
+.BR aseqdump (1)
+.PP
+https://github.com/Akame-Lucy/Miditwig
+.SH AUTHOR
+Akame Lucy and contributors. Licensed under GPL-3.0-or-later.

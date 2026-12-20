@@ -16,10 +16,8 @@ dependencies = []  # the engine is stdlib-only; it also needs alsa-utils (aseqdu
 gui = ["PySide6-Essentials>=6.5"]
 
 [project.scripts]
+miditwig = "miditwig.cli:main"
 miditwigd = "miditwig.engine:main"
-
-[project.gui-scripts]
-miditwig = "miditwig.gui:main"
 
 [project.urls]
 Homepage = "https://github.com/Akame-Lucy/Miditwig"
