@@ -13,13 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - run: python -m pip install build
       - run: python -m build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: dist
           path: dist/
@@ -28,7 +28,7 @@ jobs:
   metadata:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: sudo apt-get update && sudo apt-get install -y appstream desktop-file-utils
       - run: appstreamcli validate --no-net data/io.github.akame_lucy.Miditwig.metainfo.xml
       - run: desktop-file-validate data/io.github.akame_lucy.Miditwig.desktop
@@ -40,8 +40,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - name: Check tag against project version
@@ -52,10 +52,12 @@ jobs:
             exit 1
           fi
           echo "CODENAME=$(python -c 'import miditwig; print(miditwig.CODENAME)')" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: release
           merge-multiple: true
+      - name: Archive source with installer  # what `miditwig update` downloads
+        run: git archive --format=tar.gz --prefix="miditwig-${GITHUB_REF_NAME#v}/" -o "release/miditwig-${GITHUB_REF_NAME#v}-src.tar.gz" HEAD
       - name: Prepare release assets and checksums
         working-directory: release
         run: |
