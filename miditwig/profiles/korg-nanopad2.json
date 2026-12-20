@@ -1,0 +1,36 @@
+{
+  "name": "nanoPAD2", "maker": "Korg", "match": ["nanoPAD2"],
+  "note": "Factory scene 1, global channel 1: pads notes 36-51 (top row odd, bottom row even, momentary), X-Y pad X = CC 1, Y = CC 2, touch = CC 16 on/off (Y and touch show up below the panel). Sources: factory scene and global data in Korg KONTROL Editor 2.5.1 decoded with the nanoPAD2 MIDI implementation; user reports (KVR, QLC+) agree.",
+  "size": [32.5, 8.3],
+  "controls": [
+    {"kind": "pad", "num": 1, "name": "X-Y pad (X axis)", "x": 1.39, "y": 1.97, "w": 6.48, "h": 5.08},
+    {"kind": "pad", "type": "note", "num": 37, "name": "Pad 1", "x": 9.10, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 39, "name": "Pad 2", "x": 11.93, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 41, "name": "Pad 3", "x": 14.76, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 43, "name": "Pad 4", "x": 17.59, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 45, "name": "Pad 5", "x": 20.70, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 47, "name": "Pad 6", "x": 23.53, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 49, "name": "Pad 7", "x": 26.36, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 51, "name": "Pad 8", "x": 29.19, "y": 2.13, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 36, "name": "Pad 9", "x": 9.10, "y": 4.97, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 38, "name": "Pad 10", "x": 11.93, "y": 4.97, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 40, "name": "Pad 11", "x": 14.76, "y": 4.97, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 42, "name": "Pad 12", "x": 17.59, "y": 4.97, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 44, "name": "Pad 13", "x": 20.70, "y": 4.97, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 46, "name": "Pad 14", "x": 23.53, "y": 4.97, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 48, "name": "Pad 15", "x": 26.36, "y": 4.97, "w": 2.33, "h": 2.25},
+    {"kind": "pad", "type": "note", "num": 50, "name": "Pad 16", "x": 29.19, "y": 4.97, "w": 2.33, "h": 2.25}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Hold", "x": 18.53, "y": 0.69, "w": 1.07, "h": 0.51},
+    {"kind": "button", "name": "Gate arp", "x": 20.04, "y": 0.69, "w": 1.07, "h": 0.51},
+    {"kind": "button", "name": "Touch scale", "x": 21.57, "y": 0.69, "w": 1.07, "h": 0.51},
+    {"kind": "button", "name": "Key / range", "x": 23.45, "y": 0.69, "w": 1.07, "h": 0.51},
+    {"kind": "button", "name": "Scale / tap", "x": 24.96, "y": 0.69, "w": 1.07, "h": 0.51},
+    {"kind": "button", "name": "Scene", "x": 27.01, "y": 0.69, "w": 1.07, "h": 0.51}
+  ],
+  "labels": [["HOLD", 19.06, 1.42, "center"], ["GATE ARP", 20.57, 1.42, "center"], ["TOUCH SCALE", 22.1, 1.42, "center"],
+             ["KEY/RANGE", 23.98, 1.42, "center"], ["SCALE/TAP", 25.49, 1.42, "center"], ["SCENE", 27.54, 1.42, "center"],
+             ["1", 28.7, 1.42, "center"], ["2", 29.4, 1.42, "center"], ["3", 30.1, 1.42, "center"], ["4", 30.8, 1.42, "center"]],
+  "lines": [[0.82, 1.64, 8.28, 1.64], [8.28, 1.64, 8.28, 7.46], [8.28, 7.46, 0.82, 7.46], [0.82, 7.46, 0.82, 1.64]]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "MiniLab mkII", "maker": "Arturia", "match": ["MiniLab mkII"],
+  "note": "Factory memory 1 (Analog Lab), channel 1: knobs 1 and 9 relative CC 112 and 114 (clicks CC 113 and 115), knobs 2-8 CC 74, 71, 76, 77, 93, 73, 75, knobs 10-16 CC 18, 19, 16, 17, 91, 79, 72, pads 1-8 notes 36-43 on channel 10 (pads 9-16 CC 22-29 on channel 1), mod strip CC 1, keys from note 48. Sources: Arturia manual v1.1, Ardour Arturia_MiniLab_mkII.map, chompfe driver, sysex-controls (client name). Unverified: CC 112-115 for knobs 1 and 9 (secondary sources only).",
+  "size": [35.5, 22.0],
+  "controls": [
+    {"kind": "strip", "type": "pb", "num": 0, "name": "Pitch strip", "x": 1.63, "y": 5.05, "w": 1.75, "h": 6.1},
+    {"kind": "strip", "num": 1, "name": "Mod strip", "x": 4.38, "y": 5.05, "w": 1.75, "h": 6.1},
+    {"kind": "encoder", "nums": [112, 114], "name": "Knob {n}", "x": 8.18, "y": 1.8, "w": 1.75, "h": 1.75, "dy": 2.87},
+    {"kind": "encoder", "nums": [74, 71, 76, 77, 93, 73, 75], "name": "Knob {n}", "x": 11.5, "y": 1.8, "w": 1.75, "h": 1.75, "dx": 3.4},
+    {"kind": "encoder", "nums": [18, 19, 16, 17, 91, 79, 72], "name": "Knob {n}", "x": 11.5, "y": 4.67, "w": 1.75, "h": 1.75, "dx": 3.4},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 36, "count": 8, "name": "Pad {n}", "x": 7.8, "y": 7.8, "w": 2.45, "h": 2.45, "dx": 3.39},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 1.15, "y": 12.8, "w": 33.2, "h": 8.8}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 1.75, "y": 1.65, "w": 1.55, "h": 0.9},
+    {"kind": "button", "name": "Pad 1-8 / 9-16", "glyph": "PAD 1-8/9-16", "x": 4.4, "y": 1.65, "w": 1.65, "h": 0.9},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT-", "x": 1.75, "y": 3.35, "w": 1.55, "h": 0.83},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT+", "x": 4.5, "y": 3.35, "w": 1.55, "h": 0.83}
+  ],
+  "labels": [["RESET", 3.9, 4.55, "center"]],
+  "lines": [[7.5, 4.3, 20.4, 4.3], [21.25, 4.3, 34.25, 4.3]]
+}

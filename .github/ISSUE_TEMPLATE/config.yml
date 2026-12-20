@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://github.com/Akame-Lucy/Miditwig/discussions
+    about: Ask about installation, controllers, mappings or using Miditwig.
+  - name: Report a security vulnerability
+    url: https://github.com/Akame-Lucy/Miditwig/security/advisories/new
+    about: Report security problems privately to the maintainers.

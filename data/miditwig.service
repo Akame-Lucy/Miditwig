@@ -1,0 +1,14 @@
+# systemd user unit for a dedicated machine (desktops use the XDG autostart entry the editor writes).
+[Unit]
+Description=Miditwig MIDI mapping engine
+
+[Service]
+ExecStart=/usr/bin/miditwigd
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+# apps launched by a mapping keep running when the engine restarts
+KillMode=process
+
+[Install]
+WantedBy=default.target

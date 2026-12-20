@@ -1,0 +1,28 @@
+{
+  "name": "Launch Control XL 3", "maker": "Novation", "match": ["LCXL3", "Launch Control XL MK3"],
+  "note": "Default mode, slot 16 (press Mode, then button 16, then Mode), channel 16: encoders CC 13-20/21-28/29-36 (absolute), faders CC 5-12, buttons CC 37-44 and 45-52. Source: Launch Control XL 3 User Guide, appendix 'Default Mode (16) parameters' p.88; Programmer's Reference. Page, Track, Record, Play, Shift, Mode and the two row-mode buttons are not part of mode 16. ALSA name: linux-hardware.org lists USB 1235:0149 as 'LCXL3 2' (the number is probably the unit's ID), and Novation Components looks for 'LCXL3' or 'Launch Control XL MK3'. Unverified: which mode it powers on in.",
+  "size": [25.0, 23.9],
+  "controls": [
+    {"kind": "encoder", "num": 13, "count": 8, "ch": 15, "name": "Encoder {n} (row 1)", "x": 5.09, "y": 2.12, "w": 1.5, "h": 1.5, "dx": 2.42},
+    {"kind": "encoder", "num": 21, "count": 8, "ch": 15, "name": "Encoder {n} (row 2)", "x": 5.09, "y": 4.96, "w": 1.5, "h": 1.5, "dx": 2.42},
+    {"kind": "encoder", "num": 29, "count": 8, "ch": 15, "name": "Encoder {n} (row 3)", "x": 5.09, "y": 7.9, "w": 1.5, "h": 1.5, "dx": 2.42},
+    {"kind": "fader", "num": 5, "count": 8, "ch": 15, "name": "Fader {n}", "x": 5.14, "y": 11.59, "w": 1.4, "h": 6.9, "dx": 2.42},
+    {"kind": "button", "num": 37, "count": 8, "ch": 15, "name": "Button {n}", "x": 4.79, "y": 19.75, "w": 2.1, "h": 1.05, "dx": 2.42},
+    {"kind": "button", "num": 45, "count": 8, "ch": 15, "name": "Button {n} (row 2)", "x": 4.79, "y": 21.64, "w": 2.1, "h": 1.05, "dx": 2.42}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Page up", "glyph": "∧", "x": 1.05, "y": 5.29, "w": 1.15, "h": 1.2},
+    {"kind": "button", "name": "Page down", "glyph": "∨", "x": 2.3, "y": 5.29, "w": 1.15, "h": 1.2},
+    {"kind": "button", "name": "Track left", "glyph": "<", "x": 1.05, "y": 8.26, "w": 1.15, "h": 1.2},
+    {"kind": "button", "name": "Track right", "glyph": ">", "x": 2.3, "y": 8.26, "w": 1.15, "h": 1.2},
+    {"kind": "button", "name": "Record", "glyph": "●", "x": 1.05, "y": 11.65, "w": 2.4, "h": 1.1},
+    {"kind": "button", "name": "Play", "glyph": "▶", "x": 1.05, "y": 12.9, "w": 2.4, "h": 1.1},
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 1.05, "y": 15.76, "w": 2.4, "h": 1.15},
+    {"kind": "button", "name": "Mode", "glyph": "MODE", "x": 1.05, "y": 17.03, "w": 2.4, "h": 1.15},
+    {"kind": "button", "name": "Solo / Arm", "glyph": "SOLO / ARM", "x": 1.05, "y": 19.75, "w": 3.3, "h": 1.05},
+    {"kind": "button", "name": "Mute / Select", "glyph": "MUTE / SELECT", "x": 1.05, "y": 21.64, "w": 3.3, "h": 1.05}
+  ],
+  "screens": [[0.85, 2.02, 2.87, 1.73]],
+  "labels": [["PAGE", 2.25, 4.9, "center"], ["TRACK", 2.25, 7.9, "center"], ["SETTINGS", 2.25, 9.9, "center"], ["EDIT", 2.25, 18.55, "center"], ["DAW CONTROL", 2.7, 21.3, "center"], ["DAW MIXER", 2.7, 23.2, "center"]],
+  "led": "#4fc3f7"
+}

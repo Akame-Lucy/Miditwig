@@ -1,0 +1,41 @@
+{
+  "name": "nanoKEY Studio",
+  "maker": "Korg",
+  "match": ["nanoKEY Studio"],
+  "note": "Factory scene 1, global channel 1: knobs CC 20-27, pads notes 43, 48, 50, 49 (top) and 36, 38, 42, 46 (bottom), sustain button CC 64, 25 keys from note 48. Pads 2-4 send the same notes as keys C3, C#3, D3, so they are drawn without MIDI. Touchpad: Pitch/Mod mode X = pitch bend, Y = CC 1; X-Y mode CC 16 / 17; Touch Scale mode notes + CC 19. Scenes 2-8 move the knobs to other CCs. Sources: factory scene set in Korg KONTROL Editor 2.5.1, Korg owner's manual and MIDI implementation. ALSA name from linux-hardware.org USB 0944:0133 probes. Unverified: which touchpad mode is active at power-on (drawn as Pitch/Mod), lowest key 48 (inferred from the octave range).",
+  "size": [27.8, 16.0],
+  "led": "#f2f2f2",
+  "controls": [
+    {"kind": "knob", "num": 20, "count": 4, "name": "Knob {n}", "x": 0.75, "y": 2.25, "w": 1.46, "h": 1.46, "dx": 2.43},
+    {"kind": "knob", "num": 24, "name": "Knob 5", "x": 0.75, "y": 4.57, "w": 1.46, "h": 1.46},
+    {"kind": "knob", "num": 25, "name": "Knob 6", "x": 3.18, "y": 4.57, "w": 1.46, "h": 1.46},
+    {"kind": "knob", "num": 26, "name": "Knob 7", "x": 5.61, "y": 4.57, "w": 1.46, "h": 1.46},
+    {"kind": "knob", "num": 27, "name": "Knob 8", "x": 8.04, "y": 4.57, "w": 1.46, "h": 1.46},
+    {"kind": "pad", "type": "pb", "num": 0, "name": "Touchpad (Pitch/Mod mode, X = pitch bend)", "x": 10.89, "y": 2.2, "w": 5.92, "h": 4.63},
+    {"kind": "pad", "type": "note", "num": 43, "name": "Pad 1", "x": 18.2, "y": 2.15, "w": 1.91, "h": 1.96},
+    {"kind": "pad", "type": "note", "num": 36, "name": "Pad 5", "x": 18.2, "y": 4.44, "w": 1.91, "h": 1.96},
+    {"kind": "pad", "type": "note", "num": 38, "name": "Pad 6", "x": 20.48, "y": 4.44, "w": 1.91, "h": 1.96},
+    {"kind": "pad", "type": "note", "num": 42, "name": "Pad 7", "x": 22.77, "y": 4.44, "w": 1.91, "h": 1.96},
+    {"kind": "pad", "type": "note", "num": 46, "name": "Pad 8", "x": 25.05, "y": 4.44, "w": 1.91, "h": 1.96},
+    {"kind": "button", "num": 64, "name": "Sustain", "x": 3.53, "y": 7.19, "w": 1.07, "h": 0.57},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 1.0, "y": 8.41, "w": 25.69, "h": 6.69}
+  ],
+  "decor": [
+    {"kind": "pad", "name": "Pad 2 (same note as a key)", "x": 20.48, "y": 2.15, "w": 1.91, "h": 1.96},
+    {"kind": "pad", "name": "Pad 3 (same note as a key)", "x": 22.77, "y": 2.15, "w": 1.91, "h": 1.96},
+    {"kind": "pad", "name": "Pad 4 (same note as a key)", "x": 25.05, "y": 2.15, "w": 1.91, "h": 1.96},
+    {"kind": "button", "name": "Octave -", "x": 0.72, "y": 7.19, "w": 1.1, "h": 0.57, "glyph": "−"},
+    {"kind": "button", "name": "Octave +", "x": 2.13, "y": 7.19, "w": 1.1, "h": 0.57, "glyph": "+"},
+    {"kind": "button", "name": "Touch Scale", "x": 5.56, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "X-Y", "x": 7.02, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "Pitch / Mod", "x": 8.43, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "Scene", "x": 18.22, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "Shift / Tap", "x": 19.63, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "Arp", "x": 21.01, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "Chord Pad", "x": 23.07, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "Easy Scale", "x": 24.5, "y": 7.19, "w": 1.1, "h": 0.57},
+    {"kind": "button", "name": "Scale Guide", "x": 25.91, "y": 7.19, "w": 1.1, "h": 0.57}
+  ],
+  "labels": [["OCTAVE", 1.95, 6.9, "center"], ["SUSTAIN", 4.07, 6.9, "center"], ["TOUCH SCALE", 6.14, 6.9, "center"], ["X-Y", 7.57, 6.9, "center"], ["PITCH / MOD", 8.98, 6.9, "center"], ["SCENE", 18.77, 6.9, "center"], ["SHIFT / TAP", 20.18, 6.9, "center"], ["ARP", 21.56, 6.9, "center"], ["CHORD PAD", 23.62, 6.9, "center"], ["EASY SCALE", 25.05, 6.9, "center"], ["SCALE GUIDE", 26.46, 6.9, "center"], ["ARP TYPE", 18.2, 1.93, "left"], ["ARP RANGE", 20.48, 1.93, "left"], ["KEY SYNC", 22.77, 1.93, "left"], ["WIRELESS", 25.05, 1.93, "left"], ["GATE TYPE -", 18.2, 4.34, "left"], ["GATE TYPE +", 20.48, 4.34, "left"], ["SCALE -", 22.77, 4.34, "left"], ["SCALE +", 25.05, 4.34, "left"]],
+  "lines": [[0.53, 1.43, 27.27, 1.43]]
+}

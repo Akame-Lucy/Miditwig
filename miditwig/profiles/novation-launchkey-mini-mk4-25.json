@@ -1,0 +1,45 @@
+{
+  "name": "Launchkey Mini 25 MK4", "maker": "Novation", "match": ["Launchkey Mini MK4 25"],
+  "note": "Standalone (power-on) mode: encoders in Custom 1 page 1 send CC 21-28 (page 2: CC 29-36), keys channel 1 from C2 (note 48), Drum pad mode notes 36-51 on channel 10, Record CC 117 on channel 16; Play sends MIDI Start (Shift+Play: Stop), which Miditwig can't map, so it is decor. Sources: Launchkey Mini 25 MK4 user guide v3 (pp. 15, 21, 48), Launchkey MK4 Programmer's Reference v3 (Standalone mode, p.6), Novation Components default custom mode, Spectrasonics Omnisphere hardware guide, aconnect output in Alonsoe44/KeyStack (Mini MK4 37). Unverified: encoder channel (Components default is the keys channel, 1) and mod strip CC 1.",
+  "size": [33.9, 17.7],
+  "led": "#3d7dff",
+  "controls": [
+    {"kind": "strip", "type": "pb", "num": 0, "name": "Pitch strip", "x": 2.07, "y": 1.0, "w": 1.46, "h": 6.68},
+    {"kind": "strip", "num": 1, "name": "Mod strip", "x": 3.95, "y": 1.0, "w": 1.49, "h": 6.68},
+    {"kind": "button", "ch": 15, "num": 117, "name": "Record", "glyph": "●", "x": 8.97, "y": 5.05, "w": 1.93, "h": 1.19},
+    {"kind": "encoder", "num": 21, "count": 8, "name": "Encoder {n}", "x": 13.35, "y": 1.01, "w": 1.3, "h": 1.3, "dx": 2.21},
+    {"kind": "pad", "type": "note", "ch": 9, "nums": [40, 41, 42, 43, 48, 49, 50, 51], "name": "Pad {n}", "x": 13.06, "y": 3.53, "w": 1.88, "h": 1.88, "dx": 2.21},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 36, "name": "Pad 9", "x": 13.06, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 37, "name": "Pad 10", "x": 15.27, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 38, "name": "Pad 11", "x": 17.48, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 39, "name": "Pad 12", "x": 19.69, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 44, "name": "Pad 13", "x": 21.9, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 45, "name": "Pad 14", "x": 24.11, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 46, "name": "Pad 15", "x": 26.32, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 47, "name": "Pad 16", "x": 28.53, "y": 5.74, "w": 1.88, "h": 1.88},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 1.99, "y": 9.55, "w": 30.12, "h": 7.9}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 6.76, "y": 3.53, "w": 1.93, "h": 1.19},
+    {"kind": "button", "name": "Settings", "glyph": "SETTINGS", "x": 8.97, "y": 3.53, "w": 1.93, "h": 1.19},
+    {"kind": "button", "name": "Play", "glyph": "▶", "x": 6.76, "y": 5.05, "w": 1.93, "h": 1.19},
+    {"kind": "button", "name": "Octave -", "glyph": "OCT −", "x": 6.76, "y": 6.52, "w": 1.93, "h": 1.19},
+    {"kind": "button", "name": "Octave +", "glyph": "OCT +", "x": 8.97, "y": 6.52, "w": 1.93, "h": 1.19},
+    {"kind": "button", "name": "Arp", "glyph": "ARP", "x": 11.51, "y": 0.36, "w": 1.19, "h": 1.19},
+    {"kind": "button", "name": "Scale", "glyph": "SCALE", "x": 11.51, "y": 1.79, "w": 1.19, "h": 1.19},
+    {"kind": "button", "name": "Pad bank up", "glyph": "▲", "x": 11.51, "y": 3.53, "w": 1.19, "h": 1.99},
+    {"kind": "button", "name": "Pad bank down", "glyph": "▼", "x": 11.51, "y": 5.74, "w": 1.19, "h": 1.99},
+    {"kind": "button", "name": "Encoder bank up", "glyph": "▲", "x": 30.73, "y": 0.36, "w": 1.19, "h": 1.19},
+    {"kind": "button", "name": "Encoder bank down", "glyph": "▼", "x": 30.73, "y": 1.79, "w": 1.19, "h": 1.19},
+    {"kind": "button", "name": "Scene launch", "glyph": ">", "x": 30.73, "y": 3.53, "w": 1.19, "h": 1.88},
+    {"kind": "button", "name": "Function", "glyph": "FUNC", "x": 30.73, "y": 5.74, "w": 1.19, "h": 1.88}
+  ],
+  "screens": [[6.76, 0.95, 4.14, 1.98]],
+  "labels": [
+    ["PITCH", 2.8, 7.98, "center"],
+    ["MODULATION", 4.7, 7.98, "center"],
+    ["ENCODER MODE", 21.7, 2.84, "center"],
+    ["PAD MODE", 21.7, 8.31, "center"]
+  ],
+  "lines": [[13.06, 2.84, 20.4, 2.84], [23.0, 2.84, 30.41, 2.84], [13.06, 8.31, 20.9, 8.31], [22.5, 8.31, 30.41, 8.31]]
+}

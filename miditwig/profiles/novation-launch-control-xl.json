@@ -1,0 +1,29 @@
+{
+  "name": "Launch Control XL", "maker": "Novation", "match": ["Launch Control XL"],
+  "note": "Factory template 1 (hold Factory, press Track Focus 1), channel 9: knobs CC 13-20/29-36/49-56, faders CC 77-84, Track Focus notes 41-44/57-60, Track Control notes 73-76/89-92, Device/Mute/Solo/Record Arm notes 105-108, Send ▲▼ CC 104-105, Track ◀▶ CC 106-107. LEDs (Programmer's Reference v2, legacy Launchpad protocol on ch 9 / 0x98 & 0xB8): velocity = (16*G)+R+12 (Red=15, Green=60, Yellow=62, Amber=63). Track Focus/Control are bi-colour (default Amber 63); Device/Mute/Solo/Record Arm are yellow (62); Send/Track select are red (15). Knob LEDs require SysEx and have no led entry. Sources: Ableton's Launch_Control_XL script (channel 8 zero-based), DrivenByMoss, Ardour's LCXL map, Programmer's Reference v2. MK1 and MK2 share name and map. Unverified: which template it powers on in; fader/button-row positions (from photos).",
+  "size": [24.0, 24.0],
+  "led_colors": {"Red": 15, "Green": 60, "Yellow": 62, "Amber": 63},
+  "controls": [
+    {"kind": "knob", "num": 13, "count": 8, "ch": 8, "name": "Send A {n}", "x": 1.14, "y": 2.61, "w": 2.0, "h": 2.0, "dx": 2.4},
+    {"kind": "knob", "num": 29, "count": 8, "ch": 8, "name": "Send B {n}", "x": 1.14, "y": 5.82, "w": 2.0, "h": 2.0, "dx": 2.4},
+    {"kind": "knob", "num": 49, "count": 8, "ch": 8, "name": "Pan/Device {n}", "x": 1.14, "y": 8.98, "w": 2.0, "h": 2.0, "dx": 2.4},
+    {"kind": "fader", "num": 77, "count": 8, "ch": 8, "name": "Fader {n}", "x": 1.54, "y": 12.0, "w": 1.2, "h": 7.2, "dx": 2.4},
+    {"kind": "button", "type": "note", "ch": 8, "nums": [41, 42, 43, 44, 57, 58, 59, 60], "led": {"on": 63, "off": 0}, "name": "Track focus {n}", "x": 1.19, "y": 19.75, "w": 1.9, "h": 1.1, "dx": 2.4},
+    {"kind": "button", "type": "note", "ch": 8, "nums": [73, 74, 75, 76, 89, 90, 91, 92], "led": {"on": 63, "off": 0}, "name": "Track control {n}", "x": 1.19, "y": 21.35, "w": 1.9, "h": 1.1, "dx": 2.4},
+    {"kind": "button", "num": 104, "ch": 8, "led": {"on": 15, "off": 0}, "name": "Send select up", "glyph": "▲", "x": 20.8, "y": 6.22, "w": 0.86, "h": 0.9},
+    {"kind": "button", "num": 105, "ch": 8, "led": {"on": 15, "off": 0}, "name": "Send select down", "glyph": "▼", "x": 22.2, "y": 6.22, "w": 0.86, "h": 0.9},
+    {"kind": "button", "num": 106, "ch": 8, "led": {"on": 15, "off": 0}, "name": "Track select left", "glyph": "◀", "x": 20.75, "y": 9.39, "w": 0.88, "h": 0.9},
+    {"kind": "button", "num": 107, "ch": 8, "led": {"on": 15, "off": 0}, "name": "Track select right", "glyph": "▶", "x": 22.14, "y": 9.39, "w": 0.88, "h": 0.9},
+    {"kind": "button", "type": "note", "ch": 8, "num": 105, "led": {"on": 62, "off": 0}, "name": "Device", "x": 22.0, "y": 12.4, "w": 1.0, "h": 1.0},
+    {"kind": "button", "type": "note", "ch": 8, "num": 106, "led": {"on": 62, "off": 0}, "name": "Mute", "x": 22.0, "y": 14.0, "w": 1.0, "h": 1.0},
+    {"kind": "button", "type": "note", "ch": 8, "num": 107, "led": {"on": 62, "off": 0}, "name": "Solo", "x": 22.0, "y": 15.6, "w": 1.0, "h": 1.0},
+    {"kind": "button", "type": "note", "ch": 8, "num": 108, "led": {"on": 62, "off": 0}, "name": "Record Arm", "x": 22.0, "y": 17.2, "w": 1.0, "h": 1.0}
+  ],
+  "decor": [
+    {"kind": "button", "name": "User templates", "x": 20.69, "y": 2.94, "w": 1.08, "h": 1.08},
+    {"kind": "button", "name": "Factory templates", "x": 22.14, "y": 2.94, "w": 1.06, "h": 1.08}
+  ],
+  "labels": [["SEND A", 1.1, 2.04, "left"], ["SEND B", 1.1, 5.14, "left"], ["PAN / DEVICE", 1.1, 8.41, "left"], ["TEMPLATES", 21.94, 2.49, "center"], ["USER", 21.23, 4.3, "center"], ["FACTORY", 22.67, 4.3, "center"], ["SEND SELECT", 21.94, 7.55, "center"], ["TRACK SELECT", 21.94, 10.76, "center"], ["DEVICE", 20.85, 12.9, "center"], ["MUTE", 20.85, 14.5, "center"], ["SOLO", 20.85, 16.1, "center"], ["RECORD ARM", 20.85, 17.7, "center"], ["TRACK FOCUS", 1.19, 19.45, "left"], ["TRACK CONTROL", 1.19, 21.1, "left"], ["1", 2.14, 22.95, "center"], ["2", 4.54, 22.95, "center"], ["3", 6.94, 22.95, "center"], ["4", 9.34, 22.95, "center"], ["5", 11.74, 22.95, "center"], ["6", 14.14, 22.95, "center"], ["7", 16.54, 22.95, "center"], ["8", 18.94, 22.95, "center"]],
+  "lines": [[2.7, 2.04, 19.9, 2.04], [2.7, 5.14, 19.9, 5.14], [3.6, 8.41, 19.9, 8.41]],
+  "led": "#ffb000"
+}

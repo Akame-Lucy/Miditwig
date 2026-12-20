@@ -1,0 +1,32 @@
+{
+  "name": "APC mini", "maker": "Akai Professional", "match": ["APC MINI"],
+  "note": "Fixed MIDI, no modes, all channel 1: clip grid notes 0-63 (bottom-left 0, top-left 56), track buttons notes 64-71, scene buttons 82-89, Shift 98, faders CC 48-56 (master 56). LEDs: Note On ch 1, vel 0 off / 1 on (grid pads also accept 3=red, 5=yellow; 2/4/6 blink). Shift and faders have no LEDs. Sources: Akai APC mini user guide v1.0, Ableton's APC_mini remote script, KarolPasko/T1-MIDI-Integration hardware test. ALSA client 'APC MINI' (port 'APC MINI MIDI 1'); 'APC mini mk2' has its own profile.",
+  "size": [23.9, 20.1],
+  "led": "#4cd94c",
+  "controls": [
+    {"kind": "button", "type": "note", "num": 56, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 8 pad {n}", "x": 0.82, "y": 2.14, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 48, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 7 pad {n}", "x": 0.82, "y": 3.505, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 40, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 6 pad {n}", "x": 0.82, "y": 4.87, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 32, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 5 pad {n}", "x": 0.82, "y": 6.235, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 24, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 4 pad {n}", "x": 0.82, "y": 7.6, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 16, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 3 pad {n}", "x": 0.82, "y": 8.965, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 8, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 2 pad {n}", "x": 0.82, "y": 10.33, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 0, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Row 1 pad {n}", "x": 0.82, "y": 11.695, "w": 2.14, "h": 0.94},
+    {"kind": "button", "type": "note", "num": 82, "count": 8, "dy": 1.365, "led": {"on": 1, "off": 0}, "name": "Scene {n}", "x": 21.85, "y": 2.26, "w": 0.7, "h": 0.7},
+    {"kind": "button", "type": "note", "num": 64, "count": 8, "dx": 2.534, "led": {"on": 1, "off": 0}, "name": "Track {n}", "x": 1.54, "y": 13.25, "w": 0.7, "h": 0.7},
+    {"kind": "button", "type": "note", "num": 98, "name": "Shift", "x": 21.7, "y": 13.2, "w": 0.9, "h": 0.8},
+    {"kind": "fader", "num": 48, "count": 8, "dx": 2.534, "name": "Fader {n}", "x": 1.19, "y": 15.2, "w": 1.4, "h": 4.6},
+    {"kind": "fader", "num": 56, "name": "Master fader", "x": 21.45, "y": 15.2, "w": 1.4, "h": 4.6}
+  ],
+  "labels": [
+    ["SCENE LAUNCH", 22.2, 1.75, "center"],
+    ["CLIP", 22.65, 2.48, "left"], ["STOP", 22.65, 2.74, "left"], ["SOLO", 22.65, 3.975, "left"],
+    ["REC", 22.65, 5.21, "left"], ["ARM", 22.65, 5.47, "left"], ["MUTE", 22.65, 6.705, "left"],
+    ["SELECT", 22.65, 8.07, "left"], ["STOP", 22.65, 11.905, "left"], ["ALL", 22.65, 12.165, "left"],
+    ["CLIPS", 22.65, 12.425, "left"],
+    ["▲", 1.89, 14.3, "center"], ["▼", 4.424, 14.3, "center"], ["◀", 6.958, 14.3, "center"], ["▶", 9.492, 14.3, "center"],
+    ["VOLUME", 12.026, 14.3, "center"], ["PAN", 14.56, 14.3, "center"], ["SEND", 17.094, 14.3, "center"],
+    ["DEVICE", 19.628, 14.3, "center"], ["FADER CTRL", 15.83, 14.75, "center"], ["SHIFT", 22.15, 14.3, "center"]
+  ],
+  "lines": [[11.4, 14.75, 14.9, 14.75], [16.75, 14.75, 20.25, 14.75]]
+}

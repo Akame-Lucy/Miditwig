@@ -1,0 +1,63 @@
+{
+  "name": "DJControl Starlight",
+  "maker": "Hercules",
+  "match": ["DJControl Starlight"],
+  "note": "Standard mode, bass selected, Hot Cue pads, channels 1/2/3/7/8. Mixxx Hercules DJControl Starlight.midi.xml and Hercules product sheet. Shift layers omitted. Unverified: power-on bass/filter selection, exact positions, local mode buttons and LED colour.",
+  "size": [34.0,10.0],
+  "led": "#e53a32",
+  "controls": [
+    {"kind":"encoder","ch":1,"num":9,"name":"Deck A jog","x":3.15,"y":1.25,"w":5.8,"h":5.8},
+    {"kind":"encoder","ch":2,"num":9,"name":"Deck B jog","x":25.05,"y":1.25,"w":5.8,"h":5.8},
+
+    {"kind":"fader","ch":1,"num":8,"name":"Deck A tempo","x":0.8,"y":1.55,"w":1.0,"h":4.95},
+    {"kind":"fader","ch":2,"num":8,"name":"Deck B tempo","x":32.2,"y":1.55,"w":1.0,"h":4.95},
+
+    {"kind":"knob","ch":1,"num":0,"name":"Deck A volume","x":10.1,"y":1.05,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":2,"num":0,"name":"Deck B volume","x":22.25,"y":1.05,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":1,"num":2,"name":"Deck A bass","x":10.1,"y":3.7,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":2,"num":2,"name":"Deck B bass","x":22.25,"y":3.7,"w":1.65,"h":1.65},
+
+    {"kind":"button","type":"note","ch":1,"num":12,"name":"Deck A headphone cue","glyph":"A","x":13.15,"y":3.7,"w":1.55,"h":0.9},
+    {"kind":"button","type":"note","ch":2,"num":12,"name":"Deck B headphone cue","glyph":"B","x":19.3,"y":3.7,"w":1.55,"h":0.9},
+    {"kind":"button","type":"note","ch":0,"num":3,"name":"Shift","glyph":"SHIFT","x":13.0,"y":5.15,"w":1.8,"h":0.9},
+    {"kind":"button","type":"note","ch":1,"num":3,"name":"Vinyl","glyph":"VINYL","x":19.2,"y":5.15,"w":1.8,"h":0.9},
+
+    {"kind":"fader","ch":0,"num":0,"name":"Crossfader","x":13.6,"y":7.65,"w":6.8,"h":0.8},
+
+    {"kind":"button","type":"note","ch":1,"num":5,"name":"Deck A sync","glyph":"SYNC","x":0.45,"y":7.65,"w":1.55,"h":1.55},
+    {"kind":"button","type":"note","ch":1,"num":6,"name":"Deck A cue","glyph":"CUE","x":2.25,"y":7.65,"w":1.55,"h":1.55},
+    {"kind":"button","type":"note","ch":1,"num":7,"name":"Deck A play/pause","glyph":"▶","x":4.05,"y":7.65,"w":1.55,"h":1.55},
+    {"kind":"pad","type":"note","ch":6,"num":0,"count":4,"dx":1.65,"name":"Deck A hot cue {n}","x":6.0,"y":7.65,"w":1.4,"h":1.55},
+
+    {"kind":"button","type":"note","ch":2,"num":5,"name":"Deck B sync","glyph":"SYNC","x":21.65,"y":7.65,"w":1.55,"h":1.55},
+    {"kind":"button","type":"note","ch":2,"num":6,"name":"Deck B cue","glyph":"CUE","x":23.45,"y":7.65,"w":1.55,"h":1.55},
+    {"kind":"button","type":"note","ch":2,"num":7,"name":"Deck B play/pause","glyph":"▶","x":25.25,"y":7.65,"w":1.55,"h":1.55},
+    {"kind":"pad","type":"note","ch":7,"num":0,"count":4,"dx":1.65,"name":"Deck B hot cue {n}","x":27.2,"y":7.65,"w":1.4,"h":1.55}
+  ],
+  "decor": [
+    {"kind":"knob","name":"Master volume","x":13.1,"y":1.05,"w":1.65,"h":1.65},
+    {"kind":"knob","name":"Headphone volume","x":19.25,"y":1.05,"w":1.65,"h":1.65},
+    {"kind":"button","name":"Bass/filter selection","glyph":"BASS","x":16.05,"y":3.7,"w":1.9,"h":0.9}
+  ],
+  "labels": [
+    ["VOL",10.92,0.8,"center"],
+    ["VOL",23.07,0.8,"center"],
+    ["MASTER",13.92,0.8,"center"],
+    ["PHONES",20.07,0.8,"center"],
+    ["BASS / FILTER",10.92,3.42,"center"],
+    ["BASS / FILTER",23.07,3.42,"center"],
+    ["A",6.05,7.4,"center"],
+    ["B",27.95,7.4,"center"],
+    ["CROSSFADE",17.0,7.15,"center"]
+  ],
+  "lines": [
+    [9.5,0.55,9.5,6.8],
+    [24.5,0.55,24.5,6.8],
+    [12.6,6.65,21.4,6.65]
+  ],
+  "ignore": [
+    ["cc",1,40],["cc",2,40],
+    ["note",1,8],["note",2,8],
+    ["cc",1,10],["cc",2,10]
+  ]
+}

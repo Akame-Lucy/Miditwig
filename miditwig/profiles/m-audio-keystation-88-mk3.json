@@ -1,0 +1,31 @@
+{
+  "name": "Keystation 88 MK3", "maker": "M-Audio", "match": ["Keystation 88 MK3"],
+  "note": "Factory default, channel 1, port 1: keys 21-108 (A0-C8), pitch wheel, mod wheel CC 1, volume fader CC 7 (the expression jack sends CC 1 after power-up, per the guide). Source: Keystation 88 MKIII User Guide v1.9, official top-view photo for positions. Arrows and transport send MIDI/Mackie/HUI on port 2 depending on the DAW setting, drawn as decor (in Mackie mode they would send notes 93-100 on channel 1, the same messages as keys 93-100). Unverified: the ALSA name (assumed 'Keystation 88 MK3' like the 49/61 MK3, whose lsusb probes show that pattern; USB 0763:0044), mod wheel CC 1, fader CC 7 and lowest note 21 (inferred, the guide gives no numbers).",
+  "size": [137.8, 21.6],
+  "controls": [
+    {"kind": "fader", "num": 7, "name": "Volume fader", "x": 2.45, "y": 5.8, "w": 0.9, "h": 4.8},
+    {"kind": "wheel", "type": "pb", "num": 0, "name": "Pitch bend", "x": 2.85, "y": 11.7, "w": 1.7, "h": 4.8},
+    {"kind": "wheel", "num": 1, "name": "Modulation", "x": 6.35, "y": 11.7, "w": 1.7, "h": 4.8},
+    {"kind": "keys", "ch": 0, "first": 21, "count": 88, "x": 12.1, "y": 5.9, "w": 122.2, "h": 15.25}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Up", "glyph": "▲", "x": 2.44, "y": 1.94, "w": 0.72, "h": 0.72},
+    {"kind": "button", "name": "Left", "glyph": "◀", "x": 1.54, "y": 2.84, "w": 0.72, "h": 0.72},
+    {"kind": "button", "name": "Enter", "x": 2.44, "y": 2.84, "w": 0.72, "h": 0.72},
+    {"kind": "button", "name": "Right", "glyph": "▶", "x": 3.34, "y": 2.84, "w": 0.72, "h": 0.72},
+    {"kind": "button", "name": "Down", "glyph": "▼", "x": 2.44, "y": 3.74, "w": 0.72, "h": 0.72},
+    {"kind": "button", "name": "Stop", "glyph": "■", "x": 5.45, "y": 2.45, "w": 1.3, "h": 1.3},
+    {"kind": "button", "name": "Play", "glyph": "▶", "x": 7.25, "y": 2.45, "w": 1.3, "h": 1.3},
+    {"kind": "button", "name": "Record", "glyph": "●", "x": 9.25, "y": 2.45, "w": 1.3, "h": 1.3},
+    {"kind": "button", "name": "Advanced", "x": 5.4, "y": 6.2, "w": 1.4, "h": 0.95},
+    {"kind": "button", "name": "Octave −", "glyph": "−", "x": 5.5, "y": 8.75, "w": 1.4, "h": 0.9},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 8.0, "y": 8.75, "w": 1.4, "h": 0.9}
+  ],
+  "labels": [
+    ["VOLUME", 2.9, 5.2, "center"],
+    ["ADVANCED", 7.1, 6.67, "left"],
+    ["OCTAVE", 7.45, 10.15, "center"],
+    ["PITCH", 3.7, 17.3, "center"],
+    ["MODULATION", 5.75, 17.3, "left"]
+  ]
+}

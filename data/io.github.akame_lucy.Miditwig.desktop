@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Miditwig
+GenericName=MIDI Controller Editor
+Comment=Map USB-MIDI controllers to keystrokes, commands and MIDI
+Exec=miditwig
+Icon=io.github.akame_lucy.Miditwig
+Terminal=false
+Categories=AudioVideo;Audio;Midi;Qt;
+Keywords=midi;korg;nanokontrol;akai;novation;arturia;controller;mapping;keymap;usb;
+StartupNotify=true

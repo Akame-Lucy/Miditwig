@@ -1,0 +1,31 @@
+{
+  "name": "Q49 MKII", "maker": "Alesis", "match": ["Q49 MKII"],
+  "note": "Factory default, channel 1: volume slider CC 7, mod wheel CC 1, pitch bend, keys on channel 1. Source: Q49 MKII User Guide v1.0 (pages 2, 4-5, 10-11, 63; it names the port 'Q49 MKII'), product top view on alesis.com. The directional and transport buttons send MIDI/Mackie/HUI on virtual port 2 depending on the DAW setting, drawn as decor. Unverified: slider CC number (the guide only calls it the volume slider) and lowest key = note 36 (C2 per the key legends, octave range ±4).",
+  "size": [82.0, 18.8],
+  "controls": [
+    {"kind": "fader", "num": 7, "name": "Volume slider", "x": 2.11, "y": 5.6, "w": 0.9, "h": 4.45},
+    {"kind": "wheel", "type": "pb", "num": 0, "name": "Pitch bend", "x": 2.91, "y": 11.4, "w": 1.74, "h": 4.88},
+    {"kind": "wheel", "num": 1, "name": "Modulation", "x": 6.4, "y": 11.4, "w": 1.74, "h": 4.88},
+    {"kind": "keys", "ch": 0, "first": 36, "count": 49, "x": 11.4, "y": 5.05, "w": 67.19, "h": 13.55}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Up", "glyph": "▲", "x": 2.04, "y": 1.39, "w": 0.8, "h": 0.8},
+    {"kind": "button", "name": "Left", "glyph": "◀", "x": 0.88, "y": 2.55, "w": 0.8, "h": 0.8},
+    {"kind": "button", "name": "Centre", "glyph": "", "x": 2.04, "y": 2.55, "w": 0.8, "h": 0.8},
+    {"kind": "button", "name": "Right", "glyph": "▶", "x": 3.21, "y": 2.55, "w": 0.8, "h": 0.8},
+    {"kind": "button", "name": "Down", "glyph": "▼", "x": 2.04, "y": 3.71, "w": 0.8, "h": 0.8},
+    {"kind": "button", "name": "Stop", "glyph": "■", "x": 5.06, "y": 2.31, "w": 1.28, "h": 1.28},
+    {"kind": "button", "name": "Play", "glyph": "▶", "x": 6.99, "y": 2.31, "w": 1.28, "h": 1.28},
+    {"kind": "button", "name": "Record", "glyph": "●", "x": 8.9, "y": 2.31, "w": 1.28, "h": 1.28},
+    {"kind": "button", "name": "Advanced", "x": 5.12, "y": 6.12, "w": 1.4, "h": 0.93},
+    {"kind": "button", "name": "Octave −", "glyph": "−", "x": 5.12, "y": 8.61, "w": 1.4, "h": 0.93},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 7.79, "y": 8.61, "w": 1.4, "h": 0.93}
+  ],
+  "labels": [
+    ["VOLUME", 2.56, 5.05, "center"],
+    ["ADVANCED", 6.86, 6.58, "left"],
+    ["OCTAVE", 7.16, 9.95, "center"],
+    ["PITCH", 3.78, 17.1, "center"],
+    ["MODULATION", 7.27, 17.1, "center"]
+  ]
+}

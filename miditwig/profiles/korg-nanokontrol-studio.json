@@ -1,0 +1,34 @@
+{
+  "name": "nanoKONTROL Studio",
+  "maker": "Korg",
+  "match": ["nanoKONTROL Studio"],
+  "note": "Factory MIDI CC (assignable) mode, scene 1, channel 1: knobs CC 13-20, sliders CC 2-6, 8, 9, 12, mute 21-28, solo 29-31, 33-37, rec 38-45, select 46-53, transport/marker/track CC 54-63, 80, 81, jog wheel CC 86 (continuous, up clockwise). Scenes 2-5 send the same CCs on channels 2-5; the DAW modes (Mackie/HUI) send other messages. Source: factory scene set and global data shipped in Korg KONTROL Editor 2.5.1 (identical to Ardour's Korg_nanoKONTROL_Studio.map), Korg owner's manual. ALSA name from linux-hardware.org USB 0944:0134 probes. Unverified: ALSA port name.",
+  "size": [27.8, 16.0],
+  "led": "#f2f2f2",
+  "controls": [
+    {"kind": "button", "num": 54, "name": "Cycle", "glyph": "CYCLE", "x": 0.86, "y": 5.76, "w": 1.31, "h": 0.69},
+    {"kind": "button", "num": 55, "name": "Marker set", "glyph": "SET", "x": 2.58, "y": 5.76, "w": 1.29, "h": 0.69},
+    {"kind": "button", "num": 56, "name": "Marker ◀", "glyph": "◀", "x": 4.25, "y": 5.76, "w": 1.31, "h": 0.69},
+    {"kind": "button", "num": 57, "name": "Marker ▶", "glyph": "▶", "x": 5.95, "y": 5.76, "w": 1.29, "h": 0.69},
+    {"kind": "button", "num": 58, "name": "Rewind", "glyph": "◀◀", "x": 0.91, "y": 6.85, "w": 1.27, "h": 0.67},
+    {"kind": "button", "num": 59, "name": "Fast forward", "glyph": "▶▶", "x": 2.58, "y": 6.85, "w": 1.27, "h": 0.67},
+    {"kind": "button", "num": 60, "name": "Track ◀", "glyph": "◀", "x": 4.27, "y": 6.85, "w": 1.27, "h": 0.67},
+    {"kind": "button", "num": 61, "name": "Track ▶", "glyph": "▶", "x": 5.97, "y": 6.85, "w": 1.27, "h": 0.67},
+    {"kind": "button", "num": 62, "name": "Return to zero", "glyph": "|◀", "x": 0.91, "y": 7.98, "w": 1.24, "h": 1.22},
+    {"kind": "button", "num": 63, "name": "Stop", "glyph": "■", "x": 2.6, "y": 7.98, "w": 1.27, "h": 1.22},
+    {"kind": "button", "num": 80, "name": "Play", "glyph": "▶", "x": 4.25, "y": 7.98, "w": 1.31, "h": 1.22},
+    {"kind": "button", "num": 81, "name": "Record", "glyph": "●", "x": 5.97, "y": 7.98, "w": 1.27, "h": 1.22},
+    {"kind": "button", "nums": [21, 22, 23, 24, 25, 26, 27, 28], "name": "Mute {n}", "glyph": "Mute", "x": 8.5, "y": 2.44, "w": 1.29, "h": 0.69, "dx": 2.34},
+    {"kind": "button", "nums": [29, 30, 31, 33, 34, 35, 36, 37], "name": "Solo {n}", "glyph": "Solo", "x": 8.5, "y": 3.56, "w": 1.29, "h": 0.64, "dx": 2.34},
+    {"kind": "button", "nums": [38, 39, 40, 41, 42, 43, 44, 45], "name": "Rec {n}", "glyph": "Rec", "x": 8.5, "y": 4.66, "w": 1.29, "h": 0.64, "dx": 2.34},
+    {"kind": "button", "nums": [46, 47, 48, 49, 50, 51, 52, 53], "name": "Select {n}", "glyph": "Select", "x": 8.5, "y": 5.76, "w": 1.29, "h": 0.67, "dx": 2.34},
+    {"kind": "knob", "num": 13, "count": 8, "name": "Knob {n}", "x": 8.3, "y": 7.11, "w": 1.64, "h": 1.64, "dx": 2.34},
+    {"kind": "fader", "nums": [2, 3, 4, 5, 6, 8, 9, 12], "name": "Slider {n}", "x": 8.57, "y": 9.55, "w": 1.1, "h": 5.85, "dx": 2.34},
+    {"kind": "encoder", "num": 86, "name": "Jog wheel", "x": 1.62, "y": 10.28, "w": 4.84, "h": 4.84}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Scene", "x": 0.88, "y": 4.68, "w": 1.29, "h": 0.62}
+  ],
+  "labels": [["SCENE", 1.53, 4.44, "center"], ["MARKER", 4.97, 5.52, "center"], ["TRACK", 5.8, 6.64, "center"]],
+  "lines": [[2.63, 5.52, 4.35, 5.52], [5.59, 5.52, 7.24, 5.52], [0.53, 1.43, 27.27, 1.43], [8.0, 1.79, 8.0, 8.96], [8.0, 8.96, 8.53, 9.55], [8.53, 9.55, 8.53, 15.57], [10.34, 1.79, 10.34, 8.96], [10.34, 8.96, 10.87, 9.55], [10.87, 9.55, 10.87, 15.57], [12.69, 1.79, 12.69, 8.96], [12.69, 8.96, 13.21, 9.55], [13.21, 9.55, 13.21, 15.57], [15.03, 1.79, 15.03, 8.96], [15.03, 8.96, 15.55, 9.55], [15.55, 9.55, 15.55, 15.57], [17.37, 1.79, 17.37, 8.96], [17.37, 8.96, 17.9, 9.55], [17.9, 9.55, 17.9, 15.57], [19.71, 1.79, 19.71, 8.96], [19.71, 8.96, 20.24, 9.55], [20.24, 9.55, 20.24, 15.57], [22.06, 1.79, 22.06, 8.96], [22.06, 8.96, 22.58, 9.55], [22.58, 9.55, 22.58, 15.57], [24.4, 1.79, 24.4, 8.96], [24.4, 8.96, 24.92, 9.55], [24.92, 9.55, 24.92, 15.57]]
+}

@@ -1,0 +1,2 @@
+# Miditwig types keystrokes through a virtual keyboard: give the logged-in user access to /dev/uinput.
+KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess"

@@ -1,0 +1,28 @@
+{
+  "name": "Keystation Mini 32 MK3", "maker": "M-Audio", "match": ["Keystation Mini 32 MK3"],
+  "note": "Factory default (reset table), channel 1: 32 keys from 48 (C3), volume knob CC 7, MOD button ramps CC 1 while held, <PB and PB> ramp pitch bend down/up (same message, so PB> is drawn as decor; the PB button stays lit at the centre value), SUST latches. Source: Keystation Mini 32 MK3 User Guide v1.0 (it names the device 'Keystation Mini 32 MK3'; USB 0763:3111 on linux-hardware.org), official top-view photo for positions. Unverified: SUST sending CC 64, lowest note 48 (inferred: ±4 octaves then spans exactly 0-127) and the exact ALSA client name (the probe didn't capture the USB strings).",
+  "size": [41.8, 10.4],
+  "led": "#3fd0e6",
+  "controls": [
+    {"kind": "knob", "num": 7, "name": "Volume", "x": 1.0, "y": 2.2, "w": 1.6, "h": 1.6},
+    {"kind": "button", "num": 64, "name": "Sustain", "glyph": "●", "x": 0.48, "y": 4.95, "w": 1.18, "h": 1.18},
+    {"kind": "button", "type": "pb", "num": 0, "name": "Pitch bend (<PB / PB>)", "glyph": "◀", "x": 0.44, "y": 8.39, "w": 0.79, "h": 1.23},
+    {"kind": "button", "num": 1, "name": "Modulation", "x": 1.43, "y": 8.39, "w": 0.79, "h": 1.23},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 32, "x": 3.56, "y": 2.38, "w": 37.45, "h": 7.04}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Edit", "x": 1.98, "y": 4.95, "w": 1.18, "h": 1.18},
+    {"kind": "button", "name": "Octave −", "glyph": "−", "x": 0.48, "y": 6.61, "w": 1.18, "h": 1.18},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 1.98, "y": 6.61, "w": 1.18, "h": 1.18},
+    {"kind": "button", "name": "PB >", "glyph": "▶", "x": 2.42, "y": 8.39, "w": 0.79, "h": 1.23}
+  ],
+  "labels": [
+    ["VOLUME", 1.8, 4.43, "center"],
+    ["SUST", 1.07, 6.37, "center"],
+    ["EDIT", 2.57, 6.37, "center"],
+    ["OCTAVE", 1.82, 8.08, "center"],
+    ["<PB", 0.84, 9.9, "center"],
+    ["MOD", 1.83, 9.9, "center"],
+    ["PB>", 2.82, 9.9, "center"]
+  ]
+}

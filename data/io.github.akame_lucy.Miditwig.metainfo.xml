@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.akame_lucy.Miditwig</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Miditwig</name>
+  <summary>Editor and mapper for USB-MIDI controllers</summary>
+  <developer id="io.github.akame_lucy">
+    <name>Akame Lucy</name>
+  </developer>
+  <description>
+    <p>
+      Miditwig shows your MIDI controller as a 2.5D model you can click, and turns every knob, fader,
+      button, key and pad into keystrokes, shell commands or remapped MIDI for any other application.
+      It ships with profiles for controllers from Korg, Novation, Akai, Arturia, Native Instruments,
+      Behringer, M-Audio, Roland and more, and learns any other class-compliant USB-MIDI device.
+    </p>
+    <ul>
+      <li>Keystrokes and mouse actions on Wayland and X11 through virtual input devices</li>
+      <li>Commands that follow a fader, such as system volume or screen brightness</li>
+      <li>MIDI remapping with range, curves, pickup and toggle buttons on the "Miditwig Out" port</li>
+      <li>Up to eight layers, macros, OSC output, MIDI thru and LED feedback to the controller</li>
+      <li>A small background engine that also runs on a dedicated machine without a screen</li>
+      <li>Device list, live MIDI monitor, light and dark themes</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.akame_lucy.Miditwig.desktop</launchable>
+  <icon type="stock">io.github.akame_lucy.Miditwig</icon>
+  <url type="homepage">https://github.com/Akame-Lucy/Miditwig</url>
+  <url type="bugtracker">https://github.com/Akame-Lucy/Miditwig/issues</url>
+  <url type="vcs-browser">https://github.com/Akame-Lucy/Miditwig</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The editor with a nanoKONTROL2 (dark theme)</caption>
+      <image>https://raw.githubusercontent.com/Akame-Lucy/Miditwig/main/data/screenshots/editor-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Light theme</caption>
+      <image>https://raw.githubusercontent.com/Akame-Lucy/Miditwig/main/data/screenshots/editor-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Connected USB-MIDI devices</caption>
+      <image>https://raw.githubusercontent.com/Akame-Lucy/Miditwig/main/data/screenshots/devices-light.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Midi</category>
+  </categories>
+  <keywords>
+    <keyword>MIDI</keyword>
+    <keyword>controller</keyword>
+    <keyword>nanoKONTROL2</keyword>
+    <keyword>Korg</keyword>
+    <keyword>Akai</keyword>
+    <keyword>Novation</keyword>
+    <keyword>Arturia</keyword>
+    <keyword>keymap</keyword>
+  </keywords>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="light">#f0f0f0</color>
+    <color type="primary" scheme_preference="dark">#101011</color>
+  </branding>
+  <releases>
+    <release version="1.0.0" date="2026-12-20">
+      <description>
+        <p>First public release of Miditwig 1 “Cake”.</p>
+        <ul>
+          <li>Profiles for many controllers from Korg, Novation, Akai, Arturia, Native Instruments and others</li>
+          <li>Layers, macros, value curves and pickup, mouse actions, OSC output and MIDI thru</li>
+          <li>LED feedback to the controller and device init messages</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

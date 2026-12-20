@@ -1,0 +1,43 @@
+{
+  "name": "Komplete Kontrol A25", "maker": "Native Instruments", "match": ["KOMPLETE KONTROL A25"],
+  "note": "Class-compliant USB-MIDI port (USB class 01, snd-usb-audio, linux-hardware.org 17cc:1730), channel 1: keys, pitch wheel (pitch bend) and mod wheel (CC 1) only. Knobs and buttons talk to NI's host software (NIHIA, Windows/macOS only), so they are drawn but send nothing here. Sources: KK A-Series manual (2021) top view, DrivenByMoss docs. Unverified: lowest note 48 at the default octave; size 48.6 x 25.5 cm scaled from the manual drawing (23.5 mm keys); MIDI mode (SHIFT + PLUG-IN) and its CC numbers without NI software.",
+  "size": [48.6, 25.5],
+  "controls": [
+    {"kind": "wheel", "type": "pb", "num": 0, "name": "Pitch wheel", "x": 2.3, "y": 16.7, "w": 2.16, "h": 6.55},
+    {"kind": "wheel", "num": 1, "name": "Mod wheel", "x": 5.83, "y": 16.7, "w": 2.2, "h": 6.55},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 10.5, "y": 11.7, "w": 35.36, "h": 13.6}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 1.53, "y": 1.59, "w": 2.42, "h": 1.05},
+    {"kind": "button", "name": "Scale", "glyph": "SCALE", "x": 4.33, "y": 1.59, "w": 2.42, "h": 1.05},
+    {"kind": "button", "name": "Arp", "glyph": "ARP", "x": 7.13, "y": 1.59, "w": 2.42, "h": 1.05},
+    {"kind": "button", "name": "Undo", "glyph": "UNDO", "x": 1.53, "y": 2.96, "w": 2.42, "h": 1.1},
+    {"kind": "button", "name": "Quantize", "glyph": "QUANT", "x": 4.33, "y": 2.96, "w": 2.42, "h": 1.1},
+    {"kind": "button", "name": "Ideas", "glyph": "IDEAS", "x": 7.13, "y": 2.96, "w": 2.42, "h": 1.1},
+    {"kind": "button", "name": "Loop", "glyph": "LOOP", "x": 1.53, "y": 5.57, "w": 2.42, "h": 0.96},
+    {"kind": "button", "name": "Metro", "glyph": "METRO", "x": 4.33, "y": 5.57, "w": 2.42, "h": 0.96},
+    {"kind": "button", "name": "Tempo", "glyph": "TEMPO", "x": 7.13, "y": 5.57, "w": 2.42, "h": 0.96},
+    {"kind": "button", "name": "Play", "glyph": "▶", "x": 1.53, "y": 6.85, "w": 2.42, "h": 1.49},
+    {"kind": "button", "name": "Rec", "glyph": "●", "x": 4.33, "y": 6.85, "w": 2.42, "h": 1.49},
+    {"kind": "button", "name": "Stop", "glyph": "■", "x": 7.13, "y": 6.85, "w": 2.42, "h": 1.49},
+    {"kind": "button", "name": "Preset up", "glyph": "PRESET ▲", "x": 11.2, "y": 3.76, "w": 2.7, "h": 1.08},
+    {"kind": "button", "name": "Preset down", "glyph": "PRESET ▼", "x": 11.2, "y": 5.16, "w": 2.7, "h": 1.05},
+    {"kind": "button", "name": "Page left (M)", "glyph": "◀", "x": 11.3, "y": 7.1, "w": 1.06, "h": 1.24},
+    {"kind": "button", "name": "Page right (S)", "glyph": "▶", "x": 12.67, "y": 7.1, "w": 1.18, "h": 1.24},
+    {"kind": "encoder", "name": "Knob 1", "x": 15.69, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "encoder", "name": "Knob 2", "x": 18.5, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "encoder", "name": "Knob 3", "x": 21.31, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "encoder", "name": "Knob 4", "x": 24.12, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "encoder", "name": "Knob 5", "x": 26.93, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "encoder", "name": "Knob 6", "x": 29.74, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "encoder", "name": "Knob 7", "x": 32.55, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "encoder", "name": "Knob 8", "x": 35.36, "y": 4.16, "w": 1.75, "h": 1.75},
+    {"kind": "button", "name": "Browser", "glyph": "BROWSER", "x": 39.0, "y": 1.53, "w": 2.45, "h": 1.1},
+    {"kind": "button", "name": "Plug-in (MIDI)", "glyph": "PLUG-IN", "x": 41.85, "y": 1.53, "w": 2.45, "h": 1.1},
+    {"kind": "button", "name": "Track (Instance)", "glyph": "TRACK", "x": 44.65, "y": 1.53, "w": 2.45, "h": 1.1},
+    {"kind": "encoder", "name": "4-D encoder", "x": 41.78, "y": 4.3, "w": 2.55, "h": 2.55},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT ◀", "x": 2.48, "y": 13.7, "w": 2.49, "h": 1.2},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT ▶", "x": 5.32, "y": 13.7, "w": 2.48, "h": 1.2}
+  ],
+  "screens": [[11.2, 1.43, 2.7, 1.27]]
+}

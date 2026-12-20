@@ -1,0 +1,24 @@
+{
+  "name": "AKM320", "maker": "Midiplus", "match": ["AKM320"],
+  "note": "Factory default, channel 1: 32 mini keys 41-72 (F2-C5), pitch wheel, mod wheel CC 1, volume slider CC 7. Source: Midiplus AKM320 English manual (panel drawing for positions; it counts note 0 as C-1 and puts the first C at C3), aconnect output client 'AKM320', port 'AKM320 MIDI 1' (LMMS forum t=36547, Linux Mint forum t=269730; USB 1acc:3c01). Unverified: mod wheel CC 1, slider CC 7, channel 1 and lowest note 41 (the manual gives no numbers); octave/transpose buttons assumed to send nothing.",
+  "size": [46.0, 12.5],
+  "controls": [
+    {"kind": "wheel", "type": "pb", "num": 0, "name": "Pitch bend", "x": 1.85, "y": 0.95, "w": 1.3, "h": 3.8},
+    {"kind": "wheel", "num": 1, "name": "Modulation", "x": 4.25, "y": 0.95, "w": 1.3, "h": 3.8},
+    {"kind": "fader", "num": 7, "name": "Volume", "x": 1.75, "y": 5.95, "w": 3.7, "h": 0.85},
+    {"kind": "keys", "ch": 0, "first": 41, "count": 32, "x": 7.19, "y": 4.11, "w": 37.76, "h": 8.3}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Octave −", "glyph": "−", "x": 1.9, "y": 7.95, "w": 1.65, "h": 0.85},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 3.85, "y": 7.95, "w": 1.65, "h": 0.85},
+    {"kind": "button", "name": "Transpose −", "glyph": "−", "x": 1.9, "y": 9.75, "w": 1.65, "h": 0.85},
+    {"kind": "button", "name": "Transpose +", "glyph": "+", "x": 3.85, "y": 9.75, "w": 1.65, "h": 0.85}
+  ],
+  "labels": [
+    ["PITCH", 2.5, 5.35, "center"],
+    ["MODULATION", 4.9, 5.35, "center"],
+    ["VOLUME", 3.6, 7.25, "center"],
+    ["OCTAVE", 3.7, 9.1, "center"],
+    ["TRANSPOSE", 3.7, 9.5, "center"]
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "name": "Mixtrack Pro FX",
+  "maker": "Numark",
+  "match": ["Mixtrack Pro FX"],
+  "note": "Default two-deck Hot Cue mapping, channels 1/2, pads 5/6, effects 9/10, global 15/16. Mixxx Numark Mixtrack Pro FX.midi.xml and Numark product specifications. Shift layers omitted. Unverified: ALSA spelling, exact panel geometry, pad startup mode, FX switches and LED colour.",
+  "size": [53.6,24.6],
+  "led": "#e83b35",
+  "controls": [
+    {"kind":"encoder","ch":0,"num":6,"name":"Deck 1 jog","x":3.25,"y":2.3,"w":13.4,"h":13.4},
+    {"kind":"encoder","ch":1,"num":6,"name":"Deck 2 jog","x":36.95,"y":2.3,"w":13.4,"h":13.4},
+
+    {"kind":"fader","ch":0,"num":9,"name":"Deck 1 pitch","x":0.85,"y":3.2,"w":1.25,"h":9.8},
+    {"kind":"fader","ch":1,"num":9,"name":"Deck 2 pitch","x":51.5,"y":3.2,"w":1.25,"h":9.8},
+
+    {"kind":"button","type":"note","ch":0,"nums":[12,11],"dx":1.2,"name":"Deck 1 pitch bend {n}","x":0.3,"y":13.65,"w":1.05,"h":0.9},
+    {"kind":"button","type":"note","ch":1,"nums":[12,11],"dx":1.2,"name":"Deck 2 pitch bend {n}","x":51.05,"y":13.65,"w":1.05,"h":0.9},
+
+    {"kind":"button","type":"note","ch":0,"num":32,"name":"Deck 1 shift","glyph":"SHIFT","x":3.1,"y":1.05,"w":1.9,"h":0.85},
+    {"kind":"button","type":"note","ch":1,"num":32,"name":"Deck 2 shift","glyph":"SHIFT","x":37.0,"y":1.05,"w":1.9,"h":0.85},
+    {"kind":"button","type":"note","ch":0,"num":7,"name":"Deck 1 scratch","glyph":"SCR","x":5.35,"y":1.05,"w":1.9,"h":0.85},
+    {"kind":"button","type":"note","ch":1,"num":7,"name":"Deck 2 scratch","glyph":"SCR","x":39.25,"y":1.05,"w":1.9,"h":0.85},
+
+    {"kind":"button","type":"note","ch":4,"num":64,"name":"Deck 1 loop","glyph":"LOOP","x":10.1,"y":0.9,"w":2.15,"h":1.0},
+    {"kind":"button","type":"note","ch":4,"num":52,"name":"Deck 1 halve loop","glyph":"½","x":12.55,"y":0.9,"w":1.65,"h":1.0},
+    {"kind":"button","type":"note","ch":4,"num":53,"name":"Deck 1 double loop","glyph":"×2","x":14.5,"y":0.9,"w":1.65,"h":1.0},
+    {"kind":"button","type":"note","ch":5,"num":64,"name":"Deck 2 loop","glyph":"LOOP","x":44.0,"y":0.9,"w":2.15,"h":1.0},
+    {"kind":"button","type":"note","ch":5,"num":52,"name":"Deck 2 halve loop","glyph":"½","x":46.45,"y":0.9,"w":1.65,"h":1.0},
+    {"kind":"button","type":"note","ch":5,"num":53,"name":"Deck 2 double loop","glyph":"×2","x":48.4,"y":0.9,"w":1.65,"h":1.0},
+
+    {"kind":"button","type":"note","ch":0,"num":2,"name":"Deck 1 sync","glyph":"SYNC","x":0.7,"y":16.1,"w":2.35,"h":1.65},
+    {"kind":"button","type":"note","ch":0,"num":1,"name":"Deck 1 cue","glyph":"CUE","x":0.7,"y":18.35,"w":2.35,"h":2.25},
+    {"kind":"button","type":"note","ch":0,"num":0,"name":"Deck 1 play/pause","glyph":"▶","x":0.7,"y":21.25,"w":2.35,"h":2.25},
+    {"kind":"button","type":"note","ch":1,"num":2,"name":"Deck 2 sync","glyph":"SYNC","x":35.9,"y":16.1,"w":2.35,"h":1.65},
+    {"kind":"button","type":"note","ch":1,"num":1,"name":"Deck 2 cue","glyph":"CUE","x":35.9,"y":18.35,"w":2.35,"h":2.25},
+    {"kind":"button","type":"note","ch":1,"num":0,"name":"Deck 2 play/pause","glyph":"▶","x":35.9,"y":21.25,"w":2.35,"h":2.25},
+
+    {"kind":"button","type":"note","ch":4,"num":0,"name":"Deck 1 hot cue mode","glyph":"CUE","x":4.0,"y":16.4,"w":2.7,"h":1.05},
+    {"kind":"button","type":"note","ch":4,"num":13,"name":"Deck 1 auto loop mode","glyph":"LOOP","x":7.25,"y":16.4,"w":2.7,"h":1.05},
+    {"kind":"button","type":"note","ch":4,"num":7,"name":"Deck 1 fader cuts mode","glyph":"CUTS","x":10.5,"y":16.4,"w":2.7,"h":1.05},
+    {"kind":"button","type":"note","ch":4,"num":11,"name":"Deck 1 sample mode","glyph":"SAMP","x":13.75,"y":16.4,"w":2.7,"h":1.05},
+
+    {"kind":"button","type":"note","ch":5,"num":0,"name":"Deck 2 hot cue mode","glyph":"CUE","x":39.2,"y":16.4,"w":2.7,"h":1.05},
+    {"kind":"button","type":"note","ch":5,"num":13,"name":"Deck 2 auto loop mode","glyph":"LOOP","x":42.45,"y":16.4,"w":2.7,"h":1.05},
+    {"kind":"button","type":"note","ch":5,"num":7,"name":"Deck 2 fader cuts mode","glyph":"CUTS","x":45.7,"y":16.4,"w":2.7,"h":1.05},
+    {"kind":"button","type":"note","ch":5,"num":11,"name":"Deck 2 sample mode","glyph":"SAMP","x":48.95,"y":16.4,"w":2.7,"h":1.05},
+
+    {"kind":"pad","type":"note","ch":4,"num":20,"count":4,"dx":3.25,"name":"Deck 1 pad {n}","x":4.0,"y":18.15,"w":2.7,"h":2.4},
+    {"kind":"pad","type":"note","ch":4,"num":24,"count":4,"dx":3.25,"name":"Deck 1 lower pad {n}","x":4.0,"y":21.1,"w":2.7,"h":2.4},
+    {"kind":"pad","type":"note","ch":5,"num":20,"count":4,"dx":3.25,"name":"Deck 2 pad {n}","x":39.2,"y":18.15,"w":2.7,"h":2.4},
+    {"kind":"pad","type":"note","ch":5,"num":24,"count":4,"dx":3.25,"name":"Deck 2 lower pad {n}","x":39.2,"y":21.1,"w":2.7,"h":2.4},
+
+    {"kind":"encoder","ch":15,"num":0,"name":"Browse","x":25.85,"y":0.75,"w":1.9,"h":1.9},
+    {"kind":"button","type":"note","ch":15,"num":7,"name":"Browse push","glyph":"SEL","x":25.95,"y":2.95,"w":1.7,"h":0.85},
+    {"kind":"button","type":"note","ch":15,"num":2,"name":"Load deck 1","glyph":"LOAD","x":22.5,"y":1.1,"w":2.4,"h":1.05},
+    {"kind":"button","type":"note","ch":15,"num":3,"name":"Load deck 2","glyph":"LOAD","x":28.7,"y":1.1,"w":2.4,"h":1.05},
+
+    {"kind":"knob","ch":14,"num":35,"name":"Master volume","x":32.35,"y":0.9,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":14,"num":39,"name":"Cue mix","x":18.9,"y":3.5,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":14,"num":47,"name":"Cue gain","x":32.35,"y":3.5,"w":1.8,"h":1.8},
+
+    {"kind":"knob","ch":0,"num":22,"name":"Channel 1 gain","x":22.55,"y":3.25,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":1,"num":22,"name":"Channel 2 gain","x":29.25,"y":3.25,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":0,"num":23,"name":"Channel 1 treble","x":22.55,"y":5.6,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":1,"num":23,"name":"Channel 2 treble","x":29.25,"y":5.6,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":0,"num":24,"name":"Channel 1 mid","x":22.55,"y":7.95,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":1,"num":24,"name":"Channel 2 mid","x":29.25,"y":7.95,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":0,"num":25,"name":"Channel 1 bass","x":22.55,"y":10.3,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":1,"num":25,"name":"Channel 2 bass","x":29.25,"y":10.3,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":0,"num":26,"name":"Channel 1 filter","x":22.55,"y":12.65,"w":1.8,"h":1.8},
+    {"kind":"knob","ch":1,"num":26,"name":"Channel 2 filter","x":29.25,"y":12.65,"w":1.8,"h":1.8},
+
+    {"kind":"button","type":"note","ch":0,"num":27,"name":"Channel 1 headphone cue","glyph":"CUE","x":22.5,"y":14.95,"w":1.9,"h":0.9},
+    {"kind":"button","type":"note","ch":1,"num":27,"name":"Channel 2 headphone cue","glyph":"CUE","x":29.2,"y":14.95,"w":1.9,"h":0.9},
+    {"kind":"fader","ch":0,"num":28,"name":"Channel 1 volume","x":22.75,"y":16.3,"w":1.4,"h":5.1},
+    {"kind":"fader","ch":1,"num":28,"name":"Channel 2 volume","x":29.45,"y":16.3,"w":1.4,"h":5.1},
+    {"kind":"fader","ch":15,"num":8,"name":"Crossfader","x":23.2,"y":22.4,"w":7.2,"h":0.85},
+
+    {"kind":"knob","ch":8,"num":4,"name":"FX dry/wet","x":25.9,"y":5.35,"w":1.8,"h":1.8},
+    {"kind":"encoder","ch":8,"num":5,"name":"FX beats","x":25.9,"y":8.15,"w":1.8,"h":1.8},
+
+    {"kind":"button","type":"note","ch":8,"num":0,"name":"FX high-pass filter","glyph":"HPF","x":18.55,"y":6.5,"w":2.5,"h":1.0},
+    {"kind":"button","type":"note","ch":8,"num":1,"name":"FX low-pass filter","glyph":"LPF","x":18.55,"y":8.0,"w":2.5,"h":1.0},
+    {"kind":"button","type":"note","ch":8,"num":2,"name":"FX flanger","glyph":"FLG","x":18.55,"y":9.5,"w":2.5,"h":1.0},
+    {"kind":"button","type":"note","ch":9,"num":3,"name":"FX echo","glyph":"ECHO","x":32.0,"y":6.5,"w":2.5,"h":1.0},
+    {"kind":"button","type":"note","ch":9,"num":4,"name":"FX reverb","glyph":"REV","x":32.0,"y":8.0,"w":2.5,"h":1.0},
+    {"kind":"button","type":"note","ch":9,"num":5,"name":"FX phaser","glyph":"PHA","x":32.0,"y":9.5,"w":2.5,"h":1.0},
+
+    {"kind":"button","type":"note","ch":8,"num":9,"name":"Deck 1 BPM tap","glyph":"TAP","x":18.55,"y":11.5,"w":2.5,"h":1.05},
+    {"kind":"button","type":"note","ch":9,"num":9,"name":"Deck 2 BPM tap","glyph":"TAP","x":32.0,"y":11.5,"w":2.5,"h":1.05},
+    {"kind":"fader","ch":8,"num":3,"name":"Deck 1 FX paddle","x":19.05,"y":13.4,"w":1.5,"h":3.5},
+    {"kind":"fader","ch":9,"num":3,"name":"Deck 2 FX paddle","x":32.5,"y":13.4,"w":1.5,"h":3.5}
+  ],
+  "decor": [
+    {"kind":"knob","name":"Microphone gain","x":18.9,"y":0.9,"w":1.8,"h":1.8}
+  ],
+  "labels": [
+    ["TEMPO",1.47,2.7,"center"],
+    ["TEMPO",52.12,2.7,"center"],
+    ["MIC",19.8,0.65,"center"],
+    ["MASTER",33.25,0.65,"center"],
+    ["CUE MIX",19.8,3.25,"center"],
+    ["CUE GAIN",33.25,3.25,"center"],
+    ["BROWSE",26.8,0.55,"center"],
+    ["GAIN",23.45,3.0,"center"],
+    ["GAIN",30.15,3.0,"center"],
+    ["DRY / WET",26.8,5.1,"center"],
+    ["BEATS",26.8,7.9,"center"],
+    ["BASS",26.8,11.35,"center"],
+    ["FILTER",26.8,13.65,"center"],
+    ["FX",19.8,6.15,"center"],
+    ["FX",33.25,6.15,"center"],
+    ["1",23.45,16.15,"center"],
+    ["2",30.15,16.15,"center"],
+    ["CROSSFADE",26.8,22.1,"center"]
+  ],
+  "lines": [
+    [17.55,0.55,17.55,24.0],
+    [35.35,0.55,35.35,24.0],
+    [21.7,2.9,21.7,21.55],
+    [31.55,2.9,31.55,21.55],
+    [22.0,21.8,31.3,21.8]
+  ],
+  "ignore": [
+    ["cc",0,41],["cc",1,41],
+    ["note",0,6],["note",1,6]
+  ]
+}

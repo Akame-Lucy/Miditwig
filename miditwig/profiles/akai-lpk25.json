@@ -1,0 +1,21 @@
+{
+  "name": "LPK25",
+  "maker": "Akai Professional",
+  "match": ["LPK25"],
+  "note": "Program 1: 25 keys on ch 1 from note 48 (C3) at the centre octave; the buttons (arpeggiator, tap tempo, sustain, program, octave) send no MIDI of their own. ALSA client 'LPK25' (Ted's Linux MIDI Guide, aconnect). Sources: LPK25 user guide + MIDI chart, LPK25 editor guide. 'LPK25' also catches the LPK25 mk2 / Wireless if their names contain it (same 25 keys, slightly different panel). Unverified: lowest note 48; whether SUSTAIN sends CC 64.",
+  "size": [33.9, 9.7],
+  "controls": [
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 4.17, "y": 1.6, "w": 29.4, "h": 7.8}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Arp on/off", "glyph": "ARP", "x": 0.99, "y": 4.75, "w": 1.1, "h": 1.1},
+    {"kind": "button", "name": "Tap tempo", "glyph": "TAP", "x": 2.47, "y": 4.75, "w": 1.1, "h": 1.1},
+    {"kind": "button", "name": "Sustain", "glyph": "SUS", "x": 0.99, "y": 6.25, "w": 1.1, "h": 1.1},
+    {"kind": "button", "name": "Program", "glyph": "PROG", "x": 2.47, "y": 6.25, "w": 1.1, "h": 1.1},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT–", "x": 0.99, "y": 7.75, "w": 1.1, "h": 1.1},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT+", "x": 2.47, "y": 7.75, "w": 1.1, "h": 1.1}
+  ],
+  "labels": [
+    ["ARPEGGIATOR", 2.02, 4.25, "center"]
+  ]
+}

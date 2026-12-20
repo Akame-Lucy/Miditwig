@@ -1,0 +1,34 @@
+{
+  "name": "APC mini mk2", "maker": "Akai Professional", "match": ["APC mini mk2"],
+  "note": "Session (clip launch) mode, the power-on default, all channel 1 on the Control port: pads notes 0-63 (bottom-left 0, top-left 56), track buttons notes 100-107, scene buttons 112-119, Shift 122, faders CC 48-56 (master 56). LEDs (Communications Protocol v1.0, RGB LED Type & Single Color LED Type): RGB pads use Note On ch 7 (ch 6 zero-based, 0x96) for solid 100% brightness with palette velocity; single-colour track (0x64-0x6B) and scene (0x70-0x77) buttons use Note On ch 1 (0x90), vel 0 off / 1 on (note: led_colors is profile-level so track/scene menus also list RGB names). Shift and faders have no LEDs. Shift+Drum/Note switches the pads to Drum mode (channel 10) or Note mode (channel 1 on the Notes port), which this profile doesn't draw. Sources: Akai APC mini mk2 Communication Protocol v1.0, user guide v1.7, DJj123dj/apc-mini-mk2. ALSA client 'APC mini mk2' (ports '… Control', '… Notes'). Unverified: pad presses on channel 1 in Session mode (the protocol only lists channels for LEDs).",
+  "size": [24.0, 21.0],
+  "led_colors": {"White": 3, "Red": 5, "Orange": 9, "Yellow": 13, "Green": 21, "Cyan": 33, "Light Blue": 37, "Blue": 45, "Purple": 49, "Magenta": 53},
+  "led": "#4cff4c",
+  "controls": [
+    {"kind": "pad", "type": "note", "num": 56, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 8 pad {n}", "x": 0.62, "y": 2.12, "w": 2.31, "h": 1.17},
+    {"kind": "pad", "type": "note", "num": 48, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 7 pad {n}", "x": 0.62, "y": 3.57, "w": 2.31, "h": 1.17},
+    {"kind": "pad", "type": "note", "num": 40, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 6 pad {n}", "x": 0.62, "y": 5.02, "w": 2.31, "h": 1.17},
+    {"kind": "pad", "type": "note", "num": 32, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 5 pad {n}", "x": 0.62, "y": 6.47, "w": 2.31, "h": 1.17},
+    {"kind": "pad", "type": "note", "num": 24, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 4 pad {n}", "x": 0.62, "y": 7.92, "w": 2.31, "h": 1.17},
+    {"kind": "pad", "type": "note", "num": 16, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 3 pad {n}", "x": 0.62, "y": 9.37, "w": 2.31, "h": 1.17},
+    {"kind": "pad", "type": "note", "num": 8, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 2 pad {n}", "x": 0.62, "y": 10.82, "w": 2.31, "h": 1.17},
+    {"kind": "pad", "type": "note", "num": 0, "count": 8, "dx": 2.57, "led": {"ch": 6, "on": 21, "off": 0}, "name": "Row 1 pad {n}", "x": 0.62, "y": 12.27, "w": 2.31, "h": 1.17},
+    {"kind": "button", "type": "note", "num": 112, "count": 8, "dy": 1.45, "led": {"on": 1, "off": 0}, "name": "Scene {n}", "x": 21.93, "y": 2.33, "w": 0.75, "h": 0.75},
+    {"kind": "button", "type": "note", "num": 100, "count": 8, "dx": 2.57, "led": {"on": 1, "off": 0}, "name": "Track {n}", "x": 1.4, "y": 13.98, "w": 0.75, "h": 0.75},
+    {"kind": "button", "type": "note", "num": 122, "name": "Shift", "x": 21.93, "y": 13.98, "w": 0.75, "h": 0.75},
+    {"kind": "fader", "num": 48, "count": 8, "dx": 2.57, "name": "Fader {n}", "x": 1.025, "y": 15.55, "w": 1.5, "h": 4.85},
+    {"kind": "fader", "num": 56, "name": "Master fader", "x": 21.56, "y": 15.55, "w": 1.5, "h": 4.85}
+  ],
+  "labels": [
+    ["SOFT KEYS", 22.31, 1.95, "center"],
+    ["CLIP", 22.8, 2.575, "left"], ["STOP", 22.8, 2.835, "left"], ["SOLO", 22.8, 4.155, "left"],
+    ["MUTE", 22.8, 5.605, "left"], ["REC", 22.8, 6.925, "left"], ["ARM", 22.8, 7.185, "left"],
+    ["SELECT", 22.8, 8.505, "left"], ["DRUM", 22.8, 9.955, "left"], ["NOTE", 22.8, 11.405, "left"],
+    ["STOP", 22.8, 12.595, "left"], ["ALL", 22.8, 12.855, "left"], ["CLIPS", 22.8, 13.115, "left"],
+    ["VOLUME", 1.775, 15.05, "center"], ["PAN", 4.345, 15.05, "center"], ["SEND", 6.915, 15.05, "center"],
+    ["DEVICE", 9.485, 15.05, "center"], ["▲", 12.055, 15.05, "center"], ["▼", 14.625, 15.05, "center"],
+    ["◀", 17.195, 15.05, "center"], ["▶", 19.765, 15.05, "center"], ["FADER CTRL", 5.63, 13.95, "center"],
+    ["SHIFT", 22.31, 15.05, "center"]
+  ],
+  "lines": [[1.775, 14.36, 9.485, 14.36]]
+}

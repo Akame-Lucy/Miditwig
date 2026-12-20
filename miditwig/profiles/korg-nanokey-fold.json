@@ -1,0 +1,27 @@
+{
+  "name": "nanoKEY Fold", "maker": "Korg", "match": ["nanoKEY Fold"],
+  "note": "Factory scene, global channel 1, Pitch/Mod slider mode: 25 keys (fixed velocity), PITCH touch slider = pitch bend, MOD slider = CC 1, sustain button = CC 64 (momentary). Other buttons only change the keyboard's own state. Sources: factory scene set in Korg KONTROL Editor 2.5.1, Korg owner's manual and MIDI implementation (2024). Unverified: ALSA name 'nanoKEY Fold' (no Linux report found, follows Korg's naming), lowest key = note 48 (inferred from the -4..+4 octave range).",
+  "size": [28.2, 7.3],
+  "led": "#ff3b2f",
+  "controls": [
+    {"kind": "strip", "type": "pb", "num": 0, "name": "PITCH slider", "x": 2.7, "y": 0.92, "w": 5.2, "h": 0.62},
+    {"kind": "strip", "num": 1, "name": "MOD slider", "x": 8.48, "y": 0.92, "w": 5.1, "h": 0.62},
+    {"kind": "button", "num": 64, "name": "Sustain", "glyph": "SUS", "x": 0.75, "y": 5.75, "w": 1.13, "h": 1.13},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 2.22, "y": 1.96, "w": 25.54, "h": 4.67}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Touch keyboard", "glyph": "TKBD", "x": 14.54, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Touch CC", "glyph": "TCC", "x": 15.84, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Split", "glyph": "SPLIT", "x": 17.23, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Chord", "glyph": "CHORD", "x": 18.6, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "CC/PC", "glyph": "CC/PC", "x": 19.96, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Easy scale", "glyph": "EASY", "x": 21.36, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Scale guide", "glyph": "GUIDE", "x": 22.73, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Arpeggiator", "glyph": "ARP", "x": 24.09, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Edit / tap", "glyph": "EDIT", "x": 25.41, "y": 0.77, "w": 1.15, "h": 1.15},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT+", "x": 0.88, "y": 3.46, "w": 1.08, "h": 1.08},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT-", "x": 0.88, "y": 4.62, "w": 1.08, "h": 1.08}
+  ],
+  "labels": [["PITCH", 5.3, 1.74, "center"], ["MOD", 11.03, 1.74, "center"]],
+  "lines": [[0.39, 3.35, 2.08, 3.35], [2.08, 3.35, 2.08, 5.68], [2.08, 5.68, 0.39, 5.68], [0.39, 5.68, 0.39, 3.35]]
+}

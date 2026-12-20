@@ -1,0 +1,39 @@
+{
+  "name": "MPK mini IV", "maker": "Akai Professional", "match": ["MPK mini IV"],
+  "note": "Performance port (port 1): keys C3-C5 (48-72), pitch wheel and mod wheel (CC 1) on channel 1, pads bank A notes 36-43. Buttons, encoder and transport go to the DAW/Plugin/Software Control ports as script messages and are drawn as decor. Source: MPK mini IV User Guide v1.0 and setup guides (layout, port roles, USB name 'MPK mini IV', pads chromatic from C1). Unverified: pad channel 10, knob CC 70-77 (Akai's MPK mini default since the mk3) and which preset loads at power-on.",
+  "size": [34.7, 19.2],
+  "controls": [
+    {"kind": "wheel", "type": "pb", "num": 0, "name": "Pitch wheel", "x": 1.64, "y": 1.65, "w": 1.17, "h": 3.45},
+    {"kind": "wheel", "num": 1, "name": "Mod wheel", "x": 4.63, "y": 1.65, "w": 1.17, "h": 3.45},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 40, "name": "Pad 5", "x": 7.47, "y": 0.95, "w": 2.4, "h": 2.4},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 41, "name": "Pad 6", "x": 10.25, "y": 0.95, "w": 2.4, "h": 2.4},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 42, "name": "Pad 7", "x": 13.02, "y": 0.95, "w": 2.4, "h": 2.4},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 43, "name": "Pad 8", "x": 15.8, "y": 0.95, "w": 2.4, "h": 2.4},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 36, "count": 4, "name": "Pad {n}", "x": 7.47, "y": 3.6, "w": 2.4, "h": 2.4, "dx": 2.775},
+    {"kind": "encoder", "num": 70, "count": 4, "name": "Knob {n}", "x": 23.82, "y": 1.08, "w": 1.7, "h": 1.7, "dx": 2.82},
+    {"kind": "encoder", "num": 74, "count": 4, "name": "Knob {n}", "x": 23.82, "y": 4.18, "w": 1.7, "h": 1.7, "dx": 2.82},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 0.3, "y": 9.9, "w": 34.1, "h": 9.0}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Octave down", "glyph": "OCT -", "x": 1.64, "y": 7.03, "w": 1.8, "h": 1.0},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT +", "x": 4.23, "y": 7.03, "w": 1.8, "h": 1.0},
+    {"kind": "button", "name": "Arpeggiator", "glyph": "ARP", "x": 7.87, "y": 6.98, "w": 1.7, "h": 1.05},
+    {"kind": "button", "name": "Latch", "glyph": "LATCH", "x": 9.9, "y": 6.98, "w": 1.7, "h": 1.05},
+    {"kind": "button", "name": "Note repeat", "glyph": "REPEAT", "x": 11.94, "y": 6.98, "w": 1.7, "h": 1.05},
+    {"kind": "button", "name": "Tap tempo", "glyph": "TAP", "x": 13.98, "y": 6.98, "w": 1.7, "h": 1.05},
+    {"kind": "button", "name": "Bank A/B", "glyph": "A/B", "x": 16.02, "y": 6.98, "w": 1.7, "h": 1.05},
+    {"kind": "encoder", "name": "Encoder", "x": 19.96, "y": 2.63, "w": 1.88, "h": 1.88},
+    {"kind": "button", "name": "Bank -", "glyph": "-", "x": 19.22, "y": 5.57, "w": 1.7, "h": 1.0},
+    {"kind": "button", "name": "Bank +", "glyph": "+", "x": 21.2, "y": 5.57, "w": 1.7, "h": 1.0},
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 19.22, "y": 7.03, "w": 1.7, "h": 1.0},
+    {"kind": "button", "name": "Plugin/DAW", "glyph": "PLUGIN/DAW", "x": 21.2, "y": 7.03, "w": 1.7, "h": 1.0},
+    {"kind": "button", "name": "Undo", "glyph": "UNDO", "x": 24.0, "y": 7.03, "w": 1.8, "h": 1.0},
+    {"kind": "button", "name": "Loop", "glyph": "LOOP", "x": 26.07, "y": 7.03, "w": 1.8, "h": 1.0},
+    {"kind": "button", "name": "Stop/Play", "glyph": "■/▶", "x": 28.14, "y": 7.03, "w": 1.8, "h": 1.0},
+    {"kind": "button", "name": "Record", "glyph": "●", "x": 30.21, "y": 7.03, "w": 1.8, "h": 1.0},
+    {"kind": "button", "name": "Overdub", "glyph": "+", "x": 32.28, "y": 7.03, "w": 1.8, "h": 1.0}
+  ],
+  "screens": [[19.9, 1.22, 2.07, 0.94]],
+  "labels": [["BANK", 21.06, 5.2, "center"]],
+  "led": "#ff3b2f"
+}

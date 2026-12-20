@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a change or a new feature for Miditwig.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check existing issues first. For help using Miditwig,
+        ask in [Discussions](https://github.com/Akame-Lucy/Miditwig/discussions).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe your workflow and where you get stuck.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Miditwig to do?
+      description: A concrete example helps us understand the change.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried?
+      description: Describe any workarounds or alternatives you've considered.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: |
+        Include relevant controller models, applications, screenshots
+        or example mappings. Remove private information before posting.

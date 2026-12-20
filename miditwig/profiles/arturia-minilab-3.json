@@ -1,0 +1,23 @@
+{
+  "name": "MiniLab 3", "maker": "Arturia", "match": ["Minilab3"],
+  "note": "ARTURIA mode (factory): knobs CC 74, 71, 76, 77, 93, 18, 19, 16 and faders CC 82, 83, 85, 17 on channel 1, mod strip CC 1, pads bank A notes 36-43 on channel 10 (bank B 44-51), keys from note 48. Sources: Arturia MiniLab 3 manual v1.0.5, sysex-controls (client name), openaudiovisual.com map. Unverified: what the main encoder sends (drawn as decor); \"Minilab3\" may also catch the MiniLab 37.",
+  "size": [35.5, 22.0],
+  "controls": [
+    {"kind": "strip", "type": "pb", "num": 0, "name": "Pitch strip", "x": 2.3, "y": 4.9, "w": 1.75, "h": 5.4},
+    {"kind": "strip", "num": 1, "name": "Mod strip", "x": 4.75, "y": 4.9, "w": 1.75, "h": 5.4},
+    {"kind": "encoder", "nums": [74, 71, 76, 77], "name": "Knob {n}", "x": 11.92, "y": 1.33, "w": 1.55, "h": 1.55, "dx": 3.3},
+    {"kind": "encoder", "nums": [93, 18, 19, 16], "name": "Knob {n}", "x": 11.92, "y": 4.63, "w": 1.55, "h": 1.55, "dx": 3.3},
+    {"kind": "fader", "nums": [82, 83, 85, 17], "name": "Fader {n}", "x": 24.93, "y": 1.85, "w": 1.0, "h": 4.1, "dx": 2.15},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 36, "count": 8, "name": "Pad {n}", "x": 7.9, "y": 8.1, "w": 2.4, "h": 2.27, "dx": 3.26},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 2.14, "y": 12.05, "w": 31.25, "h": 8.8}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 2.46, "y": 1.6, "w": 1.56, "h": 0.9},
+    {"kind": "button", "name": "Hold", "glyph": "HOLD", "x": 4.67, "y": 1.6, "w": 1.6, "h": 0.9},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT-", "x": 2.6, "y": 3.27, "w": 1.4, "h": 0.75},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT+", "x": 4.8, "y": 3.27, "w": 1.4, "h": 0.75},
+    {"kind": "encoder", "name": "Main encoder", "x": 8.25, "y": 4.8, "w": 1.6, "h": 1.6}
+  ],
+  "screens": [[7.4, 0.95, 3.7, 2.0]],
+  "labels": [["CHORD", 5.47, 2.8, "center"], ["TRANSPOSE", 4.4, 4.35, "center"]]
+}

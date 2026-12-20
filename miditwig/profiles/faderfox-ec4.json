@@ -1,0 +1,35 @@
+{
+  "name": "Faderfox EC4",
+  "maker": "Faderfox",
+  "match": ["Faderfox EC4"],
+  "note": "Factory Setup 01, Group 01, channel 1: encoders CC 0-15 (absolute 7-bit, Acc3); push switches send Note 0-15 on ch 1 (ignored here). Groups 2-8 map CC/Note 16-127; Setups 2-15 follow MIDI ch 2-15; Setup 16 is an Ableton template. Sources: official Faderfox EC4 manual (faderfox.de), aconnect -l dump (linuxmusicians.com). Unverified: exact panel placement of SET/GRP/FUNC/SHIFT relative to the OLED.",
+  "size": [18.0, 10.5],
+  "led": "#f2f2f2",
+  "screens": [
+    [5.2, 1.05, 7.6, 1.45]
+  ],
+  "controls": [
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 0, "count": 4, "dx": 3.85, "name": "Encoder {n}", "x": 2.5, "y": 2.95, "w": 1.45, "h": 1.45},
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 4, "count": 4, "dx": 3.85, "name": "Encoder {n}", "x": 2.5, "y": 4.75, "w": 1.45, "h": 1.45},
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 8, "count": 4, "dx": 3.85, "name": "Encoder {n}", "x": 2.5, "y": 6.55, "w": 1.45, "h": 1.45},
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 12, "count": 4, "dx": 3.85, "name": "Encoder {n}", "x": 2.5, "y": 8.35, "w": 1.45, "h": 1.45}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Set", "glyph": "SET", "x": 1.4, "y": 1.35, "w": 1.4, "h": 0.85},
+    {"kind": "button", "name": "Group", "glyph": "GRP", "x": 3.2, "y": 1.35, "w": 1.4, "h": 0.85},
+    {"kind": "button", "name": "Function", "glyph": "FUNC", "x": 13.4, "y": 1.35, "w": 1.4, "h": 0.85},
+    {"kind": "button", "name": "Shift", "glyph": "SHF", "x": 15.2, "y": 1.35, "w": 1.4, "h": 0.85}
+  ],
+  "ignore": [
+    ["note", 0, 0], ["note", 0, 1], ["note", 0, 2], ["note", 0, 3],
+    ["note", 0, 4], ["note", 0, 5], ["note", 0, 6], ["note", 0, 7],
+    ["note", 0, 8], ["note", 0, 9], ["note", 0, 10], ["note", 0, 11],
+    ["note", 0, 12], ["note", 0, 13], ["note", 0, 14], ["note", 0, 15]
+  ],
+  "labels": [
+    ["ENCODERS · CC 0-15", 9.0, 10.1, "center"]
+  ],
+  "lines": [
+    [1.2, 2.72, 16.8, 2.72]
+  ]
+}

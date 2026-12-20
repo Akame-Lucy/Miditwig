@@ -1,0 +1,39 @@
+{
+  "name": "Launchkey Mini MK2", "maker": "Novation", "match": ["Launchkey Mini", "Launchkey Mini MK2"],
+  "note": "Basic Mapping mode (power-on, InControl off), channel 1: knobs CC 21-28, pads notes 36-51 on channel 10, round buttons CC 108/109, scene ▲▼ CC 104/105, track ◀▶ CC 106/107. The original (MK1) Launchkey Mini shares the USB name 'Launchkey Mini' and this MIDI map (one user guide covers both), so it uses this profile too. Sources: Launchkey Mini user guide (MIDI Messages Table p.14), DAW setup guide, linux-hardware.org usb:1235-0035, Novation Components device matching, 2016 novationmusic.com spec (325 x 175 mm). Unverified: channel of knobs and buttons (assumed the keyboard channel, 1), keys starting at note 48, and whether track ◀▶ send in Basic mode (the guide says they only work with InControl).",
+  "size": [32.5, 17.5],
+  "led": "#ff3b2f",
+  "controls": [
+    {"kind": "knob", "num": 21, "count": 8, "name": "Knob {n}", "x": 8.04, "y": 1.11, "w": 1.3, "h": 1.3, "dx": 2.32},
+    {"kind": "pad", "type": "note", "ch": 9, "nums": [40, 41, 42, 43, 48, 49, 50, 51], "name": "Pad {n}", "x": 7.71, "y": 3.22, "w": 1.99, "h": 2.0, "dx": 2.32},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 36, "name": "Pad 9", "x": 7.71, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 37, "name": "Pad 10", "x": 10.03, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 38, "name": "Pad 11", "x": 12.35, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 39, "name": "Pad 12", "x": 14.67, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 44, "name": "Pad 13", "x": 16.99, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 45, "name": "Pad 14", "x": 19.31, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 46, "name": "Pad 15", "x": 21.63, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 47, "name": "Pad 16", "x": 23.95, "y": 5.52, "w": 1.99, "h": 2.0},
+    {"kind": "button", "num": 108, "name": "Round button top", "glyph": "▷", "x": 26.5, "y": 3.51, "w": 1.46, "h": 1.46},
+    {"kind": "button", "num": 109, "name": "Round button bottom", "glyph": "▷", "x": 26.5, "y": 5.79, "w": 1.46, "h": 1.46},
+    {"kind": "button", "num": 104, "name": "Scene ▲", "glyph": "▲", "x": 29.18, "y": 4.26, "w": 1.37, "h": 0.86},
+    {"kind": "button", "num": 105, "name": "Scene ▼", "glyph": "▼", "x": 29.18, "y": 5.66, "w": 1.37, "h": 0.86},
+    {"kind": "button", "num": 106, "name": "Track ◀", "glyph": "◀", "x": 1.33, "y": 3.77, "w": 1.4, "h": 0.86},
+    {"kind": "button", "num": 107, "name": "Track ▶", "glyph": "▶", "x": 3.26, "y": 3.77, "w": 1.4, "h": 0.86},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 1.23, "y": 9.32, "w": 30.06, "h": 7.95}
+  ],
+  "decor": [
+    {"kind": "button", "name": "InControl", "glyph": ">", "x": 5.47, "y": 3.67, "w": 1.13, "h": 1.06},
+    {"kind": "button", "name": "Octave -", "glyph": "−", "x": 1.33, "y": 6.09, "w": 1.4, "h": 0.86},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 3.26, "y": 6.09, "w": 1.4, "h": 0.86}
+  ],
+  "labels": [
+    ["TRACK", 3.03, 3.36, "center"],
+    ["OCTAVE", 3.03, 5.68, "center"],
+    ["SCENE", 31.3, 5.39, "center"],
+    ["1", 8.69, 2.85, "center"], ["2", 11.01, 2.85, "center"], ["3", 13.33, 2.85, "center"], ["4", 15.65, 2.85, "center"],
+    ["5", 17.97, 2.85, "center"], ["6", 20.29, 2.85, "center"], ["7", 22.61, 2.85, "center"], ["8", 24.93, 2.85, "center"],
+    ["9", 8.7, 7.95, "center"], ["10", 11.02, 7.95, "center"], ["11", 13.34, 7.95, "center"], ["12", 15.66, 7.95, "center"],
+    ["13", 17.98, 7.95, "center"], ["14", 20.3, 7.95, "center"], ["15", 22.62, 7.95, "center"], ["16", 24.94, 7.95, "center"]
+  ]
+}

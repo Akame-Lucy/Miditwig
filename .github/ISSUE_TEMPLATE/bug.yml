@@ -1,0 +1,128 @@
+name: Bug report
+description: Report something that isn't working as expected.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. If this is a security problem, please
+        [report it privately](https://github.com/Akame-Lucy/Miditwig/security/advisories/new).
+
+        Issues are public. Check diagnostic output for private information
+        before posting it.
+
+  - type: input
+    id: version
+    attributes:
+      label: Miditwig version
+      description: Give the release version or the Git commit if you built from source.
+    validations:
+      required: true
+
+  - type: input
+    id: distro
+    attributes:
+      label: Linux distribution and version
+      placeholder: "e.g. Fedora 43 or Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation
+    attributes:
+      label: How did you install Miditwig?
+      options:
+        - install.sh
+        - Release wheel
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: installation-other
+    attributes:
+      label: Other installation method
+      description: If you selected Other, tell us how you installed Miditwig.
+
+  - type: dropdown
+    id: display-server
+    attributes:
+      label: Desktop session
+      options:
+        - Wayland
+        - X11
+        - Other or unsure
+    validations:
+      required: true
+
+  - type: input
+    id: controller
+    attributes:
+      label: MIDI controller
+      description: Give the maker and model, or enter None if no controller is involved.
+      placeholder: Korg nanoKONTROL2
+    validations:
+      required: true
+
+  - type: textarea
+    id: config-check
+    attributes:
+      label: Output of miditwigd --check
+      description: |
+        Run `miditwigd --check` in a terminal and paste the output.
+        If the command fails, paste the error instead.
+        Remove any private commands, paths or credentials.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: midi-ports
+    attributes:
+      label: Output of aseqdump -l
+      description: |
+        Connect your controller, run `aseqdump -l` and paste the output.
+        If the command fails, paste the error instead.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Miditwig log
+      description: |
+        In Miditwig, open **Setup → Engine log** and paste the relevant lines.
+        The log lists device names, MIDI port addresses and the full
+        contents of any mapping it had to skip. It never records text
+        you type on your keyboard.
+        Configuration errors can include mapping contents, so remove
+        private commands, paths and credentials before posting.
+      render: text
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Tell us which controls and mappings you used.
+      placeholder: |
+        1. Open Miditwig.
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include any error messages. Screenshots are welcome.
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+{
+  "name": "Launchkey Mini MK3", "maker": "Novation", "match": ["Launchkey Mini MK3"],
+  "note": "Standalone (no DAW), channel 1: knobs in Custom mode send CC 21-28, Drum pad mode notes 36-51 on channel 10, touch strips pitch bend and CC 1, keys from note 48. Sources: Launchkey Mini MK3 user guide 1.1, Novation Components default custom mode (pots CC 21-28), Spectrasonics Omnisphere hardware guide, giezu/LaunchkeyMiniMK3. Unverified: that the knobs power up in Custom mode (in Device/Volume/Pan/Sends they send CC 21-28 on channel 16), the drum note order (taken from the MK2/MK4 docs), and what Play, Record, > and Stop/Solo/Mute send standalone (in DAW mode Play is CC 115 and Record CC 117 on channel 16), so those four are drawn as decor.",
+  "size": [33.0, 17.2],
+  "led": "#2ab7f5",
+  "controls": [
+    {"kind": "strip", "type": "pb", "num": 0, "name": "Pitch strip", "x": 1.47, "y": 1.25, "w": 1.5, "h": 5.9},
+    {"kind": "strip", "num": 1, "name": "Mod strip", "x": 3.49, "y": 1.25, "w": 1.5, "h": 5.9},
+    {"kind": "knob", "num": 21, "count": 8, "name": "Knob {n}", "x": 8.35, "y": 0.97, "w": 1.1, "h": 1.1, "dx": 2.21},
+    {"kind": "pad", "type": "note", "ch": 9, "nums": [40, 41, 42, 43, 48, 49, 50, 51], "name": "Pad {n}", "x": 7.92, "y": 3.06, "w": 1.97, "h": 1.97, "dx": 2.21},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 36, "name": "Pad 9", "x": 7.92, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 37, "name": "Pad 10", "x": 10.13, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 38, "name": "Pad 11", "x": 12.34, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 39, "name": "Pad 12", "x": 14.55, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 44, "name": "Pad 13", "x": 16.76, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 45, "name": "Pad 14", "x": 18.97, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 46, "name": "Pad 15", "x": 21.18, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 47, "name": "Pad 16", "x": 23.39, "y": 5.27, "w": 1.97, "h": 1.97},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 1.59, "y": 9.23, "w": 29.83, "h": 7.85}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 5.7, "y": 1.29, "w": 1.52, "h": 0.82},
+    {"kind": "button", "name": "Transpose", "glyph": "TRANSPOSE", "x": 5.7, "y": 3.08, "w": 1.52, "h": 0.82},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 5.7, "y": 5.3, "w": 1.52, "h": 0.82},
+    {"kind": "button", "name": "Octave -", "glyph": "−", "x": 5.7, "y": 6.4, "w": 1.52, "h": 0.82},
+    {"kind": "button", "name": "Scene launch", "glyph": ">", "x": 25.6, "y": 3.1, "w": 1.93, "h": 1.92},
+    {"kind": "button", "name": "Stop/Solo/Mute", "glyph": "STOP SOLO MUTE", "x": 25.6, "y": 5.3, "w": 1.93, "h": 1.92},
+    {"kind": "button", "name": "Arp", "glyph": "ARP", "x": 28.22, "y": 4.19, "w": 1.56, "h": 0.83},
+    {"kind": "button", "name": "Fixed Chord", "glyph": "CHORD", "x": 30.04, "y": 4.19, "w": 1.56, "h": 0.83},
+    {"kind": "button", "name": "Play", "glyph": "▶", "x": 28.22, "y": 6.4, "w": 1.56, "h": 0.82},
+    {"kind": "button", "name": "Record", "glyph": "●", "x": 30.04, "y": 6.4, "w": 1.56, "h": 0.82}
+  ],
+  "labels": [
+    ["CHANNEL", 6.46, 4.14, "center"],
+    ["OCTAVE", 6.46, 4.94, "center"],
+    ["PROGRAM CHANGE", 6.46, 7.52, "center"],
+    ["◀ TRACK ▶", 29.9, 5.33, "center"],
+    ["CAPTURE MIDI", 30.82, 7.5, "center"],
+    ["ARP", 0.88, 8.38, "left"],
+    ["MODE", 1.68, 8.38, "left"],
+    ["RATE", 9.94, 8.38, "left"],
+    ["OCTAVE", 15.73, 8.38, "left"],
+    ["RHYTHM", 20.33, 8.38, "left"],
+    ["LATCH", 26.15, 8.38, "left"]
+  ],
+  "lines": [[1.52, 8.15, 1.52, 8.95], [9.82, 8.15, 9.82, 8.95], [15.59, 8.15, 15.59, 8.95], [20.23, 8.15, 20.23, 8.95], [26.05, 8.15, 26.05, 8.95], [27.3, 8.15, 27.3, 8.95]]
+}

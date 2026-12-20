@@ -1,0 +1,18 @@
+{
+  "name": "microKEY-61",
+  "maker": "Korg",
+  "match": ["microKEY-61"],
+  "note": "First-generation microKEY-61 (2009, USB hub on the back), factory settings, channel 1, octave 0: pitch wheel = pitch bend, mod wheel = CC 1, keys C2-C7 (notes 36-96); OCTAVE sends nothing. USB name 'microKEY-61' (linux-hardware.org 0944:0122). Sources: Korg KONTROL Editor 2.5.1 factory scene data (microKEY-37/61), microKEY-37/61 owner's manual (2009); panel drawn from the microKEY2 of the same size (same 139 mm body). Unverified: lowest key 36, exact panel positions.",
+  "size": [85.0, 13.9],
+  "controls": [
+    {"kind": "wheel", "type": "pb", "num": 0, "name": "Pitch wheel", "x": 2.68, "y": 4.92, "w": 1.62, "h": 4.06},
+    {"kind": "wheel", "num": 1, "name": "Mod wheel", "x": 5.35, "y": 4.92, "w": 1.62, "h": 4.06},
+    {"kind": "keys", "ch": 0, "first": 36, "count": 61, "x": 8.99, "y": 4.21, "w": 73.08, "h": 8.12}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Octave down", "x": 3.06, "y": 10.52, "w": 0.77, "h": 0.77},
+    {"kind": "button", "name": "Octave up", "x": 5.74, "y": 10.52, "w": 0.77, "h": 0.77}
+  ],
+  "labels": [["PITCH", 3.49, 4.42, "center"], ["MOD", 6.16, 4.42, "center"], ["DOWN", 3.44, 11.72, "center"], ["UP", 6.12, 11.72, "center"]],
+  "lines": [[0.4, 3.73, 84.6, 3.73], [8.84, 3.73, 8.84, 13.5]]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "SE49", "maker": "Nektar", "match": ["SE49"],
+  "note": "Standalone (no Nektar DAW integration), channel 1: mod wheel CC 1, pitch bend, keys from C1 = note 36 (octave range -3/+4). Source: SE49/SE61 Owner's Manual v1.3 (pages 5, 7, 11). Unverified: fader CC 7 (the manual only says 'MIDI assignable'; Nektar DAW guides use it for volume); Octave/Transpose send MMC transport only after Setup A2 = 3, drawn as decor; size estimated from the manual's photos scaled to full-size keys, not a spec sheet.",
+  "size": [80.3, 20.2],
+  "controls": [
+    {"kind": "fader", "num": 7, "name": "Fader", "x": 2.07, "y": 5.9, "w": 0.9, "h": 5.6},
+    {"kind": "wheel", "type": "pb", "num": 0, "name": "Pitch bend", "x": 2.72, "y": 12.93, "w": 1.6, "h": 5.07},
+    {"kind": "wheel", "num": 1, "name": "Modulation", "x": 6.63, "y": 12.93, "w": 1.6, "h": 5.07},
+    {"kind": "keys", "ch": 0, "first": 36, "count": 49, "x": 10.5, "y": 4.8, "w": 68.3, "h": 14.4}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Octave ▼", "glyph": "▼", "x": 4.52, "y": 7.31, "w": 1.5, "h": 1.5},
+    {"kind": "button", "name": "Octave ▲", "glyph": "▲", "x": 7.82, "y": 7.31, "w": 1.5, "h": 1.5},
+    {"kind": "button", "name": "Transpose ▼", "glyph": "▼", "x": 4.52, "y": 9.28, "w": 1.5, "h": 1.5},
+    {"kind": "button", "name": "Transpose ▲", "glyph": "▲", "x": 7.82, "y": 9.28, "w": 1.5, "h": 1.5}
+  ],
+  "labels": [
+    ["OCTAVE", 6.92, 6.95, "center"],
+    ["TRANSPOSE", 6.92, 11.3, "center"]
+  ]
+}

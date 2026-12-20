@@ -1,0 +1,81 @@
+{
+  "name": "DDJ-200",
+  "maker": "Pioneer DJ",
+  "match": ["DDJ-200"],
+  "note": "USB MIDI, default two-deck mode, channels 1/2, mixer 7, pads 8/10. Pioneer DDJ-200 MIDI message list E2 and Mixxx Pioneer DDJ-200.midi.xml. Shift layers omitted. Unverified: Linux client spelling, exact geometry and LED colour.",
+  "size": [37.8, 20.8],
+  "led": "#ff6633",
+  "controls": [
+    {"kind":"encoder","num":33,"ch":0,"name":"Deck 1 jog","x":3.0,"y":2.1,"w":10.2,"h":10.2},
+    {"kind":"encoder","num":33,"ch":1,"name":"Deck 2 jog","x":24.6,"y":2.1,"w":10.2,"h":10.2},
+
+    {"kind":"fader","num":0,"ch":0,"name":"Deck 1 tempo","x":0.85,"y":3.1,"w":1.15,"h":7.5},
+    {"kind":"fader","num":0,"ch":1,"name":"Deck 2 tempo","x":35.8,"y":3.1,"w":1.15,"h":7.5},
+
+    {"kind":"button","type":"note","ch":0,"num":88,"name":"Deck 1 beat sync","glyph":"SYNC","x":11.4,"y":0.65,"w":2.35,"h":1.0},
+    {"kind":"button","type":"note","ch":1,"num":88,"name":"Deck 2 beat sync","glyph":"SYNC","x":24.05,"y":0.65,"w":2.35,"h":1.0},
+
+    {"kind":"button","type":"note","ch":0,"num":63,"name":"Deck 1 shift","glyph":"SHIFT","x":0.65,"y":12.65,"w":2.15,"h":0.95},
+    {"kind":"button","type":"note","ch":1,"num":63,"name":"Deck 2 shift","glyph":"SHIFT","x":23.95,"y":12.65,"w":2.15,"h":0.95},
+
+    {"kind":"button","type":"note","ch":0,"num":12,"name":"Deck 1 cue","glyph":"CUE","x":0.7,"y":14.2,"w":2.25,"h":2.25},
+    {"kind":"button","type":"note","ch":0,"num":11,"name":"Deck 1 play/pause","glyph":"▶","x":0.7,"y":17.25,"w":2.25,"h":2.25},
+    {"kind":"button","type":"note","ch":1,"num":12,"name":"Deck 2 cue","glyph":"CUE","x":24.0,"y":14.2,"w":2.25,"h":2.25},
+    {"kind":"button","type":"note","ch":1,"num":11,"name":"Deck 2 play/pause","glyph":"▶","x":24.0,"y":17.25,"w":2.25,"h":2.25},
+
+    {"kind":"pad","type":"note","ch":7,"num":0,"count":4,"dx":2.5,"name":"Deck 1 pad {n}","x":3.7,"y":14.2,"w":2.1,"h":2.2},
+    {"kind":"pad","type":"note","ch":7,"num":4,"count":4,"dx":2.5,"name":"Deck 1 lower pad {n}","x":3.7,"y":17.25,"w":2.1,"h":2.2},
+    {"kind":"pad","type":"note","ch":9,"num":0,"count":4,"dx":2.5,"name":"Deck 2 pad {n}","x":27.0,"y":14.2,"w":2.1,"h":2.2},
+    {"kind":"pad","type":"note","ch":9,"num":4,"count":4,"dx":2.5,"name":"Deck 2 lower pad {n}","x":27.0,"y":17.25,"w":2.1,"h":2.2},
+
+    {"kind":"knob","ch":0,"num":7,"name":"Channel 1 high","x":15.05,"y":1.05,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":1,"num":7,"name":"Channel 2 high","x":21.1,"y":1.05,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":0,"num":11,"name":"Channel 1 mid","x":15.05,"y":3.45,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":1,"num":11,"name":"Channel 2 mid","x":21.1,"y":3.45,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":0,"num":15,"name":"Channel 1 low","x":15.05,"y":5.85,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":1,"num":15,"name":"Channel 2 low","x":21.1,"y":5.85,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":6,"num":23,"name":"Channel 1 color FX","x":15.05,"y":8.25,"w":1.65,"h":1.65},
+    {"kind":"knob","ch":6,"num":24,"name":"Channel 2 color FX","x":21.1,"y":8.25,"w":1.65,"h":1.65},
+
+    {"kind":"button","type":"note","ch":6,"num":99,"name":"Headphones master","glyph":"MASTER","x":17.65,"y":1.35,"w":2.5,"h":1.1},
+    {"kind":"button","type":"note","ch":6,"num":89,"name":"Transition FX","glyph":"FX","x":17.8,"y":8.45,"w":2.2,"h":1.2},
+
+    {"kind":"button","type":"note","ch":0,"num":84,"name":"Channel 1 headphone cue","glyph":"CUE","x":14.95,"y":10.65,"w":1.85,"h":1.0},
+    {"kind":"button","type":"note","ch":1,"num":84,"name":"Channel 2 headphone cue","glyph":"CUE","x":21.0,"y":10.65,"w":1.85,"h":1.0},
+
+    {"kind":"fader","ch":0,"num":19,"name":"Channel 1 volume","x":15.2,"y":12.25,"w":1.35,"h":5.25},
+    {"kind":"fader","ch":1,"num":19,"name":"Channel 2 volume","x":21.25,"y":12.25,"w":1.35,"h":5.25},
+    {"kind":"fader","ch":6,"num":31,"name":"Crossfader","x":15.6,"y":18.6,"w":6.6,"h":0.8}
+  ],
+  "labels": [
+    ["DECK 1",8.1,1.55,"center"],
+    ["DECK 2",29.7,1.55,"center"],
+    ["TEMPO",1.42,2.55,"center"],
+    ["TEMPO",36.37,2.55,"center"],
+    ["HI",18.9,3.1,"center"],
+    ["MID",18.9,4.6,"center"],
+    ["LOW",18.9,6.95,"center"],
+    ["CFX",18.9,7.95,"center"],
+    ["PHONES",18.9,10.95,"center"],
+    ["1",15.87,12.05,"center"],
+    ["2",21.92,12.05,"center"],
+    ["PERFORMANCE PADS",8.5,13.65,"center"],
+    ["PERFORMANCE PADS",31.8,13.65,"center"]
+  ],
+  "lines": [
+    [14.25,0.5,14.25,20.1],
+    [23.55,0.5,23.55,20.1],
+    [14.65,10.25,23.15,10.25],
+    [14.65,17.95,23.15,17.95]
+  ],
+  "ignore": [
+    ["cc",0,32],["cc",1,32],
+    ["cc",0,39],["cc",1,39],
+    ["cc",0,43],["cc",1,43],
+    ["cc",0,47],["cc",1,47],
+    ["cc",0,51],["cc",1,51],
+    ["cc",6,55],["cc",6,56],["cc",6,63],
+    ["note",0,54],["note",1,54],
+    ["cc",0,34],["cc",1,34]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "MPK mini mk2", "maker": "Akai Professional", "match": ["MPKmini2"],
+  "note": "Factory PROG 1: keys C3-C5 (48-72), knobs K1-K8 CC 1-8 and joystick X pitch bend on channel 1; joystick Y (up and down) sends CC 1 like K1; pads bank A notes 44-51 also on channel 1 (bank B: 32-39), so pads 5-8 send the same notes as the four lowest keys and light those keys. Source: PROG 1 read back from a unit after a firmware update (github.com/mungewell/mpd-utils, preset_mk2). Unverified: USB name 'MPKmini2' (an original MPK mini shows up as 'MPK mini' and gets no profile).",
+  "size": [31.8, 18.1],
+  "controls": [
+    {"kind": "knob", "type": "pb", "num": 0, "name": "Joystick X (pitch bend)", "x": 1.6, "y": 1.7, "w": 1.15, "h": 1.15},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 44, "count": 4, "name": "Pad {n}", "x": 5.56, "y": 4.4, "w": 2.9, "h": 2.9, "dx": 3.45},
+    {"kind": "knob", "num": 1, "count": 4, "name": "K{n}", "x": 19.4, "y": 1.2, "w": 1.6, "h": 1.6, "dx": 3.07},
+    {"kind": "knob", "num": 5, "count": 4, "name": "K{n}", "x": 19.4, "y": 4.1, "w": 1.6, "h": 1.6, "dx": 3.07},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 1.0, "y": 8.9, "w": 29.4, "h": 8.9}
+  ],
+  "decor": [
+    {"kind": "knob", "name": "Joystick Y (CC 1, same as K1)", "x": 2.85, "y": 1.7, "w": 1.15, "h": 1.15},
+    {"kind": "pad", "name": "Pad 5 (note 48, same as the lowest C key)", "x": 5.56, "y": 1.25, "w": 2.9, "h": 2.9},
+    {"kind": "pad", "name": "Pad 6 (note 49, same as the lowest C# key)", "x": 9.01, "y": 1.25, "w": 2.9, "h": 2.9},
+    {"kind": "pad", "name": "Pad 7 (note 50, same as the lowest D key)", "x": 12.46, "y": 1.25, "w": 2.9, "h": 2.9},
+    {"kind": "pad", "name": "Pad 8 (note 51, same as the lowest D# key)", "x": 15.91, "y": 1.25, "w": 2.9, "h": 2.9},
+    {"kind": "button", "name": "Arpeggiator on/off", "glyph": "ON/OFF", "x": 1.2, "y": 4.1, "w": 1.55, "h": 0.75},
+    {"kind": "button", "name": "Tap tempo", "glyph": "TAP", "x": 3.3, "y": 4.1, "w": 1.55, "h": 0.75},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT -", "x": 1.2, "y": 5.4, "w": 1.55, "h": 0.75},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT +", "x": 3.3, "y": 5.4, "w": 1.55, "h": 0.75},
+    {"kind": "button", "name": "Full level", "glyph": "FULL", "x": 1.2, "y": 6.7, "w": 1.55, "h": 0.75},
+    {"kind": "button", "name": "Note repeat", "glyph": "REPEAT", "x": 3.3, "y": 6.7, "w": 1.55, "h": 0.75},
+    {"kind": "button", "name": "Bank A/B", "glyph": "A/B", "x": 19.7, "y": 6.7, "w": 1.5, "h": 0.75},
+    {"kind": "button", "name": "CC (pads)", "glyph": "CC", "x": 21.8, "y": 6.7, "w": 1.5, "h": 0.75},
+    {"kind": "button", "name": "Program change (pads)", "glyph": "PROG CH", "x": 23.9, "y": 6.7, "w": 1.5, "h": 0.75},
+    {"kind": "button", "name": "Program select", "glyph": "PROG SEL", "x": 27.3, "y": 6.7, "w": 1.5, "h": 0.75}
+  ],
+  "labels": [["ARPEGGIATOR", 3.0, 3.7, "center"]],
+  "led": "#ff3b2f"
+}

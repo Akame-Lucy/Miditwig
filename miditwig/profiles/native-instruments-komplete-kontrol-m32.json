@@ -1,0 +1,43 @@
+{
+  "name": "Komplete Kontrol M32", "maker": "Native Instruments", "match": ["KOMPLETE KONTROL M32"],
+  "note": "Class-compliant USB-MIDI port (USB class 01, snd-usb-audio, linux-hardware.org 17cc:1860), channel 1: keys, pitch strip (pitch bend) and mod strip (CC 1) only. Knobs and buttons talk to NI's host software (NIHIA, Windows/macOS only), so they are drawn but send nothing here. Sources: KK M32 manual (2021), DrivenByMoss docs, Thomann specs 475 x 167 mm. Unverified: lowest note 41 (F) at the default octave; MIDI mode (SHIFT + PLUG-IN) and its CC numbers without NI software.",
+  "size": [47.5, 16.7],
+  "controls": [
+    {"kind": "strip", "type": "pb", "num": 0, "name": "Pitch strip", "x": 1.05, "y": 10.15, "w": 1.6, "h": 6.3},
+    {"kind": "strip", "num": 1, "name": "Mod strip", "x": 3.5, "y": 10.15, "w": 1.6, "h": 6.3},
+    {"kind": "keys", "ch": 0, "first": 41, "count": 32, "x": 6.4, "y": 7.6, "w": 39.75, "h": 9.0}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 0.8, "y": 0.95, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Scale", "glyph": "SCALE", "x": 3.2, "y": 0.95, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Arp", "glyph": "ARP", "x": 5.6, "y": 0.95, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Undo", "glyph": "UNDO", "x": 0.8, "y": 2.0, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Quantize", "glyph": "QUANT", "x": 3.2, "y": 2.0, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Ideas", "glyph": "IDEAS", "x": 5.6, "y": 2.0, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Loop", "glyph": "LOOP", "x": 0.8, "y": 3.8, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Metro", "glyph": "METRO", "x": 3.2, "y": 3.8, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Tempo", "glyph": "TEMPO", "x": 5.6, "y": 3.8, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Play", "glyph": "▶", "x": 0.8, "y": 5.05, "w": 2.1, "h": 0.9},
+    {"kind": "button", "name": "Rec", "glyph": "●", "x": 3.2, "y": 5.05, "w": 2.1, "h": 0.9},
+    {"kind": "button", "name": "Stop", "glyph": "■", "x": 5.6, "y": 5.05, "w": 2.1, "h": 0.9},
+    {"kind": "button", "name": "Preset up", "glyph": "PRESET ▲", "x": 9.3, "y": 2.15, "w": 2.2, "h": 0.8},
+    {"kind": "button", "name": "Preset down", "glyph": "PRESET ▼", "x": 9.3, "y": 3.4, "w": 2.2, "h": 0.8},
+    {"kind": "button", "name": "Page left (M)", "glyph": "◀", "x": 9.3, "y": 5.05, "w": 0.95, "h": 0.9},
+    {"kind": "button", "name": "Page right (S)", "glyph": "▶", "x": 10.45, "y": 5.05, "w": 0.95, "h": 0.9},
+    {"kind": "encoder", "name": "Knob 1", "x": 14.22, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "encoder", "name": "Knob 2", "x": 17.23, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "encoder", "name": "Knob 3", "x": 20.24, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "encoder", "name": "Knob 4", "x": 23.25, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "encoder", "name": "Knob 5", "x": 26.26, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "encoder", "name": "Knob 6", "x": 29.27, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "encoder", "name": "Knob 7", "x": 32.28, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "encoder", "name": "Knob 8", "x": 35.29, "y": 2.52, "w": 1.64, "h": 1.64},
+    {"kind": "button", "name": "Browser", "glyph": "BROWSER", "x": 39.8, "y": 0.85, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Plug-in (MIDI)", "glyph": "PLUG-IN", "x": 42.2, "y": 0.85, "w": 2.1, "h": 0.85},
+    {"kind": "button", "name": "Track (Instance)", "glyph": "TRACK", "x": 44.6, "y": 0.85, "w": 2.1, "h": 0.85},
+    {"kind": "encoder", "name": "4-D encoder", "x": 41.92, "y": 3.12, "w": 2.7, "h": 2.7},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT ◀", "x": 0.8, "y": 8.4, "w": 2.1, "h": 0.95},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT ▶", "x": 3.2, "y": 8.4, "w": 2.1, "h": 0.95}
+  ],
+  "screens": [[9.25, 0.85, 2.55, 0.8]]
+}

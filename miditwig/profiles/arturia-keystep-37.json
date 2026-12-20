@@ -1,0 +1,30 @@
+{
+  "name": "KeyStep 37", "maker": "Arturia", "match": ["KeyStep 37"],
+  "note": "Factory settings, channel 1: 37 keys from note 48, pitch strip, mod strip CC 1; the four knobs send CC 74, 71, 76, 77 in CC bank 1 (Shift + Chord; at power-on they are chord controls and send nothing, banks 2-4: CC 73, 75, 79, 72 / 18, 19, 16, 17 / 80-83). Sequencer/arpeggiator controls only drive the KeyStep; the transport sends MMC (SysEx) by default: decor. Sources: Arturia KeyStep 37 manual v1.1 (section 8.2), sysex-controls (client name \"Arturia KeyStep 37\"), manua.ls (size). Unverified: lowest key 48 (inferred from the manual's note names); a KeyStep 37 mk2 may also match \"KeyStep 37\" but has other CC defaults.",
+  "size": [55.0, 14.7],
+  "controls": [
+    {"kind": "knob", "nums": [74, 71, 76, 77], "name": "Knob {n}", "x": 29.8, "y": 1.16, "w": 1.66, "h": 1.66, "dx": 3.19},
+    {"kind": "strip", "type": "pb", "num": 0, "name": "Pitch strip", "x": 1.44, "y": 7.78, "w": 1.98, "h": 5.8},
+    {"kind": "strip", "num": 1, "name": "Mod strip", "x": 4.01, "y": 7.78, "w": 1.98, "h": 5.8},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 37, "x": 6.96, "y": 4.95, "w": 46.0, "h": 8.55}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Seq / Arp switch", "x": 1.77, "y": 1.0, "w": 0.7, "h": 1.75},
+    {"kind": "knob", "name": "Seq / Arp mode", "x": 4.12, "y": 1.26, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "name": "Time division", "x": 7.8, "y": 1.26, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "name": "Rate", "x": 11.47, "y": 1.26, "w": 1.45, "h": 1.45},
+    {"kind": "button", "name": "Tap", "glyph": "TAP", "x": 14.5, "y": 1.16, "w": 1.77, "h": 1.75},
+    {"kind": "button", "name": "Record", "glyph": "●", "x": 17.01, "y": 1.16, "w": 1.77, "h": 1.75},
+    {"kind": "button", "name": "Stop", "glyph": "■", "x": 18.94, "y": 1.16, "w": 1.77, "h": 1.75},
+    {"kind": "button", "name": "Play / Pause", "glyph": "❚❚/▶", "x": 20.83, "y": 1.16, "w": 1.98, "h": 1.75},
+    {"kind": "button", "name": "Chord / CC bank", "glyph": "CHORD", "x": 26.91, "y": 1.48, "w": 1.77, "h": 1.17},
+    {"kind": "button", "name": "Hold", "glyph": "HOLD", "x": 1.5, "y": 4.55, "w": 1.82, "h": 1.27},
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 4.12, "y": 4.55, "w": 1.82, "h": 1.27},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT-", "x": 1.5, "y": 6.14, "w": 1.82, "h": 1.37},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT+", "x": 4.12, "y": 6.14, "w": 1.82, "h": 1.37}
+  ],
+  "screens": [[23.54, 1.32, 2.68, 1.43]],
+  "labels": [["MODE", 4.84, 3.1, "center"], ["DIV", 8.53, 3.1, "center"], ["RATE", 12.2, 3.25, "center"],
+             ["REST / TIE", 15.38, 3.3, "center"], ["PITCH", 2.43, 14.1, "center"], ["MOD", 5.0, 14.1, "center"]],
+  "lines": [[23.0, 0.95, 41.7, 0.95], [23.0, 3.4, 41.7, 3.4], [23.0, 0.95, 23.0, 3.4], [41.7, 0.95, 41.7, 3.4]]
+}

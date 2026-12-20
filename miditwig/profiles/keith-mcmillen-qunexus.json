@@ -1,0 +1,30 @@
+{
+  "name": "QuNexus",
+  "maker": "Keith McMillen Instruments",
+  "match": ["QuNexus"],
+  "note": "Factory Preset A (Basic), channel 1: 25 keys Note 48-72, no pressure/tilt CC. Presets B (pressure CC 1, tilt PB), C (MPE/poly PB) and D (drums ch 10 / controllers ch 9) omitted. Left-side buttons send no MIDI directly in Preset A (decor). Sources: official KMI QuNexus manual. Unverified: exact ALSA client name string, exact left-side button placement.",
+  "size": [32.5, 8.4],
+  "led": "#4da6ff",
+  "controls": [
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 6.55, "y": 1.25, "w": 25.15, "h": 6.35}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Octave Down", "glyph": "OCT-", "x": 0.8, "y": 1.6, "w": 1.45, "h": 0.95},
+    {"kind": "button", "name": "Octave Up", "glyph": "OCT+", "x": 2.45, "y": 1.6, "w": 1.45, "h": 0.95},
+    {"kind": "button", "name": "Shift / Preset", "glyph": "SHF", "x": 4.1, "y": 1.6, "w": 1.45, "h": 0.95},
+    {"kind": "button", "name": "Preset A", "glyph": "A", "x": 0.8, "y": 3.2, "w": 1.08, "h": 0.95},
+    {"kind": "button", "name": "Preset B", "glyph": "B", "x": 2.03, "y": 3.2, "w": 1.08, "h": 0.95},
+    {"kind": "button", "name": "Preset C", "glyph": "C", "x": 3.26, "y": 3.2, "w": 1.08, "h": 0.95},
+    {"kind": "button", "name": "Preset D", "glyph": "D", "x": 4.49, "y": 3.2, "w": 1.08, "h": 0.95},
+    {"kind": "button", "name": "Toggle", "glyph": "TOGL", "x": 0.8, "y": 4.8, "w": 1.45, "h": 0.95},
+    {"kind": "button", "name": "Velocity", "glyph": "VELO", "x": 2.45, "y": 4.8, "w": 1.45, "h": 0.95},
+    {"kind": "button", "name": "Tilt", "glyph": "TILT", "x": 4.1, "y": 4.8, "w": 1.45, "h": 0.95}
+  ],
+  "labels": [
+    ["PRESET", 3.18, 2.9, "center"],
+    ["MODES", 3.18, 4.5, "center"]
+  ],
+  "lines": [
+    [6.05, 1.1, 6.05, 7.6]
+  ]
+}

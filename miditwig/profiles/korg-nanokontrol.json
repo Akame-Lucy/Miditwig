@@ -1,0 +1,24 @@
+{
+  "name": "nanoKONTROL",
+  "maker": "Korg",
+  "match": ["nanoKONTROL"],
+  "note": "First-generation nanoKONTROL (2009), factory scene 1, channel 1: knobs CC 14-22, sliders CC 2-6, 8, 9, 12, 13, upper buttons CC 23-31, lower buttons CC 33-41, transport CC 44-49; SCENE sends only SysEx. Sources: Ardour Korg_nanoKONTROL.map, owner's manual (panel diagram, 320 x 82 mm). Unverified: exact channel spacing (the manual's diagram shows channels 1-5 only).",
+  "size": [32.0, 8.2],
+  "controls": [
+    {"kind": "knob", "num": 14, "count": 9, "dx": 2.72, "name": "Knob {n}", "x": 7.17, "y": 0.9, "w": 1.27, "h": 1.27},
+    {"kind": "fader", "nums": [2, 3, 4, 5, 6, 8, 9, 12, 13], "dx": 2.72, "name": "Slider {n}", "x": 7.42, "y": 2.6, "w": 0.9, "h": 5.1},
+    {"kind": "button", "num": 23, "count": 9, "dx": 2.72, "name": "Upper button {n}", "x": 6.26, "y": 3.69, "w": 0.84, "h": 0.84},
+    {"kind": "button", "num": 33, "count": 9, "dx": 2.72, "name": "Lower button {n}", "x": 6.26, "y": 5.8, "w": 0.84, "h": 0.84},
+    {"kind": "button", "num": 47, "name": "Rewind", "glyph": "◀◀", "x": 0.74, "y": 4.0, "w": 1.54, "h": 0.72},
+    {"kind": "button", "num": 45, "name": "Play", "glyph": "▶", "x": 2.51, "y": 4.0, "w": 1.54, "h": 0.72},
+    {"kind": "button", "num": 48, "name": "Fast forward", "glyph": "▶▶", "x": 4.25, "y": 4.0, "w": 1.54, "h": 0.72},
+    {"kind": "button", "num": 49, "name": "Loop", "glyph": "LOOP", "x": 0.74, "y": 5.2, "w": 1.54, "h": 0.72},
+    {"kind": "button", "num": 46, "name": "Stop", "glyph": "■", "x": 2.51, "y": 5.2, "w": 1.54, "h": 0.72},
+    {"kind": "button", "num": 44, "name": "Record", "glyph": "●", "x": 4.25, "y": 5.2, "w": 1.54, "h": 0.72}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Scene", "glyph": "SCENE", "x": 0.74, "y": 6.55, "w": 1.54, "h": 0.72}
+  ],
+  "labels": [["1", 3.0, 7.62, "center"], ["2", 3.72, 7.62, "center"], ["3", 4.44, 7.62, "center"], ["4", 5.16, 7.62, "center"], ["1", 6.68, 2.4, "center"], ["2", 9.4, 2.4, "center"], ["3", 12.12, 2.4, "center"], ["4", 14.84, 2.4, "center"], ["5", 17.56, 2.4, "center"], ["6", 20.28, 2.4, "center"], ["7", 23.0, 2.4, "center"], ["8", 25.72, 2.4, "center"], ["9", 28.44, 2.4, "center"]],
+  "lines": [[5.95, 0.55, 5.95, 7.7]]
+}

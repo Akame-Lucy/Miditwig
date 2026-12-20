@@ -1,0 +1,63 @@
+{
+  "name": "MIDImix",
+  "maker": "Akai Professional",
+  "match": ["MIDI Mix"],
+  "note": "Factory map, channel 1: knobs CC 16-18, 20-22, 24-26, 28-30, 46-48, 50-52, 54-56, 58-60 (top to bottom per strip), faders CC 19, 23, 27, 31, 49, 53, 57, 61, master CC 62; mute notes 1, 4 … 22, rec arm notes 3, 6 … 24, bank left/right notes 25/26, solo note 27. LEDs: only Mute and Rec arm buttons have LEDs (Note On ch 1, vel 127 on / 0 off; requires Note On vel 0, not 0x80 Note Off). Bank left/right, Solo, Send All, knobs and faders have no LEDs. Holding SOLO turns the mute buttons into notes 2, 5 … 23 (no own button, so they show up under the panel). Send All re-sends every knob and fader. Sources: MIDImix User Guide v1.0, oldmachinery.blogspot.com MIDI dump, Reaper/Bome forum maps.",
+  "size": [23.9, 20.1],
+  "led": "#ffa21a",
+  "controls": [
+    {"kind": "knob", "nums": [16, 20, 24, 28, 46, 50, 54, 58], "dx": 2.51, "name": "Knob A{n}", "x": 1.09, "y": 2.01, "w": 1.6, "h": 1.6},
+    {"kind": "knob", "nums": [17, 21, 25, 29, 47, 51, 55, 59], "dx": 2.51, "name": "Knob B{n}", "x": 1.09, "y": 5.27, "w": 1.6, "h": 1.6},
+    {"kind": "knob", "nums": [18, 22, 26, 30, 48, 52, 56, 60], "dx": 2.51, "name": "Knob C{n}", "x": 1.09, "y": 8.53, "w": 1.6, "h": 1.6},
+    {"kind": "button", "type": "note", "num": 1, "step": 3, "count": 8, "dx": 2.51, "led": true, "name": "Mute {n}", "x": 1.315, "y": 11.76, "w": 1.15, "h": 0.6},
+    {"kind": "button", "type": "note", "num": 3, "step": 3, "count": 8, "dx": 2.51, "led": true, "name": "Rec arm {n}", "x": 1.315, "y": 13.43, "w": 1.15, "h": 0.6},
+    {"kind": "fader", "nums": [19, 23, 27, 31, 49, 53, 57, 61], "dx": 2.51, "name": "Fader {n}", "x": 1.44, "y": 15.0, "w": 0.9, "h": 4.7},
+    {"kind": "fader", "num": 62, "name": "Master fader", "x": 21.55, "y": 15.0, "w": 0.9, "h": 4.7},
+    {"kind": "button", "type": "note", "num": 25, "name": "Bank left", "x": 21.425, "y": 5.77, "w": 1.15, "h": 0.6},
+    {"kind": "button", "type": "note", "num": 26, "name": "Bank right", "x": 21.425, "y": 9.03, "w": 1.15, "h": 0.6},
+    {"kind": "button", "type": "note", "num": 27, "name": "Solo", "x": 21.425, "y": 11.76, "w": 1.15, "h": 0.6}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Send all", "x": 21.425, "y": 2.54, "w": 1.15, "h": 0.6}
+  ],
+  "labels": [
+    ["SEND ALL", 22.0, 2.22, "center"],
+    ["BANK LEFT", 22.0, 5.45, "center"],
+    ["BANK RIGHT", 22.0, 8.71, "center"],
+    ["SOLO", 22.0, 11.44, "center"],
+    ["MASTER", 22.0, 14.55, "center"],
+    ["MUTE", 1.89, 11.44, "center"],
+    ["MUTE", 4.4, 11.44, "center"],
+    ["MUTE", 6.91, 11.44, "center"],
+    ["MUTE", 9.42, 11.44, "center"],
+    ["MUTE", 11.93, 11.44, "center"],
+    ["MUTE", 14.44, 11.44, "center"],
+    ["MUTE", 16.95, 11.44, "center"],
+    ["MUTE", 19.46, 11.44, "center"],
+    ["REC ARM", 1.89, 13.11, "center"],
+    ["REC ARM", 4.4, 13.11, "center"],
+    ["REC ARM", 6.91, 13.11, "center"],
+    ["REC ARM", 9.42, 13.11, "center"],
+    ["REC ARM", 11.93, 13.11, "center"],
+    ["REC ARM", 14.44, 13.11, "center"],
+    ["REC ARM", 16.95, 13.11, "center"],
+    ["REC ARM", 19.46, 13.11, "center"],
+    ["1", 1.89, 14.55, "center"],
+    ["2", 4.4, 14.55, "center"],
+    ["3", 6.91, 14.55, "center"],
+    ["4", 9.42, 14.55, "center"],
+    ["5", 11.93, 14.55, "center"],
+    ["6", 14.44, 14.55, "center"],
+    ["7", 16.95, 14.55, "center"],
+    ["8", 19.46, 14.55, "center"]
+  ],
+  "lines": [
+    [0.62, 1.67, 20.8, 1.67],
+    [0.62, 11.07, 20.8, 11.07],
+    [0.62, 12.68, 20.8, 12.68],
+    [0.62, 14.18, 20.8, 14.18],
+    [0.62, 19.95, 20.8, 19.95],
+    [0.62, 1.67, 0.62, 19.95],
+    [20.8, 1.67, 20.8, 19.95]
+  ]
+}

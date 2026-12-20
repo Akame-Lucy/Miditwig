@@ -1,0 +1,70 @@
+name: New device profile
+description: Share a device layout for inclusion in Miditwig.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your controller layout. Device profiles describe
+        the hardware and its MIDI controls. They must contain no commands,
+        macros or other actions.
+
+        Profiles use the same licence as Miditwig.
+
+  - type: input
+    id: maker
+    attributes:
+      label: Manufacturer
+      placeholder: Korg
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Include the model generation or revision if applicable.
+      placeholder: nanoKONTROL2
+    validations:
+      required: true
+
+  - type: textarea
+    id: profile
+    attributes:
+      label: Exported device profile
+      description: |
+        In Miditwig, select your controller and choose
+        **Edit → Export device layout as profile…**.
+
+        Attach the exported JSON file or paste its contents here.
+        Please don't upload your full `config.json`.
+      placeholder: Paste the exported JSON or attach the file here.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tested
+    attributes:
+      label: Have you tested this profile on the real device?
+      options:
+        - "Yes"
+        - Partly
+        - "No"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Testing notes
+      description: |
+        Tell us which controls you tested, anything that still needs
+        checking and whether the device needs a particular mode or preset.
+
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Profile licence
+      options:
+        - label: I agree my profile is published under GPL-3.0-or-later
+          required: true

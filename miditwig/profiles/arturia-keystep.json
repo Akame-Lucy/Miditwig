@@ -1,0 +1,26 @@
+{
+  "name": "KeyStep", "maker": "Arturia", "match": ["KeyStep 32"],
+  "note": "Factory settings, channel 1: 32 keys from note 48 (C to G), pitch strip, mod strip CC 1. Sequencer/arpeggiator controls, Hold and Tap only drive the KeyStep itself; the transport buttons send MMC (SysEx) by default, so they are drawn as decor. Sources: Arturia KeyStep manual v1.0/v1.1, sysex-controls (client name \"Arturia KeyStep 32\"). Unverified: lowest key 48 (inferred from KeyStep 37 manual note naming), panel size 48.4 x 14.8 cm (estimated from manual drawings).",
+  "size": [48.4, 14.8],
+  "controls": [
+    {"kind": "strip", "type": "pb", "num": 0, "name": "Pitch strip", "x": 1.49, "y": 7.82, "w": 1.65, "h": 5.45},
+    {"kind": "strip", "num": 1, "name": "Mod strip", "x": 4.08, "y": 7.82, "w": 1.65, "h": 5.45},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 32, "x": 6.96, "y": 4.75, "w": 39.71, "h": 8.85}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Seq / Arp switch", "x": 2.5, "y": 1.29, "w": 0.5, "h": 1.15},
+    {"kind": "knob", "name": "Seq / Arp mode", "x": 3.95, "y": 1.16, "w": 1.55, "h": 1.55},
+    {"kind": "knob", "name": "Time division", "x": 7.61, "y": 1.1, "w": 1.55, "h": 1.55},
+    {"kind": "knob", "name": "Rate", "x": 11.27, "y": 1.1, "w": 1.55, "h": 1.55},
+    {"kind": "button", "name": "Tap", "glyph": "TAP", "x": 14.49, "y": 1.12, "w": 1.43, "h": 1.43},
+    {"kind": "button", "name": "Record", "glyph": "●", "x": 17.0, "y": 1.12, "w": 1.46, "h": 1.43},
+    {"kind": "button", "name": "Stop", "glyph": "■", "x": 18.9, "y": 1.12, "w": 1.43, "h": 1.43},
+    {"kind": "button", "name": "Play / Pause", "glyph": "❚❚/▶", "x": 20.79, "y": 1.12, "w": 1.57, "h": 1.43},
+    {"kind": "button", "name": "Hold", "glyph": "HOLD", "x": 1.57, "y": 4.56, "w": 1.47, "h": 0.85},
+    {"kind": "button", "name": "Shift", "glyph": "SHIFT", "x": 4.18, "y": 4.56, "w": 1.41, "h": 0.85},
+    {"kind": "button", "name": "Octave down", "glyph": "OCT-", "x": 1.57, "y": 6.18, "w": 1.47, "h": 0.82},
+    {"kind": "button", "name": "Octave up", "glyph": "OCT+", "x": 4.18, "y": 6.18, "w": 1.41, "h": 0.82}
+  ],
+  "labels": [["SEQ / ARP MODE", 4.73, 3.15, "center"], ["TIME DIV", 8.39, 3.15, "center"], ["RATE", 12.05, 3.15, "center"],
+             ["REST / TIE", 15.2, 3.05, "center"], ["PITCH", 2.31, 13.85, "center"], ["MOD", 4.9, 13.85, "center"]]
+}

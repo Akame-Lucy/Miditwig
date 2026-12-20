@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miditwig"
+version = "1.0.0"
+description = "Editor and mapping engine for USB-MIDI controllers on Linux"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Akame Lucy" }]
+requires-python = ">=3.9"
+dependencies = []  # the engine is stdlib-only; it also needs alsa-utils (aseqdump) from the system
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.5"]
+
+[project.scripts]
+miditwigd = "miditwig.engine:main"
+
+[project.gui-scripts]
+miditwig = "miditwig.gui:main"
+
+[project.urls]
+Homepage = "https://github.com/Akame-Lucy/Miditwig"
+Issues = "https://github.com/Akame-Lucy/Miditwig/issues"
+
+[tool.setuptools]
+packages = ["miditwig"]
+
+[tool.setuptools.package-data]
+miditwig = ["assets/*.svg", "profiles/*.json"]

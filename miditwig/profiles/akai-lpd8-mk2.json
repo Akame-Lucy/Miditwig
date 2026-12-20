@@ -1,0 +1,44 @@
+{
+  "name": "LPD8 mk2", "maker": "Akai Professional", "match": ["LPD8 mk2"],
+  "note": "Program 1, Note pad mode: pads notes 36-43 on channel 10, knobs CC 70-77 on the global channel 1 (Prog Chng mode: pads send program 0-7, CC mode: CC 12-19, not drawn). Sources: program 1 as read from a unit with the Akai Program Editor (stephensrmmartin/lpd8mk2), akaipro.com specifications, product photos; USB name 'LPD8 mk2' from dmesg (lpd8editor issue 49) and linux-hardware.org. Unverified: exact control positions (scaled from photos).",
+  "led": "#3b6bff",
+  "size": [30.6, 8.1],
+  "controls": [
+    {"kind": "pad", "type": "note", "ch": 9, "num": 36, "name": "Pad 1", "x": 3.75, "y": 4.35, "w": 3.0, "h": 3.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 37, "name": "Pad 2", "x": 7.25, "y": 4.35, "w": 3.0, "h": 3.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 38, "name": "Pad 3", "x": 10.75, "y": 4.35, "w": 3.0, "h": 3.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 39, "name": "Pad 4", "x": 14.25, "y": 4.35, "w": 3.0, "h": 3.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 40, "name": "Pad 5", "x": 3.75, "y": 0.95, "w": 3.0, "h": 3.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 41, "name": "Pad 6", "x": 7.25, "y": 0.95, "w": 3.0, "h": 3.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 42, "name": "Pad 7", "x": 10.75, "y": 0.95, "w": 3.0, "h": 3.0},
+    {"kind": "pad", "type": "note", "ch": 9, "num": 43, "name": "Pad 8", "x": 14.25, "y": 0.95, "w": 3.0, "h": 3.0},
+    {"kind": "knob", "ch": 0, "num": 70, "name": "K1", "x": 18.88, "y": 1.73, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "ch": 0, "num": 71, "name": "K2", "x": 21.88, "y": 1.73, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "ch": 0, "num": 72, "name": "K3", "x": 24.88, "y": 1.73, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "ch": 0, "num": 73, "name": "K4", "x": 27.88, "y": 1.73, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "ch": 0, "num": 74, "name": "K5", "x": 18.88, "y": 5.12, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "ch": 0, "num": 75, "name": "K6", "x": 21.88, "y": 5.12, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "ch": 0, "num": 76, "name": "K7", "x": 24.88, "y": 5.12, "w": 1.45, "h": 1.45},
+    {"kind": "knob", "ch": 0, "num": 77, "name": "K8", "x": 27.88, "y": 5.12, "w": 1.45, "h": 1.45}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Program", "x": 0.7, "y": 4.1, "w": 1.05, "h": 0.8},
+    {"kind": "button", "name": "Note", "x": 2.2, "y": 4.1, "w": 1.05, "h": 0.8},
+    {"kind": "button", "name": "Prog Chng", "x": 0.7, "y": 5.35, "w": 1.05, "h": 0.8},
+    {"kind": "button", "name": "CC", "x": 2.2, "y": 5.35, "w": 1.05, "h": 0.8}
+  ],
+  "labels": [
+    ["K1", 18.32, 1.83, "left"],
+    ["K2", 21.32, 1.83, "left"],
+    ["K3", 24.32, 1.83, "left"],
+    ["K4", 27.32, 1.83, "left"],
+    ["K5", 18.32, 5.22, "left"],
+    ["K6", 21.32, 5.22, "left"],
+    ["K7", 24.32, 5.22, "left"],
+    ["K8", 27.32, 5.22, "left"],
+    ["PROGRAM", 1.23, 3.78, "center"],
+    ["NOTE", 2.73, 3.78, "center"],
+    ["PROG CHNG", 1.23, 6.47, "center"],
+    ["CC", 2.73, 6.47, "center"]
+  ]
+}

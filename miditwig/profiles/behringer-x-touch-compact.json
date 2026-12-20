@@ -1,0 +1,59 @@
+{
+  "name": "X-TOUCH COMPACT", "maker": "Behringer", "match": ["X-TOUCH COMPACT"],
+  "note": "Standard mode, layer A 'Mixer Control', channel 1: faders CC 1-9, encoders CC 10-25, button rows notes 16-39, select buttons notes 40-48, transport notes 49-54; not drawn: fader touch CC 101-109, encoder pushes notes 0-15, foot switch CC 27, expression CC 26. LEDs (Quick Start Guide, RX MIDI Data / Buttons LED Remote Control): button LEDs listen on GLOBAL CH (factory default ch 1) as Note 0-7 (upper top), 8-15 (upper mid), 16-23 (upper bottom), 24-32 (lower/select), and 33-38 (right/transport), vel 0 off / 1 on / 2 blink. Encoder LED rings use CC 26-41 (values 0-28, multi-segment) and are left without led. Layer B (channel 1): faders CC 28-36 (touch 111-119), encoders CC 37-52 (pushes 55-70), buttons notes 71-94, selects 95-103, transport 104-109. Source: Behringer X-TOUCH COMPACT quick start guide MIDI map. Unverified: ALSA name (from the product name), LED colour.",
+  "size": [39.1, 30.1],
+  "led": "#ff3b2f",
+  "controls": [
+    {"kind": "encoder", "num": 10, "count": 8, "dx": 3.11, "name": "Encoder {n}", "x": 2.41, "y": 2.58, "w": 2.3, "h": 2.3},
+    {"kind": "button", "type": "note", "num": 16, "count": 8, "dx": 3.11, "led": {"num": 0, "on": 1, "off": 0}, "name": "Row 1 button {n}", "x": 2.84, "y": 5.98, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 24, "count": 8, "dx": 3.11, "led": {"num": 8, "on": 1, "off": 0}, "name": "Row 2 button {n}", "x": 2.84, "y": 7.77, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 32, "count": 8, "dx": 3.11, "led": {"num": 16, "on": 1, "off": 0}, "name": "Row 3 button {n}", "x": 2.84, "y": 9.55, "w": 1.45, "h": 1.1},
+    {"kind": "fader", "num": 1, "count": 8, "dx": 3.11, "name": "Fader {n}", "x": 2.91, "y": 12.95, "w": 1.3, "h": 11.45},
+    {"kind": "fader", "num": 9, "name": "Main fader", "x": 28.29, "y": 12.95, "w": 1.3, "h": 11.45},
+    {"kind": "button", "type": "note", "num": 40, "count": 8, "dx": 3.11, "led": {"num": 24, "on": 1, "off": 0}, "name": "Select {n}", "x": 2.84, "y": 26.28, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 48, "led": {"num": 32, "on": 1, "off": 0}, "name": "Main select", "x": 28.22, "y": 26.28, "w": 1.45, "h": 1.1},
+    {"kind": "encoder", "num": 18, "count": 2, "dx": 3.14, "name": "Encoder {n} (right, row 1)", "x": 31.39, "y": 2.61, "w": 2.3, "h": 2.3},
+    {"kind": "encoder", "num": 20, "count": 2, "dx": 3.14, "name": "Encoder {n} (right, row 2)", "x": 31.39, "y": 6.18, "w": 2.3, "h": 2.3},
+    {"kind": "encoder", "num": 22, "count": 2, "dx": 3.14, "name": "Encoder {n} (right, row 3)", "x": 31.39, "y": 9.74, "w": 2.3, "h": 2.3},
+    {"kind": "encoder", "num": 24, "count": 2, "dx": 3.14, "name": "Encoder {n} (right, row 4)", "x": 31.39, "y": 13.27, "w": 2.3, "h": 2.3},
+    {"kind": "button", "type": "note", "num": 49, "led": {"num": 33, "on": 1, "off": 0}, "name": "Rewind", "x": 31.82, "y": 18.43, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 50, "led": {"num": 34, "on": 1, "off": 0}, "name": "Fast forward", "x": 34.96, "y": 18.43, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 51, "led": {"num": 35, "on": 1, "off": 0}, "name": "Loop", "x": 31.82, "y": 20.84, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 52, "led": {"num": 36, "on": 1, "off": 0}, "name": "Record", "x": 34.96, "y": 20.84, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 53, "led": {"num": 37, "on": 1, "off": 0}, "name": "Stop", "x": 31.82, "y": 23.48, "w": 1.45, "h": 1.1},
+    {"kind": "button", "type": "note", "num": 54, "led": {"num": 38, "on": 1, "off": 0}, "name": "Play", "x": 34.96, "y": 23.48, "w": 1.45, "h": 1.1}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Layer A", "x": 31.82, "y": 26.28, "w": 1.45, "h": 1.1},
+    {"kind": "button", "name": "Layer B", "x": 34.96, "y": 26.28, "w": 1.45, "h": 1.1}
+  ],
+  "labels": [
+    ["1", 2.56, 4.75, "center"], ["2", 5.67, 4.75, "center"], ["3", 8.78, 4.75, "center"], ["4", 11.89, 4.75, "center"],
+    ["5", 15.0, 4.75, "center"], ["6", 18.11, 4.75, "center"], ["7", 21.22, 4.75, "center"], ["8", 24.33, 4.75, "center"],
+    ["9", 31.45, 4.75, "center"], ["10", 34.59, 4.75, "center"], ["11", 31.45, 8.32, "center"], ["12", 34.59, 8.32, "center"],
+    ["13", 31.45, 11.88, "center"], ["14", 34.59, 11.88, "center"], ["15", 31.45, 15.41, "center"], ["16", 34.59, 15.41, "center"],
+    ["INTERFACE", 27.75, 5.6, "left"], ["MIDI", 27.75, 6.8, "left"], ["FOOT", 27.75, 8.55, "left"], ["MODE", 27.75, 10.3, "left"],
+    ["1", 2.38, 27.13, "center"], ["2", 5.49, 27.13, "center"], ["3", 8.6, 27.13, "center"], ["4", 11.71, 27.13, "center"],
+    ["5", 14.82, 27.13, "center"], ["6", 17.93, 27.13, "center"], ["7", 21.04, 27.13, "center"], ["8", 24.15, 27.13, "center"],
+    ["MC", 4.4, 27.13, "left"],
+    ["◀◀", 32.54, 17.99, "center"], ["▶▶", 35.68, 17.99, "center"], ["LOOP", 32.54, 20.4, "center"], ["●", 35.68, 20.4, "center"],
+    ["■", 32.54, 23.04, "center"], ["▶", 35.68, 23.04, "center"],
+    ["◀ A", 32.54, 27.75, "center"], ["LAYER", 34.11, 27.75, "center"], ["B ▶", 35.68, 27.75, "center"]
+  ],
+  "lines": [
+    [1.98, 2.0, 26.93, 2.0], [1.98, 11.39, 26.93, 11.39], [1.98, 2.0, 1.98, 11.39], [26.93, 2.0, 26.93, 11.39],
+    [2.24, 5.64, 26.67, 5.64], [2.24, 7.43, 26.67, 7.43], [2.24, 9.21, 26.67, 9.21], [2.24, 11.06, 26.67, 11.06],
+    [27.39, 4.79, 30.46, 4.79], [27.39, 11.65, 30.46, 11.65], [27.39, 4.79, 27.39, 11.65], [30.46, 4.79, 30.46, 11.65],
+    [30.96, 2.0, 37.2, 2.0], [30.96, 16.83, 37.2, 16.83], [30.96, 2.0, 30.96, 16.83], [37.2, 2.0, 37.2, 16.83],
+    [31.19, 5.6, 37.0, 5.6], [31.19, 9.17, 37.0, 9.17], [31.19, 12.71, 37.0, 12.71], [31.19, 16.34, 37.0, 16.34],
+    [1.98, 12.2, 26.93, 12.2], [1.98, 25.6, 26.93, 25.6], [1.98, 12.2, 1.98, 25.6], [26.93, 12.2, 26.93, 25.6],
+    [5.11, 12.2, 5.11, 25.6], [8.22, 12.2, 8.22, 25.6], [11.33, 12.2, 11.33, 25.6], [14.44, 12.2, 14.44, 25.6],
+    [17.55, 12.2, 17.55, 25.6], [20.66, 12.2, 20.66, 25.6], [23.77, 12.2, 23.77, 25.6],
+    [27.39, 12.2, 30.46, 12.2], [27.39, 25.6, 30.46, 25.6], [27.39, 12.2, 27.39, 25.6], [30.46, 12.2, 30.46, 25.6],
+    [30.96, 17.59, 37.2, 17.59], [30.96, 25.58, 37.2, 25.58], [30.96, 17.59, 30.96, 25.58], [37.2, 17.59, 37.2, 25.58],
+    [31.19, 20.07, 37.0, 20.07], [31.19, 22.5, 37.0, 22.5], [31.19, 25.0, 37.0, 25.0],
+    [1.98, 26.0, 26.93, 26.0], [1.98, 28.2, 26.93, 28.2], [1.98, 26.0, 1.98, 28.2], [26.93, 26.0, 26.93, 28.2],
+    [27.39, 26.0, 30.46, 26.0], [27.39, 28.2, 30.46, 28.2], [27.39, 26.0, 27.39, 28.2], [30.46, 26.0, 30.46, 28.2],
+    [30.96, 26.0, 37.2, 26.0], [30.96, 28.2, 37.2, 28.2], [30.96, 26.0, 30.96, 28.2], [37.2, 26.0, 37.2, 28.2]
+  ]
+}

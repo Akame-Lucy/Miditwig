@@ -1,0 +1,76 @@
+{
+  "name": "Platform M+",
+  "maker": "iCON Pro Audio",
+  "match": ["Platform M+"],
+  "note": "Mackie Control Universal (MCU) mode: faders 1-8 PB ch 1-8, master fader PB ch 9, V-Pots relative CC 16-23 ch 1, jog CC 60 ch 1, strip/transport/nav notes ch 1. V-Pot push (Note 32-39) and fader touch (Note 104-112) ignored. Sources: standard MCU spec, iCON Platform M+ manual, DrivenByMoss. Unverified: exact ALSA client string (USB VID 1d03), Mixer and Lock button notes (drawn as decor), exact button layout coordinates.",
+  "size": [40.0, 20.0],
+  "led": "#ff3b2f",
+  "controls": [
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 16, "count": 8, "dx": 3.15, "name": "V-Pot {n}", "x": 2.25, "y": 1.55, "w": 1.45, "h": 1.45},
+    {"kind": "button", "type": "note", "ch": 0, "num": 0, "count": 8, "dx": 3.15, "name": "Rec {n}", "glyph": "R", "x": 2.425, "y": 3.55, "w": 1.1, "h": 0.72},
+    {"kind": "button", "type": "note", "ch": 0, "num": 8, "count": 8, "dx": 3.15, "name": "Solo {n}", "glyph": "S", "x": 2.425, "y": 4.55, "w": 1.1, "h": 0.72},
+    {"kind": "button", "type": "note", "ch": 0, "num": 16, "count": 8, "dx": 3.15, "name": "Mute {n}", "glyph": "M", "x": 2.425, "y": 5.55, "w": 1.1, "h": 0.72},
+    {"kind": "button", "type": "note", "ch": 0, "num": 24, "count": 8, "dx": 3.15, "name": "Select {n}", "glyph": "SEL", "x": 2.425, "y": 6.55, "w": 1.1, "h": 0.72},
+
+    {"kind": "fader", "type": "pb", "ch": 0, "num": 0, "name": "Fader 1", "x": 2.55, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 1, "num": 0, "name": "Fader 2", "x": 5.7, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 2, "num": 0, "name": "Fader 3", "x": 8.85, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 3, "num": 0, "name": "Fader 4", "x": 12.0, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 4, "num": 0, "name": "Fader 5", "x": 15.15, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 5, "num": 0, "name": "Fader 6", "x": 18.3, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 6, "num": 0, "name": "Fader 7", "x": 21.45, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 7, "num": 0, "name": "Fader 8", "x": 24.6, "y": 8.15, "w": 0.85, "h": 10.1},
+    {"kind": "fader", "type": "pb", "ch": 8, "num": 0, "name": "Master Fader", "x": 28.68, "y": 8.15, "w": 0.85, "h": 10.1},
+
+    {"kind": "button", "type": "note", "ch": 0, "num": 74, "name": "Read", "glyph": "READ", "x": 32.0, "y": 2.0, "w": 2.8, "h": 0.9},
+    {"kind": "button", "type": "note", "ch": 0, "num": 75, "name": "Write", "glyph": "WRITE", "x": 35.6, "y": 2.0, "w": 2.8, "h": 0.9},
+    {"kind": "button", "type": "note", "ch": 0, "num": 46, "name": "Bank Left", "glyph": "BK◀", "x": 32.0, "y": 3.6, "w": 2.8, "h": 0.9},
+    {"kind": "button", "type": "note", "ch": 0, "num": 47, "name": "Bank Right", "glyph": "BK▶", "x": 35.6, "y": 3.6, "w": 2.8, "h": 0.9},
+    {"kind": "button", "type": "note", "ch": 0, "num": 48, "name": "Channel Left", "glyph": "CH◀", "x": 32.0, "y": 4.85, "w": 2.8, "h": 0.9},
+    {"kind": "button", "type": "note", "ch": 0, "num": 49, "name": "Channel Right", "glyph": "CH▶", "x": 35.6, "y": 4.85, "w": 2.8, "h": 0.9},
+
+    {"kind": "button", "type": "note", "ch": 0, "num": 91, "name": "Rewind", "glyph": "◀◀", "x": 31.8, "y": 6.85, "w": 1.22, "h": 0.95},
+    {"kind": "button", "type": "note", "ch": 0, "num": 92, "name": "Fast Forward", "glyph": "▶▶", "x": 33.24, "y": 6.85, "w": 1.22, "h": 0.95},
+    {"kind": "button", "type": "note", "ch": 0, "num": 93, "name": "Stop", "glyph": "■", "x": 34.68, "y": 6.85, "w": 1.22, "h": 0.95},
+    {"kind": "button", "type": "note", "ch": 0, "num": 94, "name": "Play", "glyph": "▶", "x": 36.12, "y": 6.85, "w": 1.22, "h": 0.95},
+    {"kind": "button", "type": "note", "ch": 0, "num": 95, "name": "Record", "glyph": "●", "x": 37.56, "y": 6.85, "w": 1.22, "h": 0.95},
+
+    {"kind": "button", "type": "note", "ch": 0, "num": 96, "name": "Up", "glyph": "▲", "x": 34.49, "y": 8.95, "w": 1.6, "h": 0.88},
+    {"kind": "button", "type": "note", "ch": 0, "num": 98, "name": "Left", "glyph": "◀", "x": 32.55, "y": 10.1, "w": 1.6, "h": 0.88},
+    {"kind": "button", "type": "note", "ch": 0, "num": 100, "name": "Zoom", "glyph": "ZOOM", "x": 34.49, "y": 10.1, "w": 1.6, "h": 0.88},
+    {"kind": "button", "type": "note", "ch": 0, "num": 99, "name": "Right", "glyph": "▶", "x": 36.43, "y": 10.1, "w": 1.6, "h": 0.88},
+    {"kind": "button", "type": "note", "ch": 0, "num": 97, "name": "Down", "glyph": "▼", "x": 34.49, "y": 11.25, "w": 1.6, "h": 0.88},
+
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 60, "name": "Jog Wheel", "x": 32.89, "y": 13.35, "w": 4.8, "h": 4.8}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Mixer", "glyph": "MIXER", "x": 27.85, "y": 3.55, "w": 2.5, "h": 0.82},
+    {"kind": "button", "name": "Lock", "glyph": "LOCK", "x": 27.85, "y": 4.75, "w": 2.5, "h": 0.82}
+  ],
+  "ignore": [
+    ["note", 0, 32], ["note", 0, 33], ["note", 0, 34], ["note", 0, 35],
+    ["note", 0, 36], ["note", 0, 37], ["note", 0, 38], ["note", 0, 39],
+    ["note", 0, 104], ["note", 0, 105], ["note", 0, 106], ["note", 0, 107],
+    ["note", 0, 108], ["note", 0, 109], ["note", 0, 110], ["note", 0, 111],
+    ["note", 0, 112]
+  ],
+  "labels": [
+    ["1", 2.975, 18.85, "center"],
+    ["2", 6.125, 18.85, "center"],
+    ["3", 9.275, 18.85, "center"],
+    ["4", 12.425, 18.85, "center"],
+    ["5", 15.575, 18.85, "center"],
+    ["6", 18.725, 18.85, "center"],
+    ["7", 21.875, 18.85, "center"],
+    ["8", 25.025, 18.85, "center"],
+    ["MASTER", 29.1, 18.85, "center"],
+    ["AUTOMATION", 35.2, 1.55, "center"],
+    ["BANK / CH", 35.2, 3.25, "center"],
+    ["TRANSPORT", 35.29, 6.45, "center"],
+    ["JOG", 35.29, 18.65, "center"]
+  ],
+  "lines": [
+    [27.1, 1.2, 27.1, 19.0],
+    [31.1, 1.2, 31.1, 19.0]
+  ]
+}

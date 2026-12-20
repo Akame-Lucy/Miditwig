@@ -1,0 +1,33 @@
+{
+  "name": "A-49", "maker": "Roland", "match": ["A-49"],
+  "note": "PLAY mode (power-up), MIDI channel 1: C1 knob CC 74, C2 knob CC 71, bender lever left/right pitch bend and push CC 1 (drawn as two parts), hold jack CC 64, expression jack CC 11. S1/S2 step the program change number down/up (no fixed message, drawn as decor); the D-BEAM is off at power-up (its PITCH/VOL/ASSIGN buttons switch it to pitch bend/volume/channel aftertouch), drawn as decor. Source: A-49 Owner's Manual (eng10), official top-view photo for positions. Unverified: the ALSA name (the factory USB driver mode is ADVANCED; usb.ids lists 0582:0156 as 'A-Series', which may be what it reports, and then this profile won't match; GENERIC mode may report 'A-49') and lowest key 36 (C2; the manual gives no note numbers).",
+  "size": [83.6, 18.2],
+  "controls": [
+    {"kind": "knob", "num": 74, "name": "C1", "x": 6.95, "y": 4.82, "w": 1.3, "h": 1.3},
+    {"kind": "knob", "num": 71, "name": "C2", "x": 9.6, "y": 4.82, "w": 1.3, "h": 1.3},
+    {"kind": "strip", "num": 1, "name": "Bender lever ▲ (modulation)", "x": 5.0, "y": 11.75, "w": 0.8, "h": 1.6},
+    {"kind": "fader", "type": "pb", "num": 0, "name": "Bender lever ◀▶ (pitch bend)", "x": 3.5, "y": 13.55, "w": 3.85, "h": 0.95},
+    {"kind": "keys", "ch": 0, "first": 36, "count": 49, "x": 12.84, "y": 4.0, "w": 70.0, "h": 13.8}
+  ],
+  "decor": [
+    {"kind": "button", "name": "D-BEAM Pitch", "glyph": "PITCH", "x": 6.8, "y": 2.99, "w": 1.26, "h": 0.89},
+    {"kind": "button", "name": "D-BEAM Vol", "glyph": "VOL", "x": 8.46, "y": 2.99, "w": 1.19, "h": 0.89},
+    {"kind": "button", "name": "D-BEAM Assign", "glyph": "ASGN", "x": 10.05, "y": 2.99, "w": 1.19, "h": 0.89},
+    {"kind": "button", "name": "Function", "glyph": "FUNCTION", "x": 2.24, "y": 6.97, "w": 1.99, "h": 0.89},
+    {"kind": "button", "name": "SuperNATURAL", "glyph": "SN", "x": 4.53, "y": 6.97, "w": 1.89, "h": 0.89},
+    {"kind": "button", "name": "Transpose", "glyph": "TRANSP", "x": 6.72, "y": 6.97, "w": 1.94, "h": 0.89},
+    {"kind": "button", "name": "S1 (program −)", "glyph": "S1", "x": 2.24, "y": 8.96, "w": 1.99, "h": 0.89},
+    {"kind": "button", "name": "S2 (program +)", "glyph": "S2", "x": 4.58, "y": 8.96, "w": 1.84, "h": 0.89},
+    {"kind": "button", "name": "Octave −", "glyph": "−", "x": 6.82, "y": 8.96, "w": 1.84, "h": 0.89},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 9.05, "y": 8.96, "w": 1.75, "h": 0.89}
+  ],
+  "screens": [[1.74, 2.74, 2.74, 1.14]],
+  "labels": [
+    ["POWER", 3.2, 4.95, "center"],
+    ["C1", 7.6, 4.45, "center"],
+    ["C2", 10.25, 4.45, "center"],
+    ["VISUAL CONTROL", 2.6, 8.25, "left"],
+    ["OCTAVE", 8.8, 8.55, "center"]
+  ],
+  "lines": [[0.75, 1.5, 11.9, 1.5], [11.9, 1.5, 11.9, 17.2], [0.75, 17.2, 11.9, 17.2], [0.75, 1.5, 0.75, 17.2]]
+}

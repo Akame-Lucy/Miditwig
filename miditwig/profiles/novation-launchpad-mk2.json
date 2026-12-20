@@ -1,0 +1,33 @@
+{
+  "name": "Launchpad MK2", "maker": "Novation", "match": ["Launchpad MK2"],
+  "note": "Session layout, the power-on default (no host setup), channel 1: grid notes 11-88, right column notes 89-19, top row CC 104-111. LEDs: Note On (grid & right column) / CC (top row) ch 1 for static palette colour (0 off). Source: Launchpad MK2 Programmer's Reference Manual v1.03 p.6-8 & Colour Palette; Mixxx 'Novation Launchpad MK2' mapping (same numbers). User 1/User 2 layouts (chosen by a host via SysEx) use other channels.",
+  "size": [24.0, 24.0],
+  "led_colors": {"White": 3, "Red": 5, "Orange": 9, "Yellow": 13, "Green": 21, "Cyan": 37, "Blue": 45, "Purple": 49, "Magenta": 53, "Pink": 57},
+  "controls": [
+    {"kind": "button", "num": 104, "led": {"on": 21, "off": 0}, "name": "Up", "glyph": "▲", "x": 1.58, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "num": 105, "led": {"on": 21, "off": 0}, "name": "Down", "glyph": "▼", "x": 4.04, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "num": 106, "led": {"on": 21, "off": 0}, "name": "Left", "glyph": "◀", "x": 6.49, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "num": 107, "led": {"on": 21, "off": 0}, "name": "Right", "glyph": "▶", "x": 8.95, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "num": 108, "led": {"on": 21, "off": 0}, "name": "Session", "glyph": "SESSION", "x": 11.4, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "num": 109, "led": {"on": 21, "off": 0}, "name": "User 1", "glyph": "USER 1", "x": 13.86, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "num": 110, "led": {"on": 21, "off": 0}, "name": "User 2", "glyph": "USER 2", "x": 16.31, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "num": 111, "led": {"on": 21, "off": 0}, "name": "Mixer", "glyph": "MIXER", "x": 18.77, "y": 1.18, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 89, "led": {"on": 21, "off": 0}, "name": "Scene 1 · Volume", "glyph": ">", "x": 21.26, "y": 3.66, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 79, "led": {"on": 21, "off": 0}, "name": "Scene 2 · Pan", "glyph": ">", "x": 21.26, "y": 6.12, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 69, "led": {"on": 21, "off": 0}, "name": "Scene 3 · Send A", "glyph": ">", "x": 21.26, "y": 8.57, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 59, "led": {"on": 21, "off": 0}, "name": "Scene 4 · Send B", "glyph": ">", "x": 21.26, "y": 11.03, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 49, "led": {"on": 21, "off": 0}, "name": "Scene 5 · Stop", "glyph": ">", "x": 21.26, "y": 13.48, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 39, "led": {"on": 21, "off": 0}, "name": "Scene 6 · Mute", "glyph": ">", "x": 21.26, "y": 15.94, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 29, "led": {"on": 21, "off": 0}, "name": "Scene 7 · Solo", "glyph": ">", "x": 21.26, "y": 18.39, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "num": 19, "led": {"on": 21, "off": 0}, "name": "Scene 8 · Record Arm", "glyph": ">", "x": 21.26, "y": 20.85, "w": 2.0, "h": 2.0},
+    {"kind": "pad", "type": "note", "num": 81, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 3.66, "w": 2.0, "h": 2.0, "dx": 2.46},
+    {"kind": "pad", "type": "note", "num": 71, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 6.12, "w": 2.0, "h": 2.0, "dx": 2.46},
+    {"kind": "pad", "type": "note", "num": 61, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 8.57, "w": 2.0, "h": 2.0, "dx": 2.46},
+    {"kind": "pad", "type": "note", "num": 51, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 11.03, "w": 2.0, "h": 2.0, "dx": 2.46},
+    {"kind": "pad", "type": "note", "num": 41, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 13.48, "w": 2.0, "h": 2.0, "dx": 2.46},
+    {"kind": "pad", "type": "note", "num": 31, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 15.94, "w": 2.0, "h": 2.0, "dx": 2.46},
+    {"kind": "pad", "type": "note", "num": 21, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 18.39, "w": 2.0, "h": 2.0, "dx": 2.46},
+    {"kind": "pad", "type": "note", "num": 11, "count": 8, "led": {"on": 21, "off": 0}, "name": "Pad {num}", "x": 1.58, "y": 20.85, "w": 2.0, "h": 2.0, "dx": 2.46}
+  ],
+  "led": "#3ee86b"
+}

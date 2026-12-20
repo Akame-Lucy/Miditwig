@@ -1,0 +1,19 @@
+{
+  "name": "microKEY-25",
+  "maker": "Korg",
+  "match": ["microKEY-25", "microKEY2-25"],
+  "note": "Factory settings, channel 1, octave 0 (keys C3-C5 = notes 48-72). Joystick: X = pitch bend (drawn), +Y = CC 1, -Y = CC 2, push = CC 67; SUSTAIN = CC 64; ARPEGGIATOR and OCTAVE send nothing. Covers the wired microKEY-25 (also sold as the 'New microKEY-25') and the microKEY2-25 Air (USB names 'microKEY-25' / 'microKEY2-25 Air', linux-hardware.org 0944:0121 / 0944:0137). Sources: Korg KONTROL Editor 2.5.1 factory scene data, microKEY Air/microKEY-25 owner's manual. Unverified: lowest key 48 (inferred from the -4..+4 octave range).",
+  "size": [39.5, 13.1],
+  "controls": [
+    {"kind": "pad", "type": "pb", "num": 0, "name": "Joystick (X: pitch bend)", "x": 1.76, "y": 3.9, "w": 2.95, "h": 2.95},
+    {"kind": "button", "num": 64, "name": "Sustain / tap", "x": 4.24, "y": 8.0, "w": 0.67, "h": 0.67},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 6.57, "y": 3.71, "w": 30.56, "h": 8.19}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Arpeggiator", "x": 1.62, "y": 8.0, "w": 0.67, "h": 0.67},
+    {"kind": "button", "name": "Octave down", "x": 1.62, "y": 9.81, "w": 0.67, "h": 0.67},
+    {"kind": "button", "name": "Octave up", "x": 4.24, "y": 9.81, "w": 0.67, "h": 0.67}
+  ],
+  "labels": [["ARPEGGIATOR", 1.95, 8.98, "center"], ["SUSTAIN", 4.57, 8.98, "center"], ["OCTAVE", 3.26, 10.14, "center"], ["DOWN", 1.95, 10.78, "center"], ["UP", 4.57, 10.78, "center"]],
+  "lines": [[0.4, 2.95, 39.1, 2.95], [6.43, 2.95, 6.43, 12.7]]
+}

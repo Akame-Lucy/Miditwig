@@ -1,0 +1,17 @@
+{
+  "name": "nanoKEY2", "maker": "Korg", "match": ["nanoKEY2"],
+  "note": "Factory scene, global channel 1, octave 0 (keys C3-C5 = notes 48-72): PITCH -/+ both send pitch bend (one control), MOD CC 1 and SUSTAIN CC 64, momentary. Sources: factory scene data in Korg KONTROL Editor 2.5.1, nanoKEY2 MIDI implementation and owner's manual. Unverified: lowest key 48 (inferred from the -4..+4 octave range).",
+  "size": [32.5, 8.3],
+  "controls": [
+    {"kind": "button", "type": "pb", "num": 0, "name": "Pitch bend (- / +)", "glyph": "−", "x": 1.12, "y": 6.31, "w": 1.05, "h": 1.05},
+    {"kind": "button", "num": 1, "name": "Mod", "glyph": "MOD", "x": 4.22, "y": 6.31, "w": 1.05, "h": 1.05},
+    {"kind": "button", "num": 64, "name": "Sustain", "glyph": "SUS", "x": 4.22, "y": 4.53, "w": 1.05, "h": 1.05},
+    {"kind": "keys", "ch": 0, "first": 48, "count": 25, "x": 5.95, "y": 0.9, "w": 25.82, "h": 6.71}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Octave -", "glyph": "−", "x": 1.12, "y": 4.53, "w": 1.05, "h": 1.05},
+    {"kind": "button", "name": "Octave +", "glyph": "+", "x": 2.64, "y": 4.53, "w": 1.05, "h": 1.05},
+    {"kind": "button", "name": "Pitch +", "glyph": "+", "x": 2.64, "y": 6.31, "w": 1.05, "h": 1.05}
+  ],
+  "labels": [["OCT", 2.17, 4.22, "center"], ["PITCH", 2.17, 6.0, "center"]]
+}

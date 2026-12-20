@@ -1,0 +1,107 @@
+{
+  "name": "Push 2",
+  "maker": "Ableton",
+  "match": ["Ableton Push 2"],
+  "note": "User mode, channel 1: 8x8 pads Note 36-99 (bottom row 36-43), encoders relative 2's-comp CC 71-78 / 14-15 / 79, touch strip PB, buttons CC. User button exits User mode (decor). Encoder/strip touch notes 0-10 and 12 ignored. Real hardware LEDs are RGB (drawn monochrome). Sources: Ableton/push-interface, ffont/push2-python, Ableton Push 2 User Mode KB. Unverified: CC 14 vs 15 (Tempo/Swing) order, CC 31 (Layout) and CC 62/63 (Page L/R), encoder touch notes 8-10, exact button positions and ALSA port label.",
+  "size": [37.8, 30.4],
+  "led": "#f2f2f2",
+  "screens": [
+    [7.4, 5.2, 22.4, 3.0]
+  ],
+  "controls": [
+    {"kind": "button", "type": "cc", "ch": 0, "num": 3, "name": "Tap Tempo", "glyph": "TAP", "x": 1.2, "y": 1.8, "w": 2.1, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 9, "name": "Metronome", "glyph": "MET", "x": 3.8, "y": 1.8, "w": 2.1, "h": 1.05},
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 14, "name": "Swing", "x": 1.55, "y": 3.35, "w": 1.45, "h": 1.45},
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 15, "name": "Tempo", "x": 4.15, "y": 3.35, "w": 1.45, "h": 1.45},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 118, "name": "Delete", "glyph": "DEL", "x": 1.2, "y": 5.55, "w": 2.1, "h": 1.0},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 119, "name": "Undo", "glyph": "UNDO", "x": 3.8, "y": 5.55, "w": 2.1, "h": 1.0},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 60, "name": "Mute", "glyph": "MUTE", "x": 1.2, "y": 7.0, "w": 2.1, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 61, "name": "Solo", "glyph": "SOLO", "x": 3.8, "y": 7.0, "w": 2.1, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 29, "name": "Stop Clip", "glyph": "STOP", "x": 1.2, "y": 8.35, "w": 4.7, "h": 0.9},
+    {"kind": "strip", "type": "pb", "ch": 0, "num": 0, "name": "Touch Strip", "x": 1.2, "y": 11.0, "w": 1.2, "h": 16.5},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 116, "name": "Quantize", "glyph": "QUANT", "x": 3.1, "y": 11.1, "w": 2.8, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 117, "name": "Double Loop", "glyph": "DBL", "x": 3.1, "y": 12.6, "w": 2.8, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 35, "name": "Convert", "glyph": "CONV", "x": 3.1, "y": 14.1, "w": 2.8, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 90, "name": "Fixed Length", "glyph": "FIX", "x": 3.1, "y": 16.2, "w": 2.8, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 89, "name": "Automate", "glyph": "AUTO", "x": 3.1, "y": 17.7, "w": 2.8, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 88, "name": "Duplicate", "glyph": "DUP", "x": 3.1, "y": 19.2, "w": 2.8, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 87, "name": "New", "glyph": "NEW", "x": 3.1, "y": 20.7, "w": 2.8, "h": 1.05},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 86, "name": "Record", "glyph": "●", "x": 3.1, "y": 23.2, "w": 2.8, "h": 1.3},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 85, "name": "Play", "glyph": "▶", "x": 3.1, "y": 25.0, "w": 2.8, "h": 1.3},
+
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 71, "count": 8, "dx": 2.85, "name": "Encoder {n}", "x": 7.8, "y": 1.8, "w": 1.65, "h": 1.65},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 102, "count": 8, "dx": 2.85, "name": "Upper {n}", "glyph": "{n}", "x": 7.55, "y": 4.15, "w": 2.15, "h": 0.72},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 20, "count": 8, "dx": 2.85, "name": "Lower {n}", "glyph": "{n}", "x": 7.55, "y": 8.55, "w": 2.15, "h": 0.72},
+
+    {"kind": "pad", "type": "note", "ch": 0, "num": 92, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 11.0, "w": 2.45, "h": 1.92},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 84, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 13.25, "w": 2.45, "h": 1.92},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 76, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 15.5, "w": 2.45, "h": 1.92},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 68, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 17.75, "w": 2.45, "h": 1.92},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 60, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 20.0, "w": 2.45, "h": 1.92},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 52, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 22.25, "w": 2.45, "h": 1.92},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 44, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 24.5, "w": 2.45, "h": 1.92},
+    {"kind": "pad", "type": "note", "ch": 0, "num": 36, "count": 8, "dx": 2.85, "name": "Pad {num}", "x": 7.4, "y": 26.75, "w": 2.45, "h": 1.92},
+
+    {"kind": "encoder", "type": "cc", "ch": 0, "num": 79, "name": "Master", "x": 32.85, "y": 1.8, "w": 1.7, "h": 1.7},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 30, "name": "Setup", "glyph": "SET", "x": 30.9, "y": 4.1, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 52, "name": "Add Device", "glyph": "+DEV", "x": 30.9, "y": 5.55, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 53, "name": "Add Track", "glyph": "+TRK", "x": 33.95, "y": 5.55, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 28, "name": "Master", "glyph": "MSTR", "x": 30.9, "y": 6.75, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 110, "name": "Device", "glyph": "DEV", "x": 33.95, "y": 6.75, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 112, "name": "Mix", "glyph": "MIX", "x": 30.9, "y": 7.95, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 111, "name": "Browse", "glyph": "BRW", "x": 33.95, "y": 7.95, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 113, "name": "Clip", "glyph": "CLIP", "x": 30.9, "y": 9.15, "w": 2.55, "h": 0.85},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 31, "name": "Layout", "glyph": "LAY", "x": 33.95, "y": 9.15, "w": 2.55, "h": 0.85},
+
+    {"kind": "button", "type": "cc", "ch": 0, "num": 36, "name": "1/32t", "glyph": "1/32t", "x": 30.9, "y": 11.35, "w": 2.1, "h": 1.22},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 37, "name": "1/32", "glyph": "1/32", "x": 30.9, "y": 13.6, "w": 2.1, "h": 1.22},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 38, "name": "1/16t", "glyph": "1/16t", "x": 30.9, "y": 15.85, "w": 2.1, "h": 1.22},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 39, "name": "1/16", "glyph": "1/16", "x": 30.9, "y": 18.1, "w": 2.1, "h": 1.22},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 40, "name": "1/8t", "glyph": "1/8t", "x": 30.9, "y": 20.35, "w": 2.1, "h": 1.22},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 41, "name": "1/8", "glyph": "1/8", "x": 30.9, "y": 22.6, "w": 2.1, "h": 1.22},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 42, "name": "1/4t", "glyph": "1/4t", "x": 30.9, "y": 24.85, "w": 2.1, "h": 1.22},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 43, "name": "1/4", "glyph": "1/4", "x": 30.9, "y": 27.1, "w": 2.1, "h": 1.22},
+
+    {"kind": "button", "type": "cc", "ch": 0, "num": 56, "name": "Repeat", "glyph": "REP", "x": 33.55, "y": 11.35, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 57, "name": "Accent", "glyph": "ACC", "x": 35.28, "y": 11.35, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 58, "name": "Scale", "glyph": "SCL", "x": 33.55, "y": 12.75, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 50, "name": "Note", "glyph": "NOTE", "x": 35.28, "y": 12.75, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 51, "name": "Session", "glyph": "SESSION", "x": 33.55, "y": 14.15, "w": 3.21, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 54, "name": "Octave Down", "glyph": "OCT-", "x": 33.55, "y": 15.95, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 55, "name": "Octave Up", "glyph": "OCT+", "x": 35.28, "y": 15.95, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 62, "name": "Page Left", "glyph": "PG◀", "x": 33.55, "y": 17.35, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 63, "name": "Page Right", "glyph": "PG▶", "x": 35.28, "y": 17.35, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 48, "name": "Select", "glyph": "SEL", "x": 33.55, "y": 19.15, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 49, "name": "Shift", "glyph": "SHF", "x": 35.28, "y": 19.15, "w": 1.48, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 46, "name": "Up", "glyph": "▲", "x": 34.67, "y": 21.75, "w": 0.96, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 44, "name": "Left", "glyph": "◀", "x": 33.55, "y": 22.9, "w": 0.96, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 45, "name": "Right", "glyph": "▶", "x": 35.79, "y": 22.9, "w": 0.96, "h": 0.95},
+    {"kind": "button", "type": "cc", "ch": 0, "num": 47, "name": "Down", "glyph": "▼", "x": 34.67, "y": 24.05, "w": 0.96, "h": 0.95}
+  ],
+  "decor": [
+    {"kind": "button", "name": "User", "glyph": "USER", "x": 33.95, "y": 4.1, "w": 2.55, "h": 0.85}
+  ],
+  "ignore": [
+    ["note", 0, 0], ["note", 0, 1], ["note", 0, 2], ["note", 0, 3],
+    ["note", 0, 4], ["note", 0, 5], ["note", 0, 6], ["note", 0, 7],
+    ["note", 0, 8], ["note", 0, 9], ["note", 0, 10], ["note", 0, 12]
+  ],
+  "labels": [
+    ["SWING", 2.275, 5.1, "center"],
+    ["TEMPO", 4.875, 5.1, "center"],
+    ["STRIP", 1.8, 10.65, "center"],
+    ["TRANSPORT", 4.5, 22.8, "center"],
+    ["ENCODERS", 18.6, 1.4, "center"],
+    ["PADS", 18.6, 10.45, "center"],
+    ["MASTER", 33.7, 1.4, "center"],
+    ["VIEW", 33.7, 5.2, "center"],
+    ["DIV", 31.95, 10.9, "center"],
+    ["NAV", 35.15, 21.35, "center"]
+  ],
+  "lines": [
+    [6.65, 1.2, 6.65, 29.2],
+    [30.35, 1.2, 30.35, 29.2],
+    [7.1, 9.75, 30.0, 9.75],
+    [0.9, 10.1, 6.3, 10.1]
+  ]
+}

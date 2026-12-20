@@ -1,0 +1,27 @@
+{
+  "name": "X-TOUCH MINI", "maker": "Behringer", "match": ["X-TOUCH MINI"],
+  "note": "Standard mode, layer A, channel 11: knobs CC 1-8, buttons notes 8-23, fader CC 9; knob pushes send notes 0-7 (not drawn). LEDs (Quick Start Guide, RX MIDI Data): button LEDs listen on the Global Channel (factory default ch 11) as Note 0-7 (upper row) and Note 8-15 (lower row), vel 0 off / 1 on / 2 blink. Encoder LED rings use CC 9-16 (values 0-28, multi-segment) and are left without led. Layer B (also channel 11): knobs CC 11-18, pushes notes 24-31, buttons notes 32-47, fader CC 10. Sources: Behringer X-TOUCH MINI quick start guide MIDI map, Jon Skeet's XTouchMini code, aconnect output 'X-TOUCH MINI'. Unverified: LED colour; confirm Global CH is 11 on stock firmware.",
+  "size": [32.5, 10.2],
+  "led": "#ffb547",
+  "controls": [
+    {"kind": "encoder", "num": 1, "ch": 10, "count": 8, "dx": 3.17, "name": "Knob {n}", "x": 1.6, "y": 1.5, "w": 2.0, "h": 2.0},
+    {"kind": "button", "type": "note", "ch": 10, "num": 8, "count": 8, "dx": 3.17, "led": {"num": 0, "on": 1, "off": 0}, "name": "Top button {n}", "x": 1.95, "y": 5.1, "w": 1.3, "h": 1.0},
+    {"kind": "button", "type": "note", "ch": 10, "num": 16, "count": 8, "dx": 3.17, "led": {"num": 8, "on": 1, "off": 0}, "name": "Bottom button {n}", "x": 1.95, "y": 7.25, "w": 1.3, "h": 1.0},
+    {"kind": "fader", "num": 9, "ch": 10, "name": "Fader", "x": 27.4, "y": 1.5, "w": 1.2, "h": 7.2}
+  ],
+  "decor": [
+    {"kind": "button", "name": "Layer A", "x": 30.1, "y": 5.1, "w": 1.2, "h": 1.0},
+    {"kind": "button", "name": "Layer B", "x": 30.1, "y": 7.25, "w": 1.2, "h": 1.0}
+  ],
+  "labels": [
+    ["1", 1.55, 3.65, "center"], ["2", 4.72, 3.65, "center"], ["3", 7.89, 3.65, "center"], ["4", 11.06, 3.65, "center"],
+    ["5", 14.23, 3.65, "center"], ["6", 17.4, 3.65, "center"], ["7", 20.57, 3.65, "center"], ["8", 23.74, 3.65, "center"],
+    ["MC", 3.45, 7.75, "left"], ["◀◀", 9.8, 7.75, "left"], ["▶▶", 12.97, 7.75, "left"], ["LOOP", 16.14, 7.75, "left"],
+    ["■", 19.31, 7.75, "left"], ["▶", 22.48, 7.75, "left"], ["●", 25.65, 7.75, "left"],
+    ["MC MODE", 30.7, 4.0, "center"], ["LAYER", 30.7, 6.68, "center"], ["A", 31.5, 5.6, "left"], ["B", 31.5, 7.75, "left"]
+  ],
+  "lines": [
+    [1.0, 4.4, 26.3, 4.4], [1.0, 6.62, 26.3, 6.62], [1.0, 8.85, 26.3, 8.85],
+    [26.75, 1.1, 26.75, 9.7], [29.35, 1.1, 29.35, 9.7], [29.6, 4.6, 32.1, 4.6]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Launch Control", "maker": "Novation", "match": ["Launch Control"],
+  "note": "Factory template 1 (hold Factory, press pad 1), channel 9: knobs CC 21-28 and 41-48, pads notes 9-12 and 25-28, arrows CC 114-117. Source: Ableton's Launch_Control remote script (channel 8 zero-based), Launch Control Programmer's Reference (templates 8-15 = factory 1-8 on channels 9-16). User templates are whatever the Launch Control Editor stored. The generic 'Launch Control' fragment also catches devices with a longer name that have no profile of their own (e.g. Launch Control 3).",
+  "size": [24.0, 11.8],
+  "controls": [
+    {"kind": "knob", "num": 21, "count": 8, "ch": 8, "name": "Knob {n}", "x": 1.38, "y": 2.74, "w": 1.95, "h": 1.95, "dx": 2.38},
+    {"kind": "knob", "num": 41, "count": 8, "ch": 8, "name": "Knob {n} (bottom)", "x": 1.38, "y": 5.96, "w": 1.95, "h": 1.95, "dx": 2.38},
+    {"kind": "pad", "type": "note", "ch": 8, "nums": [9, 10, 11, 12, 25, 26, 27, 28], "name": "Pad {n}", "x": 1.36, "y": 8.47, "w": 2.0, "h": 1.95, "dx": 2.38},
+    {"kind": "button", "num": 114, "ch": 8, "name": "Up", "glyph": "▲", "x": 20.65, "y": 6.49, "w": 1.06, "h": 1.0},
+    {"kind": "button", "num": 115, "ch": 8, "name": "Down", "glyph": "▼", "x": 22.07, "y": 6.49, "w": 1.06, "h": 1.0},
+    {"kind": "button", "num": 116, "ch": 8, "name": "Left", "glyph": "◀", "x": 20.65, "y": 8.9, "w": 1.06, "h": 1.06},
+    {"kind": "button", "num": 117, "ch": 8, "name": "Right", "glyph": "▶", "x": 22.07, "y": 8.9, "w": 1.06, "h": 1.06}
+  ],
+  "decor": [
+    {"kind": "button", "name": "User templates", "x": 20.6, "y": 3.25, "w": 1.15, "h": 1.18},
+    {"kind": "button", "name": "Factory templates", "x": 22.05, "y": 3.25, "w": 1.15, "h": 1.18}
+  ],
+  "labels": [["TEMPLATES", 21.9, 2.85, "center"], ["USER", 21.18, 4.75, "center"], ["FACTORY", 22.63, 4.75, "center"], ["1", 2.36, 10.96, "center"], ["2", 4.74, 10.96, "center"], ["3", 7.11, 10.96, "center"], ["4", 9.49, 10.96, "center"], ["5", 11.86, 10.96, "center"], ["6", 14.24, 10.96, "center"], ["7", 16.62, 10.96, "center"], ["8", 18.99, 10.96, "center"]],
+  "led": "#3ee86b"
+}
