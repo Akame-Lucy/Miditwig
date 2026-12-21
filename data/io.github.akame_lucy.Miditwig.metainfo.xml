@@ -68,6 +68,16 @@
     <color type="primary" scheme_preference="dark">#101011</color>
   </branding>
   <releases>
+    <release version="1.1.0" date="2026-12-21">
+      <description>
+        <p>Miditwig and Amaterasu (live visuals) now share a controller.</p>
+        <ul>
+          <li>Amaterasu preset: maps your controller the way Amaterasu uses it, as OSC assignments you can change</li>
+          <li>While the engine runs, controls mapped in Miditwig act only there; Amaterasu handles the rest</li>
+          <li>A held OSC button now lets go when the engine pauses, switches layer, reloads or stops</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-20">
       <description>
         <p>First public release of Miditwig 1 “Cake”.</p>
