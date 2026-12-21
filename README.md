@@ -132,6 +132,20 @@ When a new release is out, the editor says so in a popup. **Close** hides it unt
 and installs it with its own `install.sh`. This works for installs made with `install.sh`; Flatpak
 and distro packages update through your software centre or package manager, as usual.
 
+### With Amaterasu (live visuals)
+
+Amaterasu takes OSC on `127.0.0.1:7000` and knows many controllers. Select your controller in the
+editor, pick a layer and press **Amaterasu preset** (or **Edit → Map this device to Amaterasu…**).
+Miditwig asks Amaterasu how it uses that controller, then maps each control to do the same thing
+over OSC. Only those controls change, and a backup is saved first. Each one is an ordinary OSC
+assignment you can change afterwards. If Amaterasu doesn't know the controller, map controls one at
+a time: choose OSC, then **Insert an Amaterasu target…**.
+
+Both apps can listen to the same controller. While the Miditwig engine runs, a control mapped in
+Miditwig on the current layer (or on layer 0) acts in Miditwig only; Amaterasu handles the rest and
+keeps lighting the controller. Miditwig never listens to Amaterasu's own MIDI ports. The preset
+needs Amaterasu installed outside a sandbox; the Miditwig Flatpak can't reach it.
+
 ### Saving, backups and reset
 
 The editor saves changes automatically. Every file is written whole or not at all, so a crash or

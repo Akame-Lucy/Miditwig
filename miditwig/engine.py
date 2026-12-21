@@ -15,10 +15,17 @@ if os.environ.get("FLATPAK_ID"):
     RUNTIME = os.path.join(RUNTIME, "app", os.environ["FLATPAK_ID"])
 LOCKFILE, PAUSEFILE, STOPFILE, RESETFILE, LAYERFILE = (
     os.path.join(RUNTIME, f"miditwig.{x}") for x in ("lock", "pause", "stop", "reset", "layer"))
+CLAIMSFILE = os.path.join(RUNTIME, "miditwig.claims")  # the controls acting here now, for Amaterasu
 STATE_DIR = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "miditwig")
 STATEFILE = os.path.join(STATE_DIR, "state.json")
 LOGFILE = os.path.join(STATE_DIR, "engine.log")
 IGNORED = {"System", "Midi Through", "Miditwig", "aseqdump"}  # listening to these would loop
+
+
+def ignored(client):
+    """Also Amaterasu's ports: its pad-light output would replay the lights as presses."""
+    return client in IGNORED or client.lower().startswith("amaterasu")
+
 ACTIONS = {"key": ("keys",), "knob": ("up", "down"), "cmd": ("cmd",), "midi": ("to_type", "to_ch", "to_num"),
            "layer": ("layer_to",), "macro": (), "osc": ("host", "port", "path")}
 TYPES = ("cc", "note", "pc", "pb", "at")  # at = channel aftertouch
@@ -119,7 +126,7 @@ def list_ports():
 
 
 def sources():
-    return [p for p in list_ports() if p[1] not in IGNORED]
+    return [p for p in list_ports() if not ignored(p[1])]
 
 
 _EV = re.compile(r"\s*(\d+:\d+)\s+(\S.*?)\s{2,}(.*)")
@@ -214,7 +221,7 @@ def check_led(m):
     if "led" not in m:
         return
     device, spec = m.get("device"), m["led"]
-    if not isinstance(device, str) or not device.strip() or device in IGNORED:
+    if not isinstance(device, str) or not device.strip() or ignored(device):
         raise ValueError("led needs a named hardware device")
     if spec is True:
         spec = {}
@@ -239,7 +246,7 @@ def check_devices(obj):
         return result
     for name, options in obj.items():
         init = options.get("init", []) if isinstance(options, dict) else None
-        if (not isinstance(name, str) or not name.strip() or name in IGNORED
+        if (not isinstance(name, str) or not name.strip() or ignored(name)
                 or not isinstance(init, list)):
             log("skipping invalid device or init list")
             continue
@@ -531,7 +538,10 @@ class MidiOut:
 
 
 class Engine:
-    def __init__(self, kb=None, out=None):
+    def __init__(self, kb=None, out=None, *, claims_file=None):
+        # only the running daemon publishes claims; --check and the editor's checks must not overwrite them
+        self.claims_file, self.published, self.claims_warned = claims_file, None, False
+        self.osc_held = {}  # note buttons whose OSC 1 went out and whose 0 hasn't yet
         self.kb, self.out, self.proc, self.names, self.mtime = kb, out, None, {}, None
         self.maps, self.state, self.procs, self.pending = {}, {}, {}, {}
         self.layer, self.devices, self.thru, self.lit, self.inited, self.queue = 0, {}, {}, {}, set(), []
@@ -544,15 +554,16 @@ class Engine:
     def latched(self):
         return next(iter(self.holds.values()), self.layer)
 
-    def reset(self):
+    def reset(self, *, base=False):
         """Release transient input and retain only valid latched state."""
         self.release()
-        self.layer = self.latched()
+        self.layer = 0 if base else self.latched()
         self.holds.clear()
         self.state.clear()
         self.picked.clear()
         self.lit.clear()
         self.prune()
+        self.publish_claims()
 
     def prune(self):
         if not any(key[1] == self.layer for key in self.maps):
@@ -605,6 +616,9 @@ class Engine:
 
     def release(self):
         self.pending, self.queue, self.longs = {}, [], {}  # nothing queued runs after a pause, reload or unplug
+        for m in self.osc_held.values():  # a held OSC button lets go too, like a held key
+            send_osc(m["host"], m["port"], m["path"], self.shape(m, 0) / 127)
+        self.osc_held = {}
         if self.kb:
             self.kb.release_all()
         if self.out:
@@ -689,9 +703,26 @@ class Engine:
             self.layer_mtime = os.stat(LAYERFILE).st_mtime
         except OSError:
             self.layer_mtime = None
+        self.publish_claims()
         log(f"{len(table)} mappings loaded")
         self.show_leds()
         return problems
+
+    def publish_claims(self):
+        """Tell Amaterasu which controls act here now: this layer's and the base layer's (lookup falls back)."""
+        if not self.claims_file:
+            return
+        controls = [dict(device=d, type=k, ch=c, num=n) for d, k, c, n in
+                    sorted({(d, k, c, n) for d, layer, k, c, n in self.maps if layer in (self.layer, 0)})]
+        if controls == self.published:
+            return
+        try:
+            write_json(self.claims_file, dict(version=1, controls=controls), durable=False)
+            self.published = controls
+        except OSError as e:
+            if not self.claims_warned:
+                log(f"cannot write MIDI claims: {e}")
+                self.claims_warned = True
 
     def lookup(self, addr, kind, ch, num):
         """This device before "any device", the current layer before the base layer."""
@@ -769,6 +800,11 @@ class Engine:
                 v = self.shape(m, 127 if k in self.toggles else 0) if edge and pressed else None
             elif kind in ("note", "pc"):  # a button: 1 / 0
                 v = self.shape(m, 127 if pressed else 0) if edge else None
+                if kind == "note" and edge:  # shortcut: a CC button can't be told from a fader, so only notes
+                    if pressed:
+                        self.osc_held[k] = m
+                    else:
+                        self.osc_held.pop(k, None)
             else:
                 v = self.follow(m, val, kind)
             if v is not None:
@@ -919,6 +955,7 @@ class Engine:
         if n != self.layer:
             log(f"layer {n}")
         self.layer = n
+        self.publish_claims()
         self.show_leds()
 
     def due(self):
@@ -1057,8 +1094,7 @@ class Engine:
             except OSError:
                 pass
             else:
-                self.reset()
-                self.layer = 0
+                self.reset(base=True)
                 self.toggles.clear()
                 self.show_leds()
         if paused():
@@ -1081,10 +1117,14 @@ def main():
         sys.exit("miditwig: aseqdump not found, install alsa-utils")
     os.makedirs(RUNTIME, mode=0o700, exist_ok=True)
     lock = open(LOCKFILE, "a+")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)  # held for life: single instance + "running" flag
-    except BlockingIOError:
-        sys.exit("miditwig: engine already running")
+    for attempt in range(10):  # the editor, `miditwig status` and Amaterasu probe it with a brief shared lock
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)  # held for life: single instance + "running" flag
+            break
+        except BlockingIOError:
+            if attempt == 9:
+                sys.exit("miditwig: engine already running")
+            time.sleep(0.05)
     lock.truncate(0)
     lock.write(str(os.getpid()))
     lock.flush()
@@ -1103,11 +1143,11 @@ def main():
         out = MidiOut()
     except OSError as e:
         log(f"MIDI out disabled: {e}")
-    eng = Engine(kb, out)
-    eng.load()
+    eng = Engine(kb, out, claims_file=CLAIMSFILE)
     signal.signal(signal.SIGHUP, lambda *_: setattr(eng, "mtime", -1))  # systemctl reload: next tick reloads
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     try:
+        eng.load()
         eng.loop()
     except KeyboardInterrupt:
         pass
@@ -1123,6 +1163,10 @@ def main():
                     if out:
                         out.close()
                 finally:
+                    try:
+                        os.unlink(CLAIMSFILE)  # tidy only: Amaterasu also checks our lock, so a crash is fine too
+                    except OSError:
+                        pass
                     eng.stop()
 
 

@@ -127,7 +127,7 @@ fi
 # (re)start the engine: ask the old one to stop and wait until it lets go of its lock
 RUNNING=
 if [ -d "$RT" ]; then
-  flock -n "$RT/miditwig.lock" true || RUNNING=1
+  flock -s -n "$RT/miditwig.lock" true || RUNNING=1  # shared: a probe by the editor or Amaterasu is no engine
   touch "$RT/miditwig.stop"
   flock -w 5 "$RT/miditwig.lock" true || true
   rm -f "$RT/miditwig.stop"

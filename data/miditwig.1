@@ -73,7 +73,9 @@ after editing it by hand.
 .B engine.log.
 .TP
 .I $XDG_RUNTIME_DIR/miditwig.*
-Files the editor and the commands use to talk to the engine.
+Files the editor and the commands use to talk to the engine, and
+.B miditwig.claims,
+the controls the engine handles now, which Amaterasu leaves alone.
 .SH PRIVACY
 At most once a day the editor asks api.github.com whether a newer release exists. It sends only the app
 version (in the User-Agent); GitHub sees your IP address, as with any website. Turn it off under

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Akame Lucy
 """Miditwig editor (PySide6). Edits ~/.config/miditwig/config.json; the engine does the mapping."""
-import copy, ipaddress, os, re, shutil, subprocess, sys, tempfile, threading, time
+import copy, ipaddress, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from string import Template
 
 if __package__ in (None, ""):  # run as a file: make the package importable
@@ -44,6 +44,57 @@ PRESETS = [("Insert a preset…", ""),
            ("Media previous", "playerctl previous"),
            ("Screen brightness", "brightnessctl set {pct}%"),
            ("Launch app", "gtk-launch org.kde.konsole")]
+# Amaterasu (live visuals) listens for OSC on 127.0.0.1:7000; its layers, slots and columns count from 0.
+OSC_PRESETS = [("Insert an Amaterasu target…", ""),
+               ("Amaterasu: master level", "/master"),
+               ("Amaterasu: layer 1 opacity", "/setn/pgm/0/opacity"),
+               ("Amaterasu: play clip, layer 1 slot 1", "/launch/pgm/0/0"),
+               ("Amaterasu: play column 1", "/column/pgm/0"),
+               ("Amaterasu: cue column 1 in preview", "/column/pvw/0"),
+               ("Amaterasu: take preview to program", "/take"),
+               ("Amaterasu: next cue", "/go"),
+               ("Amaterasu: tap tempo", "/tap"),
+               ("Amaterasu: macro 1", "/macro/0"),
+               ("Amaterasu: blackout while held", "/blackout")]
+def amaterasu_mapping(device, layer, kind, ch, num, path, toggle=False, pickup=False):
+    """A mapping that sends a control to Amaterasu over OSC, or None when the engine would skip it."""
+    m = dict(device=device, type=kind, ch=ch, num=num, action="osc", host="127.0.0.1", port=7000, path=path)
+    m.update((k, v) for k, v in (("layer", layer), ("toggle", toggle), ("pickup", pickup)) if v)
+    try:
+        if kind not in engine.TYPES or not (engine._int(ch, 0, 15) and engine._int(num, 0, 127)):
+            return None
+        for check in (engine.check_layer, engine.check_shape, engine.check_osc):
+            check(dict(m))  # on a copy: check_layer would add layer 0
+    except (ValueError, TypeError):
+        return None
+    return m
+
+
+def amaterasu_layouts():
+    """Amaterasu's ready-made controller layouts (`amaterasu --layouts`); None if it's missing or too old."""
+    # its install.sh puts it in ~/.local/bin, which a desktop session's PATH may lack
+    exe = shutil.which("amaterasu", path=os.pathsep.join([os.environ.get("PATH", ""), os.path.expanduser("~/.local/bin")]))
+    try:  # shortcut: the Flatpak can't run a program from outside it, so there Amaterasu counts as missing
+        data = exe and json.loads(subprocess.run([exe, "--layouts"], capture_output=True, timeout=2, check=True).stdout)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    return data if isinstance(data, list) else None
+
+
+def amaterasu_maps(layouts, device, layer):
+    """How Amaterasu uses this controller, as Miditwig mappings; [] when Amaterasu doesn't know it."""
+    for entry in layouts:  # the first match, as in Amaterasu
+        ports = entry.get("ports") if isinstance(entry, dict) else None
+        if isinstance(ports, list) and any(isinstance(p, str) and p.strip() and p.lower() in device.lower() for p in ports):
+            raw = entry.get("mappings")
+            maps = [amaterasu_mapping(device, layer, "pb" if r.get("type") == "pitch" else r.get("type"), r.get("ch"),
+                                      0 if r.get("type") == "pitch" else r.get("num"), r.get("osc"),
+                                      r.get("toggle"), r.get("pickup"))
+                    for r in (raw if isinstance(raw, list) else ()) if isinstance(r, dict)]
+            return [m for m in maps if m]
+    return []
+
+
 _SYSEX_START = re.compile(r"^\s*(\d+:\d+)\s+System exclusive\s+(.*)$")
 _OTHER_EV = re.compile(r"^\s*\d+:\d+\s+\S")
 _HEX_BYTE = re.compile(r"^[0-9A-Fa-f]{2}$")
@@ -588,8 +639,12 @@ class Inspector(QFrame):
         self.osc_path.setPlaceholderText("/track/1/volume")
         self.osc_behavior = QComboBox()
         self.osc_behavior.addItems(["Momentary", "Toggle"])
+        self.osc_preset = QComboBox()
+        for label, _ in OSC_PRESETS:
+            self.osc_preset.addItem(label)
+        self.osc_preset.activated.connect(self.use_osc_preset)
         self.pages.addWidget(self.page([("Host", self.osc_host), ("Port", self.osc_port), ("Path", self.osc_path),
-                                        ("Button behavior", self.osc_behavior)],
+                                        ("", self.osc_preset), ("Button behavior", self.osc_behavior)],
                                        "Sends one float over UDP. IP address only (no DNS). Path must start with /."))
         body.addWidget(self.pages)
 
@@ -755,6 +810,14 @@ class Inspector(QFrame):
             self.cmd.setText(PRESETS[i][1])
             self.emit()
         self.preset.setCurrentIndex(0)
+
+    def use_osc_preset(self, i):
+        if OSC_PRESETS[i][1]:
+            self.osc_host.setText("127.0.0.1")
+            self.osc_port.setValue(7000)
+            self.osc_path.setText(OSC_PRESETS[i][1])
+            self.emit()
+        self.osc_preset.setCurrentIndex(0)
 
     def show_control(self, key, name, device, m, value, shape=None, layer=0, ctl_led=None, led_colors=None):
         """shape: the generic device's drawing choice ('' = auto), None when a profile draws the device.
@@ -1360,6 +1423,7 @@ class Main(QMainWindow):
         e = mb.addMenu("&Edit")
         add(e, "Clear selected control", lambda: self.inspector.action.setCurrentIndex(0))
         add(e, "Clear all assignments of this device", self.clear_device)
+        add(e, "Map this device to Amaterasu…", self.amaterasu_preset)
         add(e, "Clear all mappings", self.clear_all)
         add(e, "Reset toggles and layer", self.reset_state)
         self.remember_action = add(e, "Remember toggles and layer after restart", self.remember_changed)
@@ -1449,6 +1513,11 @@ class Main(QMainWindow):
         hint = QLabel("Double-click to rename")
         hint.setObjectName("muted")
         layer_bar.addWidget(hint)
+        self.amaterasu_btn = QPushButton("Amaterasu preset")
+        self.amaterasu_btn.setToolTip("Map this controller on this layer the way Amaterasu uses it "
+                                      "(OSC to 127.0.0.1:7000). Change any assignment afterwards.")
+        self.amaterasu_btn.clicked.connect(self.amaterasu_preset)
+        layer_bar.addWidget(self.amaterasu_btn)
         left.addLayout(layer_bar)
         left.addWidget(self.surface, 1)
         tips = QHBoxLayout()
@@ -1955,6 +2024,31 @@ class Main(QMainWindow):
             self.clear_to([m for m in self.cfg["mappings"]
                            if not (isinstance(m, dict) and m.get("device") == self.device
                                    and self.mlayer(m) == self.layer)])
+
+    def amaterasu_preset(self):
+        """Map the controller the way Amaterasu itself uses it, each control sending OSC to Amaterasu."""
+        if not self.device:
+            return
+        self.hold_engine()  # renew the pause first: asking Amaterasu blocks this window for up to 2 s
+        layouts = amaterasu_layouts()
+        new = amaterasu_maps(layouts or [], self.device, self.layer)
+        if not new:
+            QMessageBox.information(self, "Miditwig", (
+                f"Amaterasu has no ready-made layout for {self.device}. Map its controls one by one: "
+                "pick a control, choose OSC, then Insert an Amaterasu target." if layouts is not None else
+                "Amaterasu wasn't found, or it's too old to share its controller layouts. "
+                "Install or update it, then try again."))
+            return
+        if QMessageBox.question(self, "Miditwig",
+                                f"Map {len(new)} controls of {self.device} on {self.layer_name(self.layer)} "
+                                "the way Amaterasu uses them?\nEach one sends OSC to Amaterasu (127.0.0.1:7000). "
+                                "Their assignments on this layer are replaced, a backup is saved first, "
+                                "and you can change any of them afterwards.") != QMessageBox.Yes:
+            return
+        keys = {self.mkey(m) for m in new}
+        self.clear_to([m for m in self.cfg["mappings"]
+                       if not (isinstance(m, dict) and m.get("device") == self.device
+                               and self.mlayer(m) == self.layer and self.mkey(m) in keys)] + new)
 
     def clear_all(self):
         if QMessageBox.question(self, "Miditwig", "Remove all mappings on every device and layer?") == QMessageBox.Yes:
